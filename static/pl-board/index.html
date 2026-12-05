@@ -163,8 +163,11 @@ body.wide .lbtitle{font-size:26px;} body.wide .lbbtn{font-size:17px;padding:5px 
 <div class="buyer">CLAIMED BY: ____________________</div></div></div>
 <div class="foot">⚽ <b>SOLD OUT = WE RIP LIVE.</b> NOT SOLD = FULL REFUND, BOX STAYS SEALED.<br>Your club's autos, relics, parallels + every matching base card ship within 3 days. <b>@advaultsg</b></div>
 <script>
-if(location.hash.includes('wide'))document.body.classList.add('wide');
-else if(location.hash.includes('panel')||innerWidth<=620)document.body.classList.add('panel');
+function setMode(){const b=document.body.classList;
+ if(location.hash.includes('wide')){b.add('wide');b.remove('panel');return;}
+ if(location.hash.includes('panel')){b.add('panel');b.remove('wide');return;}
+ if(innerWidth<=620){b.add('panel');b.remove('wide');}else{b.remove('panel');b.remove('wide');}}
+setMode();addEventListener('resize',setMode);
 const KEY='advault-board-pl';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 document.querySelectorAll('.tile').forEach(t=>{const k=t.querySelector('.club').textContent;t.dataset.key=k;
  const b=t.querySelector('.buyer');let st=S[k]||{s:0,w:''};S[k]=st;
