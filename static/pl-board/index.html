@@ -1,0 +1,185 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0918">
+<title>AD VAULT LIVE BOARD</title><style>@page { size: A3 portrait; margin: 8mm; } * { box-sizing: border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI',system-ui,sans-serif; background:#0a0812; color:#f7f4ff; padding:14px; }
+button#reset{position:fixed;top:6px;right:8px;z-index:9;width:30px;height:30px;border-radius:8px;border:1px solid #4a3a73;background:#161022cc;color:#6f638f;font-size:16px;cursor:pointer;}
+.head { text-align:center; border:2px solid #f59e0b; border-radius:16px; padding:16px 10px; margin-bottom:14px; background:radial-gradient(120% 160% at 50% 0%, #2a1f3d 0%, #17111f 70%);}
+.head h1 { font-size:34px; letter-spacing:6px; color:#fbbf24; font-weight:900;}
+.head h2 { font-size:19px; letter-spacing:3.5px; color:#e9d5ff; font-weight:800; margin-top:4px;}
+.head p { color:#b3a6d6; font-size:13px; margin-top:8px; }
+.casehit { text-align:center; font-size:14px; font-weight:900; letter-spacing:1.5px; color:#0a0812; background:linear-gradient(90deg,#fbbf24,#fde68a,#fbbf24); border-radius:10px; padding:8px 10px; margin:0 0 6px; }
+.sec { font-size:13px; letter-spacing:4px; color:#f59e0b; margin:12px 2px 7px; text-transform:uppercase; font-weight:700;}
+.grid{display:grid;gap:10px;} .g5{grid-template-columns:repeat(5,1fr);}
+.tile{position:relative;border-radius:14px;padding:12px 13px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:150px;justify-content:space-between;border:1.5px solid #3b2d5e;background:#161022;cursor:pointer;transition:transform .1s;}
+.tile:active{transform:scale(.98);}
+.tile .tierstrip{position:absolute;top:0;left:0;right:0;height:5px;}
+.gold .tierstrip{background:linear-gradient(90deg,#f59e0b,#fde68a);} .gold{border-color:#f59e0b;background:linear-gradient(165deg,#241a10,#181120);}
+.purple .tierstrip{background:linear-gradient(90deg,#a855f7,#e9d5ff);} .purple{border-color:#7c3aed;}
+.teal .tierstrip{background:linear-gradient(90deg,#2dd4bf,#99f6e4);} .teal{border-color:#14b8a6;background:linear-gradient(165deg,#0d1b1a,#10161f);}
+.club{font-size:14.5px;font-weight:800;letter-spacing:.3px;}
+.sub{font-size:9.5px;font-weight:800;letter-spacing:2px;color:#94a3b8;}
+.teal .club{font-size:14px;color:#5eead4;}
+.stats{color:#9d8fc0;font-size:10.5px;}
+.price{font-size:21px;font-weight:900;color:#ffffff;white-space:nowrap;}
+.gold .price{color:#fbbf24;} .purple .price{color:#d8b4fe;} .teal .price{color:#5eead4;}
+.bar{height:5px;background:#2a2140;border-radius:3px;} .fill{height:5px;border-radius:3px;background:linear-gradient(90deg,#a855f7,#f0abfc);}
+.gold .fill{background:linear-gradient(90deg,#f59e0b,#fde68a);} .teal .fill{background:linear-gradient(90deg,#2dd4bf,#99f6e4);}
+.buyer{border-top:1px dashed #4a3a73;padding-top:5px;font-size:10px;color:#6f638f;letter-spacing:1.2px;min-height:20px;}
+.foot{margin-top:14px;text-align:center;color:#b3a6d6;font-size:13px;border:1.5px solid #f59e0b;border-radius:12px;padding:10px;background:radial-gradient(120% 200% at 50% 0%,#2a1f3d,#17111f 70%);} .foot b{color:#fbbf24;}
+.tile.sold{opacity:.5;border-color:#ef4444 !important;}
+.tile.sold .tinfo::before{content:"SOLD";position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-15deg);font-size:34px;font-weight:900;letter-spacing:6px;color:#ef4444;text-shadow:0 2px 10px #000;}
+.tile .soldtag{color:#ef4444;font-weight:900;letter-spacing:1px;margin-right:5px;}
+.tile input{width:100px;background:#0f0a1a;border:1px solid #4a3a73;border-radius:6px;color:#f0abfc;font-size:10px;padding:3px 5px;font-weight:700;}
+@media (max-width:700px){ body{padding:8px;} .g5{grid-template-columns:repeat(2,1fr);gap:8px;}
+.head{padding:12px 8px;} .head h1{font-size:24px;letter-spacing:4px;} .head h2{font-size:14px;letter-spacing:2px;}
+.head p{font-size:10px;} .casehit{font-size:11px;letter-spacing:1px;padding:7px 8px;} .sec{font-size:11px;letter-spacing:2.5px;margin:10px 2px 6px;}
+.tile{min-height:132px;padding:10px 11px 8px;} .club{font-size:13.5px;} .teal .club{font-size:12.5px;}
+.sub{font-size:8px;letter-spacing:1px;} .stats{font-size:9.5px;} .price{font-size:19px;} .foot{font-size:11px;} }
+/* ── PANEL MODE: TikTok LIVE Studio browser source (540×1920). URL ends with #panel ── */
+body.panel { padding:6px; }
+body.panel .head{padding:8px 6px;margin-bottom:6px;border-radius:10px;} body.panel .head h1{font-size:20px;letter-spacing:3px;}
+body.panel .head h2{font-size:10.5px;letter-spacing:1.5px;} body.panel .head p{display:none;}
+body.panel .casehit{font-size:9px;padding:4px 5px;margin-bottom:4px;letter-spacing:.5px;border-radius:7px;}
+body.panel .sec{font-size:9px;letter-spacing:1.5px;margin:6px 1px 4px;}
+body.panel .grid{grid-template-columns:repeat(2,1fr);gap:6px;}
+body.panel .tile{min-height:0;padding:8px 9px 6px;gap:5px;border-radius:10px;}
+body.panel .club{font-size:13px;} body.panel .teal .club{font-size:12px;}
+body.panel .sub{font-size:7.5px;letter-spacing:1px;} body.panel .stats{font-size:9px;}
+body.panel .price{font-size:17px;} body.panel .bar{height:4px;} .body.panel .fill{height:4px;}
+body.panel .buyer{font-size:8.5px;padding-top:4px;min-height:16px;letter-spacing:.5px;}
+body.panel .tile.sold .tinfo::before{font-size:26px;letter-spacing:4px;}
+body.panel .tile input{width:70px;font-size:8.5px;padding:2px 4px;}
+body.panel .foot{display:none;} body.panel button#reset{width:22px;height:22px;font-size:12px;}
+@media (max-width:380px){ .g5{grid-template-columns:1fr;} }
+/* ── WIDE MODE: full-width bottom strip, capture maximized window (1920×1080). URL ends #wide ── */
+body.wide{padding:8px;}
+body.wide .head{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 12px;margin-bottom:6px;border-radius:10px;flex-wrap:wrap;}
+body.wide .head h1{font-size:30px;letter-spacing:3px;} body.wide .head h2{font-size:15px;margin:0;letter-spacing:2px;}
+body.wide .head p{display:none;}
+body.wide .casehit{font-size:18px;padding:6px 10px;margin-bottom:6px;border-radius:9px;}
+body.wide .sec{font-size:16px;letter-spacing:2px;margin:8px 2px 4px;}
+body.wide .grid{grid-template-columns:repeat(5,1fr);gap:8px;}
+body.wide .tile{min-height:0;padding:10px 11px 8px;gap:5px;border-radius:11px;}
+body.wide .club{font-size:26px;word-break:break-word;letter-spacing:0;} body.wide .teal .club{font-size:21px;}
+body.wide .purple .club{font-size:23px;}
+body.wide .sub{font-size:12px;letter-spacing:1px;} body.wide .stats{font-size:15px;}
+body.wide .price{font-size:40px;} body.wide .bar{height:6px;}
+body.wide .buyer{font-size:14px;padding-top:5px;min-height:22px;}
+body.wide .tile.sold .tinfo::before{font-size:44px;letter-spacing:5px;}
+body.wide .tile input{width:150px;font-size:14px;padding:4px 6px;}
+body.wide .foot{display:none;}
+/* ── LIVE BANNER ── */
+.lban{display:flex;gap:14px;align-items:center;border:2px solid #ef4444;border-radius:14px;padding:10px 14px;margin-bottom:10px;background:linear-gradient(90deg,#1d0e14,#161022);}
+.lbphoto{position:relative;width:130px;height:90px;border-radius:8px;overflow:hidden;background:#0f0a1a;border:1px solid #4a3a73;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.lbphoto img{width:100%;height:100%;object-fit:cover;}
+.lbphoto img.err{display:none;}
+.lbhint{font-size:10px;color:#6f638f;text-align:center;line-height:1.5;}
+.lbdot{width:14px;height:14px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 1.2s infinite;margin-right:10px;vertical-align:middle;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(239,68,68,.7);}50%{opacity:.55;box-shadow:0 0 0 9px rgba(239,68,68,0);}}
+.lbtitle{font-size:24px;font-weight:900;letter-spacing:3px;color:#f87171;}
+.lbrow1{margin-bottom:7px;}
+.lbbtn{background:#2a1f3d;color:#e9d5ff;border:1px solid #7c3aed;border-radius:8px;font-weight:800;padding:6px 14px;font-size:16px;cursor:pointer;letter-spacing:1px;}
+.lbbtn.big{font-size:21px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#0a0812;border-color:#fde68a;}
+.lbnote{font-size:12px;color:#b3a6d6;margin-left:12px;letter-spacing:1px;font-weight:700;}
+body.panel .lban{padding:6px 8px;gap:8px;margin-bottom:6px;border-radius:9px;}
+body.panel .lbphoto{width:64px;height:46px;} body.panel .lbhint{font-size:6px;}
+body.panel .lbtitle{font-size:12px;letter-spacing:1.5px;} body.panel .lbdot{width:8px;height:8px;margin-right:6px;}
+body.panel .lbbtn{font-size:9px;padding:3px 7px;} body.panel .lbbtn.big{font-size:11px;} body.panel .lbnote{display:none;}
+body.wide .head{display:none;}
+body.wide .lban{padding:7px 10px;gap:12px;margin-bottom:7px;}
+body.wide .lbphoto{width:110px;height:76px;}
+body.wide .lbtitle{font-size:26px;} body.wide .lbbtn{font-size:17px;padding:5px 12px;} body.wide .lbbtn.big{font-size:23px;} body.wide .lbnote{font-size:13px;}
+@media print{.lban{display:none;}}
+@media print { body{background:#fff;color:#000;} button#reset{display:none;} }</style></head><body>
+<button id="reset" title="reset board">⟲</button>
+<div class="lban"><div class="lbphoto"><img id="boximg" src="box.jpg" alt=""><span class="lbhint">📦<br>ADD box.jpg</span></div>
+<div class="lbtxt"><div class="lbrow1"><span class="lbdot"></span><span class="lbtitle">LIVE BREAK IN PROGRESS</span></div>
+<div class="lbrow2"><button class="lbbtn" id="bcase">CASE 1</button><button class="lbbtn big" id="bbox">BOX 1 / 12</button><span class="lbnote">PREMIER LEAGUE 2026/27 FLAGSHIP EDITION · SOLD OUT = WE RIP</span></div></div></div>
+<div class="head"><h1>🃏 AD VAULT</h1><h2>PREMIER LEAGUE 2026/27 FLAGSHIP EDITION</h2>
+<p>1 SEALED HOBBY BOX &middot; 8 PACKS &middot; 3 GUARANTEED AUTOS/RELICS &middot; 4 NUMBERED PARALLELS &middot; 2 CHROME CLASSICS<br>HIT COUNTS FROM THE OFFICIAL 1,138-CARD TOPPS CHECKLIST</p></div>
+<div class="casehit">⚡ ANY RARE CASE HIT THAT DROPS IS FREE TO ITS CLUB!</div>
+<div class="sec">★ THE BIG FIVE ★</div><div class="grid g5"><div class="tile gold"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">ARSENAL</span><br><span class="stats">44 hits</span></div>
+<div class="row"><span class="price">S$65</span></div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile gold"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">MAN UNITED</span><br><span class="stats">44 hits</span></div>
+<div class="row"><span class="price">S$70</span></div>
+<div class="bar"><div class="fill" style="width:100%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile gold"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">LIVERPOOL</span><br><span class="stats">36 hits</span></div>
+<div class="row"><span class="price">S$75</span></div>
+<div class="bar"><div class="fill" style="width:81%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile gold"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">MAN CITY</span><br><span class="stats">35 hits</span></div>
+<div class="row"><span class="price">S$60</span></div>
+<div class="bar"><div class="fill" style="width:79%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile gold"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">CHELSEA</span><br><span class="stats">32 hits</span></div>
+<div class="row"><span class="price">S$50</span></div>
+<div class="bar"><div class="fill" style="width:72%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div></div>
+<div class="sec">THE CHASERS</div><div class="grid g5"><div class="tile purple"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">SPURS</span><br><span class="stats">25 hits</span></div>
+<div class="row"><span class="price">S$40</span></div>
+<div class="bar"><div class="fill" style="width:56%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile purple"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">NEWCASTLE</span><br><span class="stats">21 hits</span></div>
+<div class="row"><span class="price">S$30</span></div>
+<div class="bar"><div class="fill" style="width:47%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile purple"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">ASTON VILLA</span><br><span class="stats">11 hits</span></div>
+<div class="row"><span class="price">S$35</span></div>
+<div class="bar"><div class="fill" style="width:25%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile purple"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">BOURNEMOUTH</span><br><span class="stats">12 hits</span></div>
+<div class="row"><span class="price">S$28</span></div>
+<div class="bar"><div class="fill" style="width:27%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile purple"><div class="tierstrip"></div>
+<div class="tinfo"><span class="club">BRIGHTON</span><br><span class="stats">15 hits</span></div>
+<div class="row"><span class="price">S$22</span></div>
+<div class="bar"><div class="fill" style="width:34%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div></div>
+<div class="sec">CLUB DOUBLES — TWO CLUBS · ONE TICKET</div><div class="grid g5"><div class="tile teal"><div class="tierstrip"></div>
+<div class="tinfo"><span class="sub">FULHAM + BRENTFORD</span><br><span class="club">COTTAGERS × BEES</span><br><span class="stats">25 hits</span></div>
+<div class="row"><span class="price">S$26</span></div>
+<div class="bar"><div class="fill" style="width:56%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile teal"><div class="tierstrip"></div>
+<div class="tinfo"><span class="sub">EVERTON + COVENTRY CITY</span><br><span class="club">TOFFEES × SKY BLUES</span><br><span class="stats">22 hits</span></div>
+<div class="row"><span class="price">S$20</span></div>
+<div class="bar"><div class="fill" style="width:50%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile teal"><div class="tierstrip"></div>
+<div class="tinfo"><span class="sub">SUNDERLAND + NOTTM FOREST</span><br><span class="club">BLACK CATS × TRICKS</span><br><span class="stats">14 hits</span></div>
+<div class="row"><span class="price">S$18</span></div>
+<div class="bar"><div class="fill" style="width:31%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile teal"><div class="tierstrip"></div>
+<div class="tinfo"><span class="sub">CRYSTAL PALACE + IPSWICH</span><br><span class="club">EAGLES × TRACTORBOYS</span><br><span class="stats">12 hits</span></div>
+<div class="row"><span class="price">S$18</span></div>
+<div class="bar"><div class="fill" style="width:27%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div><div class="tile teal"><div class="tierstrip"></div>
+<div class="tinfo"><span class="sub">LEEDS UNITED + HULL CITY</span><br><span class="club">WHITES × TIGERS</span><br><span class="stats">11 hits</span></div>
+<div class="row"><span class="price">S$16</span></div>
+<div class="bar"><div class="fill" style="width:25%"></div></div>
+<div class="buyer">CLAIMED BY: ____________________</div></div></div>
+<div class="foot">⚽ <b>SOLD OUT = WE RIP LIVE.</b> NOT SOLD = FULL REFUND, BOX STAYS SEALED.<br>Your club's autos, relics, parallels + every matching base card ship within 3 days. <b>@advaultsg</b></div>
+<script>
+if(location.hash.includes('wide'))document.body.classList.add('wide');
+else if(location.hash.includes('panel')||innerWidth<=620)document.body.classList.add('panel');
+const KEY='advault-board-pl';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+document.querySelectorAll('.tile').forEach(t=>{const k=t.querySelector('.club').textContent;t.dataset.key=k;
+ const b=t.querySelector('.buyer');let st=S[k]||{s:0,w:''};S[k]=st;
+ const paint=()=>{t.classList.toggle('sold',!!st.s);
+  b.innerHTML=st.s?('<span class="soldtag">SOLD ✓</span><input placeholder="buyer" value="'+st.w.replace(/"/g,'&quot;')+'">'):'CLAIMED BY: ____________________';
+  if(st.s){const inp=b.querySelector('input');inp.onclick=e=>e.stopPropagation();inp.onchange=e=>{st.w=e.target.value;save();};}};
+ t.onclick=()=>{st.s=st.s?0:1;save();paint();};paint();});
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+document.getElementById('reset').onclick=e=>{e.stopPropagation();if(confirm('Clear all SOLD marks?')){localStorage.removeItem(KEY);location.reload();}};
+// box counter
+const BK='advault-boxes';let BX={c:1,b:1};try{Object.assign(BX,JSON.parse(localStorage.getItem(BK)||'{}'))}catch(e){}
+const ec=document.getElementById('bcase'),eb=document.getElementById('bbox');
+const draw=()=>{ec.textContent='CASE '+BX.c;eb.textContent='BOX '+BX.b+' / 12';localStorage.setItem(BK,JSON.stringify(BX));};
+eb.onclick=e=>{e.stopPropagation();BX.b=BX.b>=12?1:BX.b+1;if(BX.b===1)BX.c++;draw();};
+ec.onclick=e=>{e.stopPropagation();BX.c++;BX.b=1;draw();};
+draw();
+const bi=document.getElementById('boximg');bi.onerror=()=>bi.classList.add('err');
+</script></body></html>
