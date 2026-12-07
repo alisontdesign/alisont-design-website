@@ -3,7 +3,7 @@
      are not listed as gallery items of their own. */}}
 {{ $all := slice }}
 {{ range $raw }}
-  {{ if not (or (strings.HasSuffix .Name "-grid.mp4") (strings.HasSuffix .Name "-poster.webp")) }}{{ $all = $all | append . }}{{ end }}
+  {{ if not (or (strings.HasSuffix .Name "-grid.mp4") (strings.HasSuffix .Name "-poster.webp") (strings.HasSuffix .Name "-lightbox.jpg")) }}{{ $all = $all | append . }}{{ end }}
 {{ end }}
 {{/* Clips (videos first, then any stray gifs) keep the old "GIFs on top" ordering */}}
 {{ $videos := where $all "MediaType.MainType" "video" }}
@@ -97,7 +97,8 @@
       {{ $fallback := $lightbox.Resize "480x q80 jpg" }}
       {{ $mobileSrc := "" }}
       {{ if gt $lightbox.Width 1024 }}{{ $mobileSrc = ($lightbox.Resize "1024x q78 webp").RelPermalink }}{{ end }}
-      <a href="{{ $lightbox.RelPermalink }}"{{ with $mobileSrc }} data-src-mobile="{{ . }}"{{ end }} class="insta-gallery-item" data-media="image">
+      {{ $lbx := $.Page.Resources.GetMatch (printf "%s-lightbox.jpg" (strings.TrimSuffix (path.Ext .Name) .Name)) }}
+      <a href="{{ if $lbx }}{{ $lbx.RelPermalink }}{{ else }}{{ $lightbox.RelPermalink }}{{ end }}"{{ with $mobileSrc }} data-src-mobile="{{ . }}"{{ end }} class="insta-gallery-item" data-media="image">
         <picture>
           <source srcset="{{ $thumb.RelPermalink }}" type="image/webp">
           <img src="{{ $fallback.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $.Page.Title }} photo {{ add $pi 1 }}" loading="lazy" class="nozoom">
