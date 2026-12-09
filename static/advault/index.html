@@ -188,6 +188,16 @@
   .upzone small{display:block;color:var(--dim);font-weight:400;margin-top:4px}
   .uprev{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
   .upimg{width:56px;height:74px;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--line)}
+  .slotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+  .slot{position:relative;aspect-ratio:3/4;border:1.5px dashed var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--gold2);font-size:9.5px;font-weight:900;letter-spacing:.5px;cursor:pointer;background:var(--card2);background-size:cover;background-position:center;text-align:center;overflow:hidden}
+  .slot .cam{font-size:20px}
+  .slot .lbl{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.66);padding:3px 0;font-size:8.5px;color:#fff;font-weight:700}
+  .slot.done{border-style:solid;border-color:var(--ok)}
+  .slot.done .lbl{background:var(--ok);color:#04220f}
+  .slot.done .cam,.slot.done{color:transparent}
+  .slot.done .lbl{color:#04220f}
+  .evnote{font-size:10px;color:var(--dim);background:rgba(61,220,132,.05);border:1px dashed rgba(61,220,132,.3);border-radius:10px;padding:9px 10px;line-height:1.5;margin-bottom:10px}
+  .evnote b{color:var(--ok)}
 
   /* modal + toast */
   .mbox{position:fixed;inset:0;background:rgba(5,2,10,.75);display:none;align-items:flex-end;justify-content:center;z-index:50}
@@ -339,11 +349,14 @@
 </div></div>
 <div class="mbox" id="cmbox"><div class="sheet">
   <h3>Start an auction</h3>
-  <div class="mprice">Photos first — condition must be visible. We verify before it goes live.</div>
-  <label class="upzone">📸 Add card photos (up to 6)<small>Front · Back · Flash shot for surface · Parallel numbering</small>
-    <input type="file" accept="image/*" multiple hidden onchange="handleFiles(this.files)"></label>
-  <div class="uprev" id="uprev"></div>
-  <div id="upct" style="font-size:10px;color:var(--dim);margin-bottom:8px"></div>
+  <div class="mprice">Snap the card with your camera — 4 fixed shots. Photos are locked to this auction.</div>
+  <div class="slotgrid">
+    <label class="slot" id="slot-front"><span class="cam">📸</span>FRONT<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'front')"></label>
+    <label class="slot" id="slot-back"><span class="cam">📸</span>BACK<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'back')"></label>
+    <label class="slot" id="slot-side"><span class="cam">📸</span>SIDE<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'side')"></label>
+    <label class="slot" id="slot-corner"><span class="cam">📸</span>CORNERS<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'corner')"></label>
+  </div>
+  <div class="evnote">🔒 <b>Evidence lock:</b> every shot is timestamped and stored with the listing. If a buyer disputes, we compare the shipped card against these photos — swapped card = permanent ban.</div>
   <input id="ctitle" placeholder="Card title (e.g. JJ Gabriel BA Auto — Man Utd)">
   <input id="creserve" placeholder="Reserve price S$ (e.g. 200)" inputmode="numeric">
   <select id="cdur" style="width:100%;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px;margin-bottom:10px"><option>24 hours</option><option>2 hours</option><option>3 days</option></select>
@@ -683,7 +696,7 @@ let selA=null,bidAmt=0;
 function openBid(a){
   selA=a;bidAmt=a.bid+a.inc;
   document.getElementById("atitle").textContent=a.t;
-  const labels=["FRONT","BACK","FLASH"];
+  const labels=["FRONT","BACK","SIDE","CORNERS"];
   const strip=labels.map((l,i)=>{
     const shot=a.shots&&a.shots[i]?`background-image:url(${a.shots[i]})`:`background:${a.bg||"#333"}`;
     return `<div class="ct" style="${shot}">${l}${a.shots?"":" (demo)"}</div>`;
@@ -716,31 +729,39 @@ function confirmBid(){
   document.getElementById("ambox").classList.remove("on");
   renderAuctions();
 }
-/* create auction w/ photo upload (works on phone — camera roll & camera) */
-const uploads=[];
-function openCreate(){uploads.length=0;renderUp();document.getElementById("cmbox").classList.add("on")}
-function handleFiles(files){
-  [...files].slice(0,6-uploads.length).forEach(f=>{
-    const r=new FileReader();
-    r.onload=e=>{uploads.push(e.target.result);renderUp()};
-    r.readAsDataURL(f);
-  });
+/* create auction — fixed camera slots; tapping a slot opens the phone camera directly */
+const SLOT_ORDER=["front","back","side","corner"];
+let shots={};
+function openCreate(){
+  shots={};
+  SLOT_ORDER.forEach(k=>{const el=document.getElementById("slot-"+k);el.classList.remove("done");el.style.backgroundImage="";el.querySelector("input").value="";el.querySelector(".lbl").textContent=k==="front"||k==="back"?"required":"optional"});
+  document.getElementById("cmbox").classList.add("on");
 }
-function renderUp(){
-  const p=document.getElementById("uprev");p.innerHTML="";
-  uploads.forEach(u=>{const d=document.createElement("div");d.className="upimg";d.style.backgroundImage="url("+u+")";p.appendChild(d)});
-  document.getElementById("upct").textContent=uploads.length?uploads.length+"/6 photos — make sure the flash shot shows the surface":"No photos yet — front, back and a flash shot speed up verification.";
+function shotSlot(inp,k){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    shots[k]=e.target.result;
+    const el=document.getElementById("slot-"+k);
+    el.classList.add("done");
+    el.style.backgroundImage="url("+e.target.result+")";
+    el.querySelector(".lbl").textContent="✓ retake";
+    const nxt=SLOT_ORDER.slice(SLOT_ORDER.indexOf(k)+1).filter(x=>!shots[x])[0];
+    toast(nxt?"✓ "+k.toUpperCase()+" saved · next: "+nxt.toUpperCase():"All shots in — add title & reserve, then submit");
+  };
+  r.readAsDataURL(f);
 }
 function submitAuction(){
-  if(!uploads.length){toast("Add at least 1 photo — verification needs to see the card.");return}
+  if(!shots.front||!shots.back){toast("FRONT and BACK shots are required — they are your evidence.");return}
   const t=document.getElementById("ctitle").value.trim()||"Untitled card";
   const res=parseInt(document.getElementById("creserve").value)||0;
   const dur=document.getElementById("cdur").value==="2 hours"?7200:document.getElementById("cdur").value==="3 days"?259200:86400;
-  AUCTIONS.unshift({id:"u"+Date.now(),t:t,by:"You · pending verification",bid:res>0?Math.round(res*.6):10,bids:0,inc:10,reserve:res,endsIn:dur,live:1,pending:1,shot:uploads[0],shots:uploads,photos:uploads.length});
+  const arr=SLOT_ORDER.map(k=>shots[k]).filter(Boolean);
+  AUCTIONS.unshift({id:"u"+Date.now(),t:t,by:"You · pending verification",bid:res>0?Math.round(res*.6):10,bids:0,inc:10,reserve:res,endsIn:dur,live:1,pending:1,shot:shots.front,shots:arr,photos:arr.length,evidence:"front+back+side+corners"});
   document.getElementById("cmbox").classList.remove("on");
   renderAuctions();
-  toast("✅ Submitted — you'd now appear in the admin Telegram queue with ✅ Approve / ❌ Reject buttons.");
-  add(mk({t:"sys",m:"⏳ New auction submitted — pending product verification"}));
+  toast("✅ Submitted — photos stored as evidence; you'd now sit in the admin Telegram queue with ✅ Approve / ❌ Reject.");
+  add(mk({t:"sys",m:"⏳ New auction submitted — camera-slot photos captured as evidence, pending verification"}));
 }
 renderAuctions();
 setInterval(()=>{
