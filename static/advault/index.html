@@ -126,7 +126,12 @@
   .urow .st{color:var(--dim);font-size:10px;display:block;font-weight:400}
   .urow.op .nm{color:var(--gold2)}
   .urow .tagop{margin-left:auto;font-size:9px;color:var(--gold);font-weight:900}
-  .fab{display:none;position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:var(--side);border:1px solid var(--ok);color:var(--ok);font-weight:900;font-size:13px;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .fab{display:none;position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;background:var(--side);border:1px solid var(--ok);color:var(--ok);font-weight:900;font-size:13px;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .uback{display:none;position:fixed;inset:0;background:rgba(5,2,10,.6);z-index:44}
+  .uback.on{display:block}
+  .uclose{display:none;position:absolute;right:6px;top:2px;background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;line-height:1;padding:4px 6px}
+  .uh{position:relative}
+  @media(max-width:899px){.uclose{display:block}}
   @media(min-width:900px){.ulist{display:block}}
   @media(max-width:899px){
     .ulist{display:none;position:fixed;right:0;top:0;bottom:0;z-index:45;width:250px;box-shadow:-8px 0 30px rgba(0,0,0,.6)}
@@ -181,12 +186,13 @@
           <div class="feed" id="feed"></div>
         </div>
         <aside class="ulist" id="ulist">
-          <div class="uh" id="uhdr">USERS — 23 ONLINE</div>
+          <div class="uh"><span id="uhdr">USERS — 23 ONLINE</span><button class="uclose" onclick="closeList()">✕</button></div>
           <div id="uroster"></div>
         </aside>
       </div>
       <div class="chatbar"><div class="in"><input id="chatIn" placeholder="Say something to the room…" maxlength="140"><button onclick="sendChat()">↑</button></div></div>
       <button class="fab" id="fab" onclick="toggleList()">👥 Online</button>
+      <div class="uback" id="uback" onclick="closeList()"></div>
     </section>
 
     <!-- BREAK PARTY LIST -->
@@ -459,7 +465,16 @@ function renderRoster(){
   document.getElementById("uhdr").textContent="USERS — "+USERS.length+" IN ROOM · "+onN+" ONLINE";
 }
 renderRoster();
-function toggleList(){document.getElementById("ulist").classList.toggle("on")}
+function toggleList(){
+  const p=document.getElementById("ulist").classList.toggle("on");
+  document.getElementById("uback").classList.toggle("on",p);
+  document.getElementById("fab").textContent=p?"✕ Close":"👥 Online";
+}
+function closeList(){
+  document.getElementById("ulist").classList.remove("on");
+  document.getElementById("uback").classList.remove("on");
+  document.getElementById("fab").textContent="👥 Online";
+}
 // classic presence shuffle: someone drifts idle, someone comes back
 setInterval(()=>{
   const u=USERS[2+Math.floor(Math.random()*(USERS.length-2))];
