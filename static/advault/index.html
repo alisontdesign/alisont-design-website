@@ -159,6 +159,29 @@
   .calnote{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.5;margin-bottom:14px}
   .calnote b{color:var(--gold2)}
 
+  /* AUCTION */
+  .arow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;transition:transform .1s}
+  .arow:active{transform:scale(.98)}
+  .arow .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .arow h3{font-size:13.5px;line-height:1.3}
+  .arow .by{font-size:10.5px;color:var(--dim);margin-top:2px}
+  .clock{flex-shrink:0;font-weight:900;font-size:12px;color:var(--gold2);background:var(--card2);border:1px solid var(--gold);padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .clock.hot{color:#ff8296;border-color:var(--hot);animation:pulse 1.2s infinite}
+  .clock.ended{color:var(--dim);border-color:var(--line)}
+  .bidline{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+  .cur{font-size:18px;font-weight:900;color:var(--gold2)}
+  .cur small{font-size:10px;color:var(--dim);font-weight:700;display:block}
+  .bidc{font-size:10.5px;color:var(--dim);text-align:right}
+  .resv{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px}
+  .resv.met{color:var(--ok);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08)}
+  .resv.no{color:var(--warn);border:1px solid rgba(240,161,60,.4);background:rgba(240,161,60,.08)}
+  .soldtag{font-size:10px;font-weight:900;color:var(--ok);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);padding:3px 8px;border-radius:999px}
+  .rulestrip{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.55;margin-bottom:14px}
+  .rulestrip b{color:var(--gold2)}
+  .bbtns{display:flex;gap:8px;margin-bottom:10px}
+  .bbtns button{flex:1;background:var(--card2);border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:14px;padding:12px 0;border-radius:10px;cursor:pointer}
+  .bbtns button.sel{background:var(--gold);color:#1a1206}
+
   /* modal + toast */
   .mbox{position:fixed;inset:0;background:rgba(5,2,10,.75);display:none;align-items:flex-end;justify-content:center;z-index:50}
   .mbox.on{display:flex}
@@ -193,6 +216,7 @@
       <button class="tab on" data-v="chat"><span class="ic">💬</span>Chatroom<span class="cnt" id="navOnline">23</span></button>
       <button class="tab" data-v="party"><span class="ic">🎉</span>Break Party<span class="cnt" id="navOpen">3 open</span></button>
       <button class="tab" data-v="shows"><span class="ic">🎪</span>Shows</button>
+      <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
       <button class="tab" data-v="market"><span class="ic">🃏</span>Marketplace</button>
     </div>
     <div class="navfoot">Free to join · leave anytime<br>✓ Product verified before any party goes live<br>Refund if party doesn't fill<br><br>Prototype build</div>
@@ -261,6 +285,16 @@
       </div>
     </section>
 
+    <!-- AUCTION -->
+    <section class="view" id="v-auction">
+      <div class="vhead"><h2>🔨 Auction</h2><span class="who">tap a card to bid</span></div>
+      <div class="vwrap">
+        <div class="rulestrip"><b>How bidding works:</b> bids are binding. Bid at least the increment above the current price — <b>any bid in the last 2 min extends the clock</b> (no snipers). Win → PayNow within 24h → seller ships in 3 days. 2 unpaid wins = suspended from bidding. Auctions require verified product photos. Private max-bids (we bid for you up to your limit) come with the live build.</div>
+        <div id="alist"></div>
+        <button class="listbtn" onclick="toast('Start an auction: card photo + reserve + duration → we verify the card is real & in hand → auction goes live.')">+ Start an auction (verified sellers)</button>
+      </div>
+    </section>
+
     <!-- MARKETPLACE -->
     <section class="view" id="v-market">
       <div class="vhead"><h2>🃏 Marketplace</h2><span class="who">SG hobby cards</span></div>
@@ -276,6 +310,7 @@
   <button class="tab on" data-v="chat"><span class="ic">💬</span>Chatroom</button>
   <button class="tab" data-v="party"><span class="ic">🎉</span>Break Party</button>
   <button class="tab" data-v="shows"><span class="ic">🎪</span>Shows</button>
+      <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
   <button class="tab" data-v="market"><span class="ic">🃏</span>Marketplace</button>
 </div>
 
@@ -286,6 +321,13 @@
   <input id="mwapp" placeholder="WhatsApp number (SG, e.g. 91234567)" inputmode="tel" autocomplete="tel">
   <button class="go" onclick="confirmJoin()">Join party (demo)</button>
   <button class="cancel" onclick="closeSheet()">Cancel</button>
+</div></div>
+<div class="mbox" id="ambox"><div class="sheet">
+  <h3 id="atitle">Bid</h3>
+  <div class="mprice" id="aprice"></div>
+  <div class="bbtns" id="abtns"></div>
+  <button class="go" id="ago" onclick="confirmBid()">Place bid (demo)</button>
+  <button class="cancel" onclick="document.getElementById('ambox').classList.remove('on')">Cancel · bids are binding in the live build</button>
 </div></div>
 <div class="toast" id="toastEl"></div>
 
@@ -574,6 +616,83 @@ function toggleGoing(e,i){
   toast(going[i]?"🎪 You're going! Before-show reminders come via Telegram in the live build.":"Removed.");
 }
 renderShows();
+
+/* ---------- auctions ---------- */
+const AUCTIONS=[
+ {id:"a1",t:"JJ Gabriel BA Auto — MAN UTD RC (Netbuster)",by:"@bernardo_t · ✓verified seller",bid:1250,bids:14,inc:20,reserve:1000,endsIn:5*60+42,live:1,note:"THE chase card of Flagship 26/27. On-card, corners sharp."},
+ {id:"a2",t:"Madjo Beast Mode RC /10 — ASTON VILLA",by:"@sam_o · ✓verified seller",bid:380,bids:9,inc:20,reserve:450,endsIn:26*3600,live:1,note:"Beast Mode parallel, /10. Market comp: £462 sold."},
+ {id:"a3",t:"Hasselbaink Golden Boot On-Card Auto — LEEDS",by:"@kevin_t · unverified (awaiting review)",bid:210,bids:6,inc:10,reserve:200,endsIn:5*3600+12,live:1,note:"One of 10 Golden Boot autos. Cult legend."},
+ {id:"a4",t:"Max Dowman Gold Lion — ARSENAL",by:"@hafiz_r · ✓verified seller",bid:112,bids:5,inc:10,reserve:80,endsIn:0,live:0,winner:"Weiming L.",note:"SOLD — payment window open, ships within 3 days."},
+ {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,note:"Reserve not met — auto relisted at seller's request."}
+];
+const myBids=JSON.parse(localStorage.getItem(LS+"bids")||"{}");
+function fmtLeft(s){
+  if(s<=0)return"ENDED";
+  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  if(h>24)return Math.floor(h/24)+"d "+(h%24)+"h";
+  if(h>0)return h+"h "+String(m).padStart(2,"0")+"m";
+  return m+"m "+String(sec).padStart(2,"0")+"s";
+}
+function renderAuctions(){
+  const al=document.getElementById("alist");al.innerHTML="";
+  AUCTIONS.forEach(a=>{
+    const el=document.createElement("div");el.className="arow";
+    const hot=a.live&&a.endsIn>0&&a.endsIn<120;
+    const resMet=a.bid>=a.reserve;
+    let badge=a.live?(resMet?'<span class="resv met">RESERVE MET</span>':'<span class="resv no">RESERVE NOT MET</span>')
+      :(a.winner?'<span class="soldtag">SOLD S$'+a.bid+"</span>":'<span class="resv no">NO SALE — RELISTED</span>');
+    el.innerHTML=`<div class="top"><div style="flex:1"><h3>${a.t}</h3><div class="by">${a.by}</div></div>
+      <span class="clock ${a.live?(hot?"hot":""):"ended"}" data-c="${a.id}">${a.live?"⏱ ":""}${fmtLeft(a.endsIn)}</span></div>
+      <div class="bidline"><div class="cur">S$${a.bid}<small>${a.bids} bids · next min S$${a.bid+a.inc}</small></div>
+      <div style="text-align:right">${badge}<div class="bidc" style="margin-top:5px">${myBids[a.id]===a.bid?"▲ YOU'RE WINNING":a.live?"tap to bid":"archived"}</div></div></div>
+      ${a.note?`<div class="by" style="margin-top:8px;color:${a.winner?"var(--ok)":"var(--dim)"}">${a.note}</div>`:""}`;
+    el.onclick=()=>{
+      if(!a.live){toast(a.winner?"Won by "+a.winner+" — PayNow window 24h, then shipping proof posted to the room.":"No sale — reserve protects the seller, nothing ships.");return}
+      openBid(a);
+    };
+    al.appendChild(el);
+  });
+}
+let selA=null,bidAmt=0;
+function openBid(a){
+  selA=a;bidAmt=a.bid+a.inc;
+  document.getElementById("atitle").textContent=a.t;
+  document.getElementById("abtns").innerHTML=[1,2,4].map(k=>{
+    const v=a.bid+a.inc*k;
+    return `<button class="${v===bidAmt?"sel":""}" onclick="setBid(${v},this)">S$${v}</button>`;
+  }).join("");
+  updBidLabel();
+  document.getElementById("ambox").classList.add("on");
+}
+function setBid(v,btn){
+  bidAmt=v;
+  document.querySelectorAll("#abtns button").forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel");updBidLabel();
+}
+function updBidLabel(){
+  const a=selA;
+  document.getElementById("aprice").textContent="Your bid: S$"+bidAmt+(bidAmt>a.reserve?" · reserve met":"")+(a.endsIn<=120?" · ⚡ placed in final minutes — clock will extend":"");
+}
+function confirmBid(){
+  const a=selA;
+  if(bidAmt<=a.bid){toast("Must beat the current bid.");return}
+  a.bid=bidAmt;a.bids++;
+  if(a.endsIn<=120&&a.endsIn>0){a.endsIn=Math.max(a.endsIn,120);toast("⚡ Bid in final minutes — clock extended to 2:00. No sniping here.")}
+  else toast("You're the high bidder (demo). Outbid pings come via Telegram in the live build.");
+  myBids[a.id]=a.bid;localStorage.setItem(LS+"bids",JSON.stringify(myBids));
+  add(mk({t:"sys",m:"🔨 New high bid S$"+a.bid+" on "+a.t.split("—")[0].trim()+" ("+a.bids+" bids)"}));
+  document.getElementById("ambox").classList.remove("on");
+  renderAuctions();
+}
+renderAuctions();
+setInterval(()=>{
+  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;renderAuctions()}}});
+  document.querySelectorAll(".clock[data-c]").forEach(c=>{
+    const a=AUCTIONS.find(x=>x.id===c.dataset.c);if(!a||!a.live)return;
+    c.textContent="⏱ "+fmtLeft(a.endsIn);
+    if(a.endsIn<120)c.classList.add("hot");
+  });
+},1000);
 
 let tt;function toast(m){const t=document.getElementById("toastEl");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3400)}
 renderList();
