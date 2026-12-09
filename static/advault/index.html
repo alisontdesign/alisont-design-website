@@ -160,27 +160,34 @@
   .calnote b{color:var(--gold2)}
 
   /* AUCTION */
-  .arow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;transition:transform .1s}
-  .arow:active{transform:scale(.98)}
-  .arow .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-  .arow h3{font-size:13.5px;line-height:1.3}
-  .arow .by{font-size:10.5px;color:var(--dim);margin-top:2px}
-  .clock{flex-shrink:0;font-weight:900;font-size:12px;color:var(--gold2);background:var(--card2);border:1px solid var(--gold);padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
-  .clock.hot{color:#ff8296;border-color:var(--hot);animation:pulse 1.2s infinite}
-  .clock.ended{color:var(--dim);border-color:var(--line)}
-  .bidline{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
-  .cur{font-size:18px;font-weight:900;color:var(--gold2)}
-  .cur small{font-size:10px;color:var(--dim);font-weight:700;display:block}
-  .bidc{font-size:10.5px;color:var(--dim);text-align:right}
-  .resv{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px}
-  .resv.met{color:var(--ok);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08)}
-  .resv.no{color:var(--warn);border:1px solid rgba(240,161,60,.4);background:rgba(240,161,60,.08)}
-  .soldtag{font-size:10px;font-weight:900;color:var(--ok);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);padding:3px 8px;border-radius:999px}
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .acard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .1s}
+  .acard:active{transform:scale(.97)}
+  .acard.pend{opacity:.75}
+  .athumb{position:relative;height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:11px;padding:10px;letter-spacing:.5px;background-size:cover;background-position:center;color:#fff}
+  .atimer{position:absolute;top:8px;left:8px;font-size:10px;font-weight:900;background:rgba(0,0,0,.65);color:var(--gold2);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px);font-variant-numeric:tabular-nums}
+  .atimer.hot{color:#ff8296;animation:pulse 1.2s infinite}
+  .atimer.end{color:#cfc4e6}
+  .aphotos{position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:800;background:rgba(0,0,0,.6);color:#fff;padding:2px 7px;border-radius:999px}
+  .aflag{position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.65);color:var(--ok)}
+  .aflag.no{color:var(--warn)}
+  .abody{padding:10px 11px}
+  .abody h3{font-size:12px;line-height:1.3;min-height:31px}
+  .abidrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+  .cur{font-size:17px;font-weight:900;color:var(--gold2)}
+  .cur small{font-size:9.5px;color:var(--dim);font-weight:700;display:block}
+  .win{font-size:9.5px;font-weight:900;color:var(--ok)}
   .rulestrip{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.55;margin-bottom:14px}
   .rulestrip b{color:var(--gold2)}
   .bbtns{display:flex;gap:8px;margin-bottom:10px}
   .bbtns button{flex:1;background:var(--card2);border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:14px;padding:12px 0;border-radius:10px;cursor:pointer}
   .bbtns button.sel{background:var(--gold);color:#1a1206}
+  .cstrip{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+  .ct{min-width:58px;height:80px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;font-size:8px;font-weight:800;color:#fff;padding:3px;background-size:cover;background-position:center;text-shadow:0 1px 3px #000;border:1px solid var(--line)}
+  .upzone{border:1px dashed var(--gold);color:var(--gold2);border-radius:12px;padding:14px;text-align:center;font-size:12px;font-weight:800;cursor:pointer;margin-bottom:8px;line-height:1.5}
+  .upzone small{display:block;color:var(--dim);font-weight:400;margin-top:4px}
+  .uprev{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
+  .upimg{width:56px;height:74px;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--line)}
 
   /* modal + toast */
   .mbox{position:fixed;inset:0;background:rgba(5,2,10,.75);display:none;align-items:flex-end;justify-content:center;z-index:50}
@@ -290,8 +297,8 @@
       <div class="vhead"><h2>🔨 Auction</h2><span class="who">tap a card to bid</span></div>
       <div class="vwrap">
         <div class="rulestrip"><b>How bidding works:</b> bids are binding. Bid at least the increment above the current price — <b>any bid in the last 2 min extends the clock</b> (no snipers). Win → PayNow within 24h → seller ships in 3 days. 2 unpaid wins = suspended from bidding. Auctions require verified product photos. Private max-bids (we bid for you up to your limit) come with the live build.</div>
-        <div id="alist"></div>
-        <button class="listbtn" onclick="toast('Start an auction: card photo + reserve + duration → we verify the card is real & in hand → auction goes live.')">+ Start an auction (verified sellers)</button>
+        <div id="alist" class="agrid"></div>
+        <button class="listbtn" onclick="openCreate()">+ Start an auction — upload card photos (verified sellers)</button>
       </div>
     </section>
 
@@ -325,9 +332,23 @@
 <div class="mbox" id="ambox"><div class="sheet">
   <h3 id="atitle">Bid</h3>
   <div class="mprice" id="aprice"></div>
+  <div class="cstrip" id="acstrip"></div>
   <div class="bbtns" id="abtns"></div>
   <button class="go" id="ago" onclick="confirmBid()">Place bid (demo)</button>
   <button class="cancel" onclick="document.getElementById('ambox').classList.remove('on')">Cancel · bids are binding in the live build</button>
+</div></div>
+<div class="mbox" id="cmbox"><div class="sheet">
+  <h3>Start an auction</h3>
+  <div class="mprice">Photos first — condition must be visible. We verify before it goes live.</div>
+  <label class="upzone">📸 Add card photos (up to 6)<small>Front · Back · Flash shot for surface · Parallel numbering</small>
+    <input type="file" accept="image/*" multiple hidden onchange="handleFiles(this.files)"></label>
+  <div class="uprev" id="uprev"></div>
+  <div id="upct" style="font-size:10px;color:var(--dim);margin-bottom:8px"></div>
+  <input id="ctitle" placeholder="Card title (e.g. JJ Gabriel BA Auto — Man Utd)">
+  <input id="creserve" placeholder="Reserve price S$ (e.g. 200)" inputmode="numeric">
+  <select id="cdur" style="width:100%;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px;margin-bottom:10px"><option>24 hours</option><option>2 hours</option><option>3 days</option></select>
+  <button class="go" onclick="submitAuction()">Submit for verification</button>
+  <button class="cancel" onclick="document.getElementById('cmbox').classList.remove('on')">Cancel</button>
 </div></div>
 <div class="toast" id="toastEl"></div>
 
@@ -619,11 +640,11 @@ renderShows();
 
 /* ---------- auctions ---------- */
 const AUCTIONS=[
- {id:"a1",t:"JJ Gabriel BA Auto — MAN UTD RC (Netbuster)",by:"@bernardo_t · ✓verified seller",bid:1250,bids:14,inc:20,reserve:1000,endsIn:5*60+42,live:1,note:"THE chase card of Flagship 26/27. On-card, corners sharp."},
- {id:"a2",t:"Madjo Beast Mode RC /10 — ASTON VILLA",by:"@sam_o · ✓verified seller",bid:380,bids:9,inc:20,reserve:450,endsIn:26*3600,live:1,note:"Beast Mode parallel, /10. Market comp: £462 sold."},
- {id:"a3",t:"Hasselbaink Golden Boot On-Card Auto — LEEDS",by:"@kevin_t · unverified (awaiting review)",bid:210,bids:6,inc:10,reserve:200,endsIn:5*3600+12,live:1,note:"One of 10 Golden Boot autos. Cult legend."},
- {id:"a4",t:"Max Dowman Gold Lion — ARSENAL",by:"@hafiz_r · ✓verified seller",bid:112,bids:5,inc:10,reserve:80,endsIn:0,live:0,winner:"Weiming L.",note:"SOLD — payment window open, ships within 3 days."},
- {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,note:"Reserve not met — auto relisted at seller's request."}
+ {id:"a1",t:"JJ Gabriel BA Auto — MAN UTD RC (Netbuster)",by:"@bernardo_t · ✓verified seller",bid:1250,bids:14,inc:20,reserve:1000,endsIn:5*60+42,live:1,photos:4,bg:"linear-gradient(140deg,#7a0f1e,#31050c)",label:"JJ GABRIEL<br>BA AUTO<br>RC · NETBUSTER"},
+ {id:"a2",t:"Madjo Beast Mode RC /10 — ASTON VILLA",by:"@sam_o · ✓verified seller",bid:380,bids:9,inc:20,reserve:450,endsIn:26*3600,live:1,photos:5,bg:"linear-gradient(140deg,#5c0f2e,#240713)",label:"MADJO<br>BEAST MODE<br>/10"},
+ {id:"a3",t:"Hasselbaink Golden Boot On-Card Auto — LEEDS",by:"@kevin_t · unverified (awaiting review)",bid:210,bids:6,inc:10,reserve:200,endsIn:5*3600+12,live:1,photos:3,bg:"linear-gradient(140deg,#e30613,#3d040a)",label:"HASSELBAINK<br>GOLDEN BOOT<br>ON-CARD AUTO"},
+ {id:"a4",t:"Max Dowman Gold Lion — ARSENAL",by:"@hafiz_r · ✓verified seller",bid:112,bids:5,inc:10,reserve:80,endsIn:0,live:0,winner:"Weiming L.",photos:3,bg:"linear-gradient(140deg,#8a1c2b,#320a10)",label:"DOWMAN<br>GOLD LION"},
+ {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,photos:2,bg:"linear-gradient(140deg,#c8102e,#3a0612)",label:"RAYAN<br>DR #2<br>RC"}
 ];
 const myBids=JSON.parse(localStorage.getItem(LS+"bids")||"{}");
 function fmtLeft(s){
@@ -633,21 +654,26 @@ function fmtLeft(s){
   if(h>0)return h+"h "+String(m).padStart(2,"0")+"m";
   return m+"m "+String(sec).padStart(2,"0")+"s";
 }
+function thumbStyle(a){return a.shot?`background-image:url(${a.shot})`:`background:${a.bg||"linear-gradient(140deg,#3a2a55,#1a1030)"}`}
 function renderAuctions(){
   const al=document.getElementById("alist");al.innerHTML="";
   AUCTIONS.forEach(a=>{
-    const el=document.createElement("div");el.className="arow";
+    const el=document.createElement("div");
+    el.className="acard"+(a.pending?" pend":"");
     const hot=a.live&&a.endsIn>0&&a.endsIn<120;
     const resMet=a.bid>=a.reserve;
-    let badge=a.live?(resMet?'<span class="resv met">RESERVE MET</span>':'<span class="resv no">RESERVE NOT MET</span>')
-      :(a.winner?'<span class="soldtag">SOLD S$'+a.bid+"</span>":'<span class="resv no">NO SALE — RELISTED</span>');
-    el.innerHTML=`<div class="top"><div style="flex:1"><h3>${a.t}</h3><div class="by">${a.by}</div></div>
-      <span class="clock ${a.live?(hot?"hot":""):"ended"}" data-c="${a.id}">${a.live?"⏱ ":""}${fmtLeft(a.endsIn)}</span></div>
-      <div class="bidline"><div class="cur">S$${a.bid}<small>${a.bids} bids · next min S$${a.bid+a.inc}</small></div>
-      <div style="text-align:right">${badge}<div class="bidc" style="margin-top:5px">${myBids[a.id]===a.bid?"▲ YOU'RE WINNING":a.live?"tap to bid":"archived"}</div></div></div>
-      ${a.note?`<div class="by" style="margin-top:8px;color:${a.winner?"var(--ok)":"var(--dim)"}">${a.note}</div>`:""}`;
+    const timer=a.pending?'<span class="atimer end">⏳ VERIFYING</span>'
+      :`<span class="atimer ${a.live?(hot?"hot":""):"end"}" data-c="${a.id}">${a.live?"⏱":"⬛"} ${a.live?fmtLeft(a.endsIn):"ENDED"}</span>`;
+    const flag=a.pending?'<span class="aflag no">PENDING</span>'
+      :(a.live?(resMet?'<span class="aflag">RESERVE MET</span>':'<span class="aflag no">RESERVE N/M</span>')
+      :(a.winner?'<span class="aflag">SOLD</span>':'<span class="aflag no">NO SALE</span>'));
+    el.innerHTML=`<div class="athumb" style="${thumbStyle(a)}">${a.shot?"":a.label||""}${timer}${flag}${a.photos?`<span class="aphotos">📸 ${a.photos}</span>`:""}</div>
+      <div class="abody"><h3>${a.t}</h3>
+      <div class="abidrow"><div class="cur">S$${a.bid}<small>${a.bids} bids${a.live?" · next S$"+(a.bid+a.inc):(a.winner?" · won by @"+a.winner.split(" ")[0].toLowerCase():" · relisted")}</small></div>
+      ${myBids[a.id]===a.bid&&a.live?'<span class="win">▲ YOU LEAD</span>':""}</div></div>`;
     el.onclick=()=>{
-      if(!a.live){toast(a.winner?"Won by "+a.winner+" — PayNow window 24h, then shipping proof posted to the room.":"No sale — reserve protects the seller, nothing ships.");return}
+      if(a.pending){toast("⏳ In verification — we check the card is real & in hand. Bids unlock once approved.");return}
+      if(!a.live){toast(a.winner?"Won by "+a.winner+" — PayNow 24h, then shipping proof posted to the room.":"No sale — reserve protects the seller. Relisted by seller.");return}
       openBid(a);
     };
     al.appendChild(el);
@@ -657,6 +683,12 @@ let selA=null,bidAmt=0;
 function openBid(a){
   selA=a;bidAmt=a.bid+a.inc;
   document.getElementById("atitle").textContent=a.t;
+  const labels=["FRONT","BACK","FLASH"];
+  const strip=labels.map((l,i)=>{
+    const shot=a.shots&&a.shots[i]?`background-image:url(${a.shots[i]})`:`background:${a.bg||"#333"}`;
+    return `<div class="ct" style="${shot}">${l}${a.shots?"":" (demo)"}</div>`;
+  }).join("");
+  document.getElementById("acstrip").innerHTML=strip+`<div class="ct" style="background:var(--card2);display:flex;align-items:center;color:var(--dim);font-weight:700;line-height:1.4">${a.photos||3} condition<br>photos</div>`;
   document.getElementById("abtns").innerHTML=[1,2,4].map(k=>{
     const v=a.bid+a.inc*k;
     return `<button class="${v===bidAmt?"sel":""}" onclick="setBid(${v},this)">S$${v}</button>`;
@@ -671,7 +703,7 @@ function setBid(v,btn){
 }
 function updBidLabel(){
   const a=selA;
-  document.getElementById("aprice").textContent="Your bid: S$"+bidAmt+(bidAmt>a.reserve?" · reserve met":"")+(a.endsIn<=120?" · ⚡ placed in final minutes — clock will extend":"");
+  document.getElementById("aprice").textContent="Your bid: S$"+bidAmt+(bidAmt>a.reserve?" · reserve met":"")+(a.endsIn<=120?" · ⚡ final minutes — clock will extend":"");
 }
 function confirmBid(){
   const a=selA;
@@ -684,10 +716,36 @@ function confirmBid(){
   document.getElementById("ambox").classList.remove("on");
   renderAuctions();
 }
+/* create auction w/ photo upload (works on phone — camera roll & camera) */
+const uploads=[];
+function openCreate(){uploads.length=0;renderUp();document.getElementById("cmbox").classList.add("on")}
+function handleFiles(files){
+  [...files].slice(0,6-uploads.length).forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{uploads.push(e.target.result);renderUp()};
+    r.readAsDataURL(f);
+  });
+}
+function renderUp(){
+  const p=document.getElementById("uprev");p.innerHTML="";
+  uploads.forEach(u=>{const d=document.createElement("div");d.className="upimg";d.style.backgroundImage="url("+u+")";p.appendChild(d)});
+  document.getElementById("upct").textContent=uploads.length?uploads.length+"/6 photos — make sure the flash shot shows the surface":"No photos yet — front, back and a flash shot speed up verification.";
+}
+function submitAuction(){
+  if(!uploads.length){toast("Add at least 1 photo — verification needs to see the card.");return}
+  const t=document.getElementById("ctitle").value.trim()||"Untitled card";
+  const res=parseInt(document.getElementById("creserve").value)||0;
+  const dur=document.getElementById("cdur").value==="2 hours"?7200:document.getElementById("cdur").value==="3 days"?259200:86400;
+  AUCTIONS.unshift({id:"u"+Date.now(),t:t,by:"You · pending verification",bid:res>0?Math.round(res*.6):10,bids:0,inc:10,reserve:res,endsIn:dur,live:1,pending:1,shot:uploads[0],shots:uploads,photos:uploads.length});
+  document.getElementById("cmbox").classList.remove("on");
+  renderAuctions();
+  toast("✅ Submitted — you'd now appear in the admin Telegram queue with ✅ Approve / ❌ Reject buttons.");
+  add(mk({t:"sys",m:"⏳ New auction submitted — pending product verification"}));
+}
 renderAuctions();
 setInterval(()=>{
-  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;renderAuctions()}}});
-  document.querySelectorAll(".clock[data-c]").forEach(c=>{
+  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;renderAuctions();add(mk({t:"sys",m:"🔨 Auction ended: "+a.t.split("—")[0].trim()+" — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)")}))}}});
+  document.querySelectorAll(".atimer[data-c]").forEach(c=>{
     const a=AUCTIONS.find(x=>x.id===c.dataset.c);if(!a||!a.live)return;
     c.textContent="⏱ "+fmtLeft(a.endsIn);
     if(a.endsIn<120)c.classList.add("hot");
