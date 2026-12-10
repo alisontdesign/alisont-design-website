@@ -13,6 +13,8 @@ showBreadCrumbs: true
 
 A cracked plate on the expressway is more than cosmetic — an unreadable registration number is an offence, and on sealed schemes the replacement has strict steps and deadlines. Here is the official process.
 
+**New (Dec 2026):** if your car is an EV or PHEV, every plate changes colour — see the [new EV number plate guide](/articles/ev-number-plate-singapore/) for dates, fines and the one-year replacement window.
+
 ## Why you can't ignore a damaged plate
 
 You cannot keep or use a vehicle without displaying the correct registration number assigned to it, and on schemes where sealing applies you must seal by the stipulated deadline — otherwise you face a fine of up to $2,000 or imprisonment up to 6 months [4]. The plate itself must present the number fully: characters 70 mm high and easily distinguishable, nothing obscuring them [3].

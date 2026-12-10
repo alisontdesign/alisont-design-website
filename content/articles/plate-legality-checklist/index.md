@@ -12,6 +12,8 @@ showBreadCrumbs: true
 ---
 Most plate offences in Singapore are not committed by criminals — they are committed by owners who never knew the rule. A frame bought online, a bulb that died quietly, a plate clipped on slightly crooked at a workshop. Here are the seven checks that cover nearly everything, each one quoted from the actual rules.
 
+**Heads-up for EV and PHEV owners:** from 1 March 2027 the base colour itself changes — see the [new EV number plate guide](/articles/ev-number-plate-singapore/) for the dates and fines.
+
 ## 1. The colours match your plate type
 
 LTA's [standard registration page](https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/vehicle-types-and-registrations/car/standard_registration.html) allows two schemes for ordinary vehicles. Default: "The vehicle registration number should be in white lettering on a black background." If your plate is reflective material, the scheme flips: "For the front, the licence plate should have black lettering on a white background" and "For the back, the licence plate should have black lettering on a yellow background". Grey, chrome, neon or 'matte carbon' plate backgrounds are not on the list — but matte *finish* in a legal colour is fine, which is what our [matte on matte build](/catalogue/3d-matte-on-matte/) demonstrates.
