@@ -26,6 +26,11 @@
   weight = 30
 
 [[main]]
+  name = "EV Plates"
+  url = "/ev-number-plate/"
+  weight = 35
+
+[[main]]
   name = "Checksum Tool"
   url = "/plate-checksum/"
   weight = 40
