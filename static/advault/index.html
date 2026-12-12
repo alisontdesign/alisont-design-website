@@ -160,6 +160,22 @@
   .calnote b{color:var(--gold2)}
 
   /* AUCTION */
+  .afilter{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}
+  .afilter button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer}
+  .afilter button.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+  .wbtn{position:absolute;bottom:8px;left:8px;background:rgba(10,5,20,.65);border:none;border-radius:8px;font-size:15px;padding:4px 9px;cursor:pointer;z-index:3;backdrop-filter:blur(4px);color:#fff}
+  .statlead{color:var(--ok);font-weight:900;font-size:11px}
+  .statout{color:#ff7b7b;font-weight:900;font-size:11px}
+  .maxrow{display:flex;gap:8px;margin:10px 0 4px}
+  .maxrow input{flex:1;min-width:0;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px}
+  .maxrow button{background:var(--card2);border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:0 18px;font-weight:900;cursor:pointer}
+  .maxnote{font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:6px}
+  .maxnote.onx{color:var(--gold2)}
+  .bhist{margin:10px 0 4px;border-top:1px dashed var(--line);padding-top:8px}
+  .bhist .hh{font-size:11px;font-weight:900;letter-spacing:1.2px;color:var(--dim);margin-bottom:4px}
+  .bhist div.bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:3px 0}
+  .bhist div.bl b{color:var(--text)}
+  .bhist div.bl.me b,.bhist div.bl.me{color:var(--gold2)}
   .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .acard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .1s}
   .acard:active{transform:scale(.97)}
@@ -304,9 +320,15 @@
 
     <!-- AUCTION -->
     <section class="view" id="v-auction">
-      <div class="vhead"><h2>🔨 Auction</h2><span class="who">tap a card to bid</span></div>
+      <div class="vhead"><h2>🔨 Auction</h2><span class="who" id="acount"></span></div>
       <div class="vwrap">
-        <div class="rulestrip"><b>How bidding works:</b> bids are binding. Bid at least the increment above the current price — <b>any bid in the last 2 min extends the clock</b> (no snipers). Win → PayNow within 24h → seller ships in 3 days. 2 unpaid wins = suspended from bidding. Auctions require verified product photos. Private max-bids (we bid for you up to your limit) come with the live build.</div>
+        <div class="afilter" id="afilter">
+          <button class="on" data-f="live" onclick="setAF('live')">Live now</button>
+          <button data-f="ending" onclick="setAF('ending')">⏱ Ending today</button>
+          <button data-f="watch" onclick="setAF('watch')">♥ Watching</button>
+          <button data-f="ended" onclick="setAF('ended')">⬛ Ended</button>
+        </div>
+        <div class="rulestrip"><b>The rules, short:</b> bids are binding · proxy max-bids fight for you automatically · any bid in the last 2 min extends the clock (no snipers) · win → PayNow 24h → ship 3 days · 2 unpaid wins = suspended. Every auction needs 4 condition photos, kept as evidence.</div>
         <div id="alist" class="agrid"></div>
         <button class="listbtn" onclick="openCreate()">+ Start an auction — upload card photos (verified sellers)</button>
       </div>
@@ -344,6 +366,9 @@
   <div class="mprice" id="aprice"></div>
   <div class="cstrip" id="acstrip"></div>
   <div class="bbtns" id="abtns"></div>
+  <div class="maxrow"><input id="amax" placeholder="Auto-bid up to S$ ___ (private max)" inputmode="numeric"><button onclick="setMax()">Set</button></div>
+  <div class="maxnote" id="amxnote">💡 <b>Auto-bid (proxy):</b> we bid the minimum needed for you, only when someone outbids you, never above your max. Set S$700 and you can close the app and sleep — the system fights for you.</div>
+  <div class="bhist" id="ahist"></div>
   <button class="go" id="ago" onclick="confirmBid()">Place bid (demo)</button>
   <button class="cancel" onclick="document.getElementById('ambox').classList.remove('on')">Cancel · bids are binding in the live build</button>
 </div></div>
@@ -657,9 +682,20 @@ const AUCTIONS=[
  {id:"a2",t:"Madjo Beast Mode RC /10 — ASTON VILLA",by:"@sam_o · ✓verified seller",bid:380,bids:9,inc:20,reserve:450,endsIn:26*3600,live:1,photos:5,bg:"linear-gradient(140deg,#5c0f2e,#240713)",label:"MADJO<br>BEAST MODE<br>/10"},
  {id:"a3",t:"Hasselbaink Golden Boot On-Card Auto — LEEDS",by:"@kevin_t · unverified (awaiting review)",bid:210,bids:6,inc:10,reserve:200,endsIn:5*3600+12,live:1,photos:3,bg:"linear-gradient(140deg,#e30613,#3d040a)",label:"HASSELBAINK<br>GOLDEN BOOT<br>ON-CARD AUTO"},
  {id:"a4",t:"Max Dowman Gold Lion — ARSENAL",by:"@hafiz_r · ✓verified seller",bid:112,bids:5,inc:10,reserve:80,endsIn:0,live:0,winner:"Weiming L.",photos:3,bg:"linear-gradient(140deg,#8a1c2b,#320a10)",label:"DOWMAN<br>GOLD LION"},
- {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,photos:2,bg:"linear-gradient(140deg,#c8102e,#3a0612)",label:"RAYAN<br>DR #2<br>RC"}
+ {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,photos:2,bg:"linear-gradient(140deg,#c8102e,#3a0612)",label:"RAYAN<br>DR #2<br>RC"},
+ {id:"a6",t:"Dowman AR-MD Auto Relic /99 — ARSENAL",by:"@sgcardz · ✓verified seller",bid:265,bids:11,inc:15,reserve:250,endsIn:19*60,live:1,photos:4,bg:"linear-gradient(140deg,#6b1530,#26060f)",label:"DOWMAN<br>AR-MD RELIC<br>/99"}
 ];
 const myBids=JSON.parse(localStorage.getItem(LS+"bids")||"{}");
+const PROXY=JSON.parse(localStorage.getItem(LS+"proxy")||"{}");
+const WATCH=new Set(JSON.parse(localStorage.getItem(LS+"watch")||"[]"));
+const BOTN=["bernardo_t","hafiz_r","weiming_l","sam_o","jason_k","fikri_a","aiman_n","weijie_c"];
+let aF="live";
+function setAF(f){aF=f;document.querySelectorAll("#afilter button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderAuctions()}
+function toggleWatch(e,id){e.stopPropagation();WATCH.has(id)?WATCH.delete(id):WATCH.add(id);localStorage.setItem(LS+"watch",JSON.stringify([...WATCH]));renderAuctions();toast(WATCH.has(id)?"♥ Watching — you'll get a Telegram ping 10 min before it ends":"Removed from watchlist")}
+/* seed a plausible bid history for each auction */
+const HISTORY={};
+AUCTIONS.forEach(a=>{HISTORY[a.id]=[];const n=[...BOTN].sort(()=>Math.random()-.5);let p=Math.max(10,a.bid-a.inc*a.bids);for(let i=a.bids;i>0;i--){p+=a.inc;HISTORY[a.id].push({by:n[(a.bids-i)%n.length],amt:p,me:false})}if(a.winner)HISTORY[a.id].push({by:a.winner.split(" ")[0].toLowerCase(),amt:a.bid,me:false})});
+function histHTML(a){const h=(HISTORY[a.id]||[]).slice(-4).reverse();if(!h.length)return"";return"<div class='hh'>RECENT BIDS</div>"+h.map(x=>`<div class="bl${x.me?" me":""}"><span>@${x.me?"you":x.by}</span><b>S$${x.amt}</b></div>`).join("")}
 function fmtLeft(s){
   if(s<=0)return"ENDED";
   const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
@@ -670,7 +706,16 @@ function fmtLeft(s){
 function thumbStyle(a){return a.shot?`background-image:url(${a.shot})`:`background:${a.bg||"linear-gradient(140deg,#3a2a55,#1a1030)"}`}
 function renderAuctions(){
   const al=document.getElementById("alist");al.innerHTML="";
-  AUCTIONS.forEach(a=>{
+  let list=AUCTIONS.slice();
+  if(aF==="live")list=list.filter(a=>a.live||a.pending);
+  if(aF==="ending")list=list.filter(a=>a.live&&!a.pending&&a.endsIn<22*3600);
+  if(aF==="watch")list=list.filter(a=>WATCH.has(a.id));
+  if(aF==="ended")list=list.filter(a=>!a.live&&!a.pending);
+  list.sort((x,y)=>(x.pending?1:0)-(y.pending?1:0)||(x.live?x.endsIn:9e9)-(y.live?y.endsIn:9e9));
+  const nLive=AUCTIONS.filter(a=>a.live&&!a.pending).length;
+  document.getElementById("acount").textContent=nLive+" live · ending-soon first";
+  if(!list.length){al.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--dim);padding:30px;font-weight:700">'+(aF==="watch"?"No cards watched yet — tap ♥ on any auction.":"Nothing here right now.")+'</div>';return}
+  list.forEach(a=>{
     const el=document.createElement("div");
     el.className="acard"+(a.pending?" pend":"");
     const hot=a.live&&a.endsIn>0&&a.endsIn<120;
@@ -680,10 +725,11 @@ function renderAuctions(){
     const flag=a.pending?'<span class="aflag no">PENDING</span>'
       :(a.live?(resMet?'<span class="aflag">RESERVE MET</span>':'<span class="aflag no">RESERVE N/M</span>')
       :(a.winner?'<span class="aflag">SOLD</span>':'<span class="aflag no">NO SALE</span>'));
-    el.innerHTML=`<div class="athumb" style="${thumbStyle(a)}">${a.shot?"":a.label||""}${timer}${flag}${a.photos?`<span class="aphotos">📸 ${a.photos}</span>`:""}</div>
+    const lead=myBids[a.id]===a.bid&&a.live?'<span class="statlead">▲ YOU LEAD</span>':(myBids[a.id]&&a.live&&myBids[a.id]<a.bid?'<span class="statout">▼ OUTBID</span>':"");
+    el.innerHTML=`<div class="athumb" style="${thumbStyle(a)}">${a.shot?"":a.label||""}${timer}${flag}<button class="wbtn" onclick="toggleWatch(event,'${a.id}')">${WATCH.has(a.id)?"♥":"♡"}</button>${a.photos?`<span class="aphotos">📸 ${a.photos}</span>`:""}</div>
       <div class="abody"><h3>${a.t}</h3>
       <div class="abidrow"><div class="cur">S$${a.bid}<small>${a.bids} bids${a.live?" · next S$"+(a.bid+a.inc):(a.winner?" · won by @"+a.winner.split(" ")[0].toLowerCase():" · relisted")}</small></div>
-      ${myBids[a.id]===a.bid&&a.live?'<span class="win">▲ YOU LEAD</span>':""}</div></div>`;
+      ${lead}${PROXY[a.id]&&a.live?'<span class="statlead" style="font-size:10px">🤖 max S$'+PROXY[a.id]+'</span>':""}</div></div>`;
     el.onclick=()=>{
       if(a.pending){toast("⏳ In verification — we check the card is real & in hand. Bids unlock once approved.");return}
       if(!a.live){toast(a.winner?"Won by "+a.winner+" — PayNow 24h, then shipping proof posted to the room.":"No sale — reserve protects the seller. Relisted by seller.");return}
@@ -706,8 +752,21 @@ function openBid(a){
     const v=a.bid+a.inc*k;
     return `<button class="${v===bidAmt?"sel":""}" onclick="setBid(${v},this)">S$${v}</button>`;
   }).join("");
+  document.getElementById("amax").value=PROXY[a.id]||"";
+  document.getElementById("amxnote").className="maxnote"+(PROXY[a.id]?" onx":"");
+  document.getElementById("amxnote").innerHTML=PROXY[a.id]?"🤖 <b>Auto-bid active: S$"+PROXY[a.id]+" max.</b> We only bid what's needed to keep you on top — never a sen more. Tap Set to change it.":"💡 <b>Auto-bid (proxy):</b> we bid the minimum needed for you, only when someone outbids you, never above your max. Set S$700 and you can close the app and sleep — the system fights for you.";
+  document.getElementById("ahist").innerHTML=histHTML(a);
   updBidLabel();
   document.getElementById("ambox").classList.add("on");
+}
+function setMax(){
+  const v=parseInt(document.getElementById("amax").value)||0;
+  if(v<=selA.bid){toast("Max must be above the current bid (S$"+selA.bid+").");return}
+  PROXY[selA.id]=v;localStorage.setItem(LS+"proxy",JSON.stringify(PROXY));
+  if(bidAmt>v)bidAmt=v;
+  toast("🤖 Auto-bid set: we fight for you up to S$"+v+" — other bidders can't see it.");
+  add(mk({t:"sys",m:"🤖 @you set a private max bid of S$"+v+" on "+selA.t.split("—")[0].trim()}));
+  renderAuctions();document.getElementById("ambox").classList.remove("on");
 }
 function setBid(v,btn){
   bidAmt=v;
@@ -721,14 +780,43 @@ function updBidLabel(){
 function confirmBid(){
   const a=selA;
   if(bidAmt<=a.bid){toast("Must beat the current bid.");return}
+  const mx=parseInt(document.getElementById("amax").value)||0;
+  if(mx>bidAmt){PROXY[a.id]=mx;localStorage.setItem(LS+"proxy",JSON.stringify(PROXY))}
   a.bid=bidAmt;a.bids++;
   if(a.endsIn<=120&&a.endsIn>0){a.endsIn=Math.max(a.endsIn,120);toast("⚡ Bid in final minutes — clock extended to 2:00. No sniping here.")}
-  else toast("You're the high bidder (demo). Outbid pings come via Telegram in the live build.");
+  else toast(mx?"🤖 Bid S$"+bidAmt+" placed, auto-bid armed to S$"+mx+". Close the app, we'll fight for you.":"You're the high bidder. Watch this space — someone will answer you…");
   myBids[a.id]=a.bid;localStorage.setItem(LS+"bids",JSON.stringify(myBids));
+  HISTORY[a.id].push({by:"you",amt:bidAmt,me:true});
   add(mk({t:"sys",m:"🔨 New high bid S$"+a.bid+" on "+a.t.split("—")[0].trim()+" ("+a.bids+" bids)"}));
   document.getElementById("ambox").classList.remove("on");
   renderAuctions();
+  /* a real auction is never quiet — someone answers within seconds */
+  setTimeout(()=>{if(a.live&&a.endsIn>0&&Math.random()<.8)applyRival(a)},5e3+Math.random()*12e3);
 }
+function applyRival(a){
+  const nb=a.bid+a.inc;
+  a.bid=nb;a.bids++;
+  HISTORY[a.id].push({by:BOTN[Math.floor(Math.random()*BOTN.length)],amt:nb,me:false});
+  const p=PROXY[a.id];
+  if(p&&myBids[a.id]&&p>=nb){
+    myBids[a.id]=nb;localStorage.setItem(LS+"bids",JSON.stringify(myBids));
+    HISTORY[a.id].push({by:"you",amt:nb,me:true});
+    toast("🤖 Auto-bid defended your lead at S$"+nb+" on "+a.t.split("—")[0].trim()+" — still under your max.");
+    add(mk({t:"sys",m:"🤖 Auto-bid S$"+nb+" on "+a.t.split("—")[0].trim()}));
+  }else if(myBids[a.id]&&myBids[a.id]<nb){
+    toast("🔨 OUTBID on "+a.t.split("—")[0].trim()+" — now S$"+nb+". Tap the card to raise. (Live: this ping hits your Telegram.)");
+    add(mk({t:"sys",m:"🔨 "+a.bids+" bids now on "+a.t.split("—")[0].trim()+" — S$"+nb}));
+  }
+  renderAuctions();
+}
+setInterval(()=>{
+  const live=AUCTIONS.filter(x=>x.live&&!x.pending&&x.endsIn>30);
+  if(!live.length)return;
+  live.forEach(a=>{
+    const heat=a.endsIn<3600?.18:a.endsIn<14*3600?.05:.015;
+    if(Math.random()<heat)applyRival(a);
+  });
+},9e3);
 /* create auction — fixed camera slots; tapping a slot opens the phone camera directly */
 const SLOT_ORDER=["front","back","side","corner"];
 let shots={};
@@ -765,7 +853,7 @@ function submitAuction(){
 }
 renderAuctions();
 setInterval(()=>{
-  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;renderAuctions();add(mk({t:"sys",m:"🔨 Auction ended: "+a.t.split("—")[0].trim()+" — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)")}))}}});
+  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;if(myBids[a.id]===a.bid&&a.bid>=a.reserve){a.winner="You";toast("🏆 YOU WON "+a.t.split("—")[0].trim()+" at S$"+a.bid+" — PayNow within 24h, seller ships in 3 days, proof posted to the room.")}else if(WATCH.has(a.id)){toast("♥ Watched auction ended — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)"))}renderAuctions();add(mk({t:"sys",m:"🔨 Auction ended: "+a.t.split("—")[0].trim()+" — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)")}))}}});
   document.querySelectorAll(".atimer[data-c]").forEach(c=>{
     const a=AUCTIONS.find(x=>x.id===c.dataset.c);if(!a||!a.live)return;
     c.textContent="⏱ "+fmtLeft(a.endsIn);
