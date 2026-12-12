@@ -29,7 +29,8 @@
 
   main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
   .view{display:none;flex:1;min-height:0}
-  .view.on{display:flex;flex-direction:column}
+  .view.on{display:flex;flex-direction:column;animation:vin .3s cubic-bezier(.22,.8,.36,1)}
+  @keyframes vin{from{opacity:0;transform:translateX(var(--slide,0))}to{opacity:1;transform:none}}
   .vwrap{width:100%;max-width:640px;margin:0 auto;padding:18px 16px 80px}
 
   .vhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);flex-shrink:0;gap:10px}
@@ -301,11 +302,11 @@
   <nav>
     <div class="logo">AD VAULT<small>BREAKS · SG</small></div>
     <div class="tabs">
-      <button class="tab on" data-v="chat"><span class="ic">💬</span>Chatroom<span class="cnt" id="navOnline">23</span></button>
-      <button class="tab" data-v="party"><span class="ic">🎉</span>Break Party<span class="cnt" id="navOpen">3 open</span></button>
-      <button class="tab" data-v="shows"><span class="ic">🎪</span>Shows</button>
+      <button class="tab" data-v="party"><span class="ic">🎉</span>Breaks<span class="cnt" id="navOpen">3 open</span></button>
+      <button class="tab" data-v="shows"><span class="ic">🎪</span>SG</button>
       <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
-      <button class="tab" data-v="market"><span class="ic">🃏</span>Marketplace</button>
+      <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat<span class="cnt" id="navOnline">23</span></button>
+      <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
     </div>
     <div class="navfoot">Free to join · leave anytime<br>✓ Product verified before any party goes live<br>Refund if party doesn't fill<br><br>Prototype build</div>
   </nav>
@@ -401,11 +402,11 @@
 </div>
 
 <div class="bottomnav">
-  <button class="tab on" data-v="chat"><span class="ic">💬</span>Chatroom</button>
-  <button class="tab" data-v="party"><span class="ic">🎉</span>Break Party</button>
-  <button class="tab" data-v="shows"><span class="ic">🎪</span>Shows</button>
+  <button class="tab" data-v="party"><span class="ic">🎉</span>Breaks</button>
+  <button class="tab" data-v="shows"><span class="ic">🎪</span>SG</button>
       <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
-  <button class="tab" data-v="market"><span class="ic">🃏</span>Marketplace</button>
+  <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat</button>
+  <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
 </div>
 
 <div class="mbox" id="mbox"><div class="sheet">
@@ -516,12 +517,37 @@ function save(){localStorage.setItem(LS+"mine",JSON.stringify(mine))}
 function joined(p){return p.spots.filter(s=>s.taken||mine[p.id+"|"+s.club]).length}
 
 /* ---------- tabs ---------- */
+const ORDER=["party","shows","auction","chat","market"];
 function go(v){
+  const cur=ORDER.findIndex(x=>document.getElementById("v-"+x).classList.contains("on"));
+  const dir=cur<0?0:Math.sign(ORDER.indexOf(v)-cur);
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
   document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
-  document.getElementById("v-"+v).classList.add("on");
+  const el=document.getElementById("v-"+v);
+  el.style.setProperty("--slide",dir>0?"5%":dir<0?"-5%":"0");
+  el.classList.add("on");
+  document.querySelector("main").scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"","#"+v);
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+/* swipe left/right to move between tabs (mobile) */
+let sx=0,sy=0,sok=false;
+const mn=document.querySelector("main");
+mn.addEventListener("touchstart",e=>{
+  if(document.querySelector(".mbox.on,.lz.on,.ulist.on")){sok=false;return}
+  if(e.target.closest(".afilter,.cstrip,.feed,input,textarea,button")){sok=false;return}
+  sok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+},{passive:true});
+mn.addEventListener("touchend",e=>{
+  if(!sok)return;sok=false;
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+  const cur=ORDER.find(x=>document.getElementById("v-"+x).classList.contains("on"))||"chat";
+  const i=ORDER.indexOf(cur)+(dx<0?1:-1);
+  if(i>=0&&i<ORDER.length)go(ORDER[i]);
+},{passive:true});
+/* deep-link: /advault/#auction opens Auction */
+if(location.hash&&ORDER.includes(location.hash.slice(1)))go(location.hash.slice(1));
 
 /* ---------- party list ---------- */
 function renderList(){
