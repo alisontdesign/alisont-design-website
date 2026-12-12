@@ -81,6 +81,9 @@
   .si .note{margin-top:7px;color:var(--gold2);font-size:12.5px}
   .bottomnav{display:none}
   @media(max-width:899px){
+    .pcard .top{gap:8px}
+    .pcard .top>div{flex:1 1 100%}
+    .pcard .top .pill{margin-left:0;align-self:flex-start;white-space:normal}
     nav{display:none}
     .vwrap{padding:8px 14px calc(84px + env(safe-area-inset-bottom))}
     .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--side);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -219,7 +222,7 @@ function renderParties(){
     const [cls,label]=PILL[p.status]||PILL.next;
     const maxh=Math.max(...p.spots.map(s=>s.hits));
     const card=document.createElement("div");card.className="pcard";
-    card.innerHTML='<div class="top"><div style="flex:1"><h3>'+p.name+'</h3><div class="sub">'+p.sub+'</div></div>'+
+    card.innerHTML='<div class="top"><div style="flex:1;min-width:240px"><h3>'+p.name+'</h3><div class="sub">'+p.sub+'</div></div>'+
       '<span class="pill '+cls+'">'+label+'</span></div>'+
       '<span class="vbadge">✓ SEALED PRODUCT VERIFIED · host: '+p.host+'</span>'+
       '<div class="spots">'+p.spots.map(s=>
@@ -247,7 +250,7 @@ function renderShows(){
 function renderAuctions(){
   const al=document.getElementById("alist");
   if(!AUCTIONS.length){
-    al.innerHTML='<div class="pcard"><div class="top"><div style="flex:1"><h3>No lots on the clock right now</h3>'+
+    al.innerHTML='<div class="pcard"><div class="top"><div style="flex:1;min-width:240px"><h3>No lots on the clock right now</h3>'+
       '<div class="sub">Auctions run in waves — every lot is photo-verified before it goes up. The moment one opens it hits the Telegram channel first, and it appears here too.</div></div>'+
       '<span class="pill next">⏳ NEXT WAVE — JOIN FOR FIRST LOOK</span></div>'+
       '<div class="grabrow"><a class="grab" href="'+TG+'" target="_blank" rel="noopener">✈ Get auction alerts on Telegram</a></div></div>';
@@ -255,7 +258,7 @@ function renderAuctions(){
   }
   AUCTIONS.forEach(a=>{
     const card=document.createElement("div");card.className="pcard";
-    card.innerHTML='<div class="top"><div style="flex:1"><h3>'+a.title+'</h3><div class="sub">seller: '+a.seller+' · reserve S$'+a.reserve+' · ends '+a.end+'</div></div>'+
+    card.innerHTML='<div class="top"><div style="flex:1;min-width:240px"><h3>'+a.title+'</h3><div class="sub">seller: '+a.seller+' · reserve S$'+a.reserve+' · ends '+a.end+'</div></div>'+
       '<span class="pill open">🔨 LIVE — '+a.bids+' bids</span></div>'+
       '<div class="grabrow"><a class="grab gold" href="'+(a.link||TG)+'" target="_blank" rel="noopener">✈ Bid on the channel post</a>'+
       '<span class="grabnote">Bid = binding. Last-2-min bids extend the clock.</span></div>';
