@@ -220,6 +220,29 @@
   .lzbtns{display:flex;gap:8px}
   .lzbtns button{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 16px;font-weight:900;font-size:14px}
   .lzhint{text-align:center;color:#6f5f8f;font-size:11px;padding:4px 10px calc(10px + env(safe-area-inset-bottom))}
+  /* Cardstock-style scanner */
+  .scan{position:fixed;inset:0;background:#000;z-index:95;display:none;flex-direction:column;align-items:center}
+  .scan.on{display:flex}
+  .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sguide{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);aspect-ratio:5/7;width:min(62vw,40vh);border:2px solid rgba(232,182,52,.85);border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.55);pointer-events:none}
+  .sguide i{position:absolute;width:26px;height:26px;border:5px solid var(--gold2);border-radius:5px}
+  .sguide .tl{top:-4px;left:-4px;border-right:none;border-bottom:none}
+  .sguide .tr{top:-4px;right:-4px;border-left:none;border-bottom:none}
+  .sguide .bl{bottom:-4px;left:-4px;border-right:none;border-top:none}
+  .sguide .br{bottom:-4px;right:-4px;border-left:none;border-top:none}
+  .shint{position:absolute;top:calc(env(safe-area-inset-top) + 14px);color:#fff;background:rgba(0,0,0,.6);padding:11px 16px;border-radius:999px;font-weight:800;font-size:13px;text-align:center;max-width:88%}
+  .shint.okx{color:#0f0;background:rgba(0,60,0,.7)}
+  .shint.warn{color:#ff8296;background:rgba(60,0,10,.7)}
+  .sbar{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-evenly;align-items:center;z-index:2}
+  .shut{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);cursor:pointer}
+  .shut:active{transform:scale(.9)}
+  .sc{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:12px;padding:15px 17px;font-size:16px;font-weight:900;cursor:pointer}
+  .srev{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:3}
+  .srev img{max-width:78vw;max-height:58vh;border-radius:12px;box-shadow:0 10px 60px #000}
+  .srevb{display:flex;gap:12px}
+  .srevb button{border-radius:12px;padding:14px 24px;font-weight:900;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:15px;cursor:pointer}
+  .srevb .sok{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+  .sscanhint{position:absolute;bottom:calc(118px + env(safe-area-inset-bottom));color:#9a8ac0;font-size:11px;text-align:center;padding:0 20px}
   .upzone{border:1px dashed var(--gold);color:var(--gold2);border-radius:12px;padding:14px;text-align:center;font-size:12px;font-weight:800;cursor:pointer;margin-bottom:8px;line-height:1.5}
   .upzone small{display:block;color:var(--dim);font-weight:400;margin-top:4px}
   .uprev{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
@@ -432,10 +455,10 @@
   <h3>Start an auction</h3>
   <div class="mprice">Snap the card with your camera — 4 fixed shots. Photos are locked to this auction.</div>
   <div class="slotgrid">
-    <label class="slot" id="slot-front"><span class="cam">📸</span>FRONT<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'front')"></label>
-    <label class="slot" id="slot-back"><span class="cam">📸</span>BACK<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'back')"></label>
-    <label class="slot" id="slot-side"><span class="cam">📸</span>SIDE<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'side')"></label>
-    <label class="slot" id="slot-corner"><span class="cam">📸</span>CORNERS<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'corner')"></label>
+    <div class="slot" id="slot-front" onclick="openScan('front')"><span class="cam">📸</span>FRONT<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'front')"></div>
+    <div class="slot" id="slot-back" onclick="openScan('back')"><span class="cam">📸</span>BACK<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'back')"></div>
+    <div class="slot" id="slot-side" onclick="openScan('side')"><span class="cam">📸</span>SIDE<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'side')"></div>
+    <div class="slot" id="slot-corner" onclick="openScan('corner')"><span class="cam">📸</span>CORNERS<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'corner')"></div>
   </div>
   <div class="evnote">🔒 <b>Evidence lock:</b> every shot is timestamped and stored with the listing. If a buyer disputes, we compare the shipped card against these photos — swapped card = permanent ban.</div>
   <input id="ctitle" placeholder="Card title (e.g. JJ Gabriel BA Auto — Man Utd)">
@@ -452,6 +475,21 @@
     <div class="lzbtns"><button onclick="lzZoom(1/1.35)">−</button><button onclick="lzReset()">⟲ 100%</button><button onclick="lzZoom(1.35)">+</button></div>
   </div>
   <div class="lzhint">pinch · double-tap · mouse-wheel to zoom — drag to pan · corners &amp; surface checked at 400%</div>
+</div>
+<div class="scan" id="scan">
+  <video id="scanv" autoplay playsinline muted></video>
+  <div class="sguide"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <div class="shint" id="shint">Fit the card flat inside the gold frame — avoid glare</div>
+  <div class="sscanhint">CardStock style: the gold frame guides your shot · sharpness is checked automatically · the photo is locked as listing evidence</div>
+  <div class="sbar">
+    <button class="sc" onclick="scanClose()">✕</button>
+    <button class="shut" id="shut" onclick="snap()"></button>
+    <button class="sc" onclick="scanLib()" title="Choose from library">🖼</button>
+  </div>
+  <div class="srev" id="srev">
+    <img id="simg" alt="captured">
+    <div class="srevb"><button onclick="scanRetake()">Retake</button><button class="sok" onclick="scanUse()">Use photo ✓</button></div>
+  </div>
 </div>
 <div class="toast" id="toastEl"></div>
 
@@ -907,9 +945,16 @@ setInterval(()=>{
     if(Math.random()<heat)applyRival(a);
   });
 },9e3);
-/* create auction — fixed camera slots; tapping a slot opens the phone camera directly */
+/* create auction — CardStock-style scanner; camera-slot photos locked as evidence */
 const SLOT_ORDER=["front","back","side","corner"];
 let shots={};
+function setShot(k,url){
+  shots[k]=url;
+  const el=document.getElementById("slot-"+k);
+  el.classList.add("done");
+  el.style.backgroundImage="url("+url+")";
+  el.querySelector(".lbl").textContent="✓ retake";
+}
 function openCreate(){
   shots={};
   SLOT_ORDER.forEach(k=>{const el=document.getElementById("slot-"+k);el.classList.remove("done");el.style.backgroundImage="";el.querySelector("input").value="";el.querySelector(".lbl").textContent=k==="front"||k==="back"?"required":"optional"});
@@ -919,15 +964,72 @@ function shotSlot(inp,k){
   const f=inp.files&&inp.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=e=>{
-    shots[k]=e.target.result;
-    const el=document.getElementById("slot-"+k);
-    el.classList.add("done");
-    el.style.backgroundImage="url("+e.target.result+")";
-    el.querySelector(".lbl").textContent="✓ retake";
+    setShot(k,e.target.result);
     const nxt=SLOT_ORDER.slice(SLOT_ORDER.indexOf(k)+1).filter(x=>!shots[x])[0];
     toast(nxt?"✓ "+k.toUpperCase()+" saved · next: "+nxt.toUpperCase():"All shots in — add title & reserve, then submit");
   };
   r.readAsDataURL(f);
+}
+/* ---------- CardStock-style live scanner ---------- */
+let scanStream=null,scanKey=null,scanShot=null;
+function scanHint(t,cls){const h=document.getElementById("shint");h.textContent=t;h.className="shint"+(cls?" "+cls:"")}
+async function openScan(k){
+  scanKey=k;scanShot=null;
+  document.getElementById("srev").style.display="none";
+  document.getElementById("scanv").style.display="block";
+  document.getElementById("shut").style.display="";
+  document.getElementById("scan").classList.add("on");
+  scanHint((k==="front"||k==="back")?k.toUpperCase()+" — required shot · fit the card flat inside the gold frame":k.toUpperCase()+" shot · get the detail filling the frame");
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    document.getElementById("scanv").srcObject=scanStream;
+  }catch(e){
+    scanHint("Camera not available here — opening your photo library instead");
+    setTimeout(()=>{scanClose();document.getElementById("slot-"+k).querySelector("input").click()},900);
+  }
+}
+function scanLib(){scanClose();document.getElementById("slot-"+scanKey).querySelector("input").click()}
+function scanClose(){
+  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+  document.getElementById("scan").classList.remove("on");
+}
+function snap(){
+  const v=document.getElementById("scanv");
+  if(!v.videoWidth){scanHint("Camera still warming up… one sec");return}
+  const ratio=5/7;let cw=v.videoWidth,ch=cw/ratio;
+  if(ch>v.videoHeight){ch=v.videoHeight;cw=ch*ratio}
+  const c=document.createElement("canvas");c.width=Math.round(cw);c.height=Math.round(ch);
+  c.getContext("2d").drawImage(v,(v.videoWidth-cw)/2,(v.videoHeight-ch)/2,cw,ch,0,0,c.width,c.height);
+  scanShot=c.toDataURL("image/jpeg",0.92);
+  /* sharpness = RMS of Laplacian on downscaled greyscale */
+  const sw=170,sh=Math.round(sw/ratio),sc=document.createElement("canvas");
+  sc.width=sw;sc.height=sh;
+  const sx=sc.getContext("2d");sx.drawImage(c,0,0,sw,sh);
+  const g=sx.getImageData(0,0,sw,sh).data,gr=new Float32Array(sw*sh);
+  for(let i=0;i<gr.length;i++)gr[i]=(g[i*4]+g[i*4+1]+g[i*4+2])/3;
+  let sum=0,n=0;
+  for(let y=1;y<sh-1;y++)for(let x=1;x<sw-1;x++){const i=y*sw+x;const L=4*gr[i]-gr[i-1]-gr[i+1]-gr[i-sw]-gr[i+sw];sum+=L*L;n++}
+  const sharp=Math.sqrt(sum/n);
+  document.getElementById("scanv").style.display="none";
+  document.getElementById("shut").style.display="none";
+  document.getElementById("srev").style.display="flex";
+  document.getElementById("simg").src=scanShot;
+  if(sharp<9)scanHint("⚠️ A bit blurry — corners and print lines must be sharp. Retake recommended.","warn");
+  else scanHint("✓ Sharp — good scan. Check all 4 corners are inside the crop, then Use photo.","okx");
+}
+function scanRetake(){
+  document.getElementById("srev").style.display="none";
+  document.getElementById("scanv").style.display="block";
+  document.getElementById("shut").style.display="";
+  scanHint("Steady… card flat, filling the gold frame, no glare");
+}
+function scanUse(){
+  if(!scanShot)return;
+  setShot(scanKey,scanShot);
+  scanClose();
+  const nxt=SLOT_ORDER.slice(SLOT_ORDER.indexOf(scanKey)+1).filter(x=>!shots[x])[0];
+  toast(nxt?"✓ "+scanKey.toUpperCase()+" locked · next: "+nxt.toUpperCase():"✓ All shots in — add title & reserve, then submit");
+  add(mk({t:"sys",m:"📸 "+scanKey.toUpperCase()+" condition scan captured — evidence locked ("+new Date().toLocaleString("en-SG")+")"}));
 }
 function submitAuction(){
   if(!shots.front||!shots.back){toast("FRONT and BACK shots are required — they are your evidence.");return}
