@@ -26,6 +26,10 @@
   .tab.on{background:var(--card2);color:var(--text)}
   .tab:hover{color:var(--text)}
   .navfoot{margin-top:auto;font-size:10px;color:#6f5f8d;padding:10px;line-height:1.6}
+  .tgbtn{display:block;margin:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#229ED9,#1a7fb3);color:#fff;font-size:12px;font-weight:700;text-align:center;text-decoration:none;letter-spacing:.3px}
+  .tgbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#102c40;border:1px solid #229ED9;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:#cfe8f8;line-height:1.5}
+  .tgbar a{background:#229ED9;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap}
+  a.tab{color:inherit;text-decoration:none;justify-content:center}
 
   main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
   .view{display:none;flex:1;min-height:0}
@@ -331,6 +335,7 @@
       <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat<span class="cnt" id="navOnline">23</span></button>
       <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
     </div>
+    <a class="tgbtn" href="https://t.me/advaultbreaks" target="_blank" rel="noopener">✈ JOIN ON TELEGRAM</a>
     <div class="navfoot">Free to join · leave anytime<br>✓ Product verified before any party goes live<br>Refund if party doesn't fill<br><br>Prototype build</div>
   </nav>
 
@@ -340,6 +345,7 @@
       <div class="vhead"><h2>💬 Chat</h2><span class="livepill"><i></i><span id="online">23 online</span></span></div>
       <div class="chatgrid">
         <div class="chatmain">
+          <div class="tgbar" style="margin:0 0 12px">💬 The <b>real</b> room lives on Telegram — this feed is a demo preview.<a href="https://t.me/advaultbreaks" target="_blank" rel="noopener">Join the Room ✈</a></div>
           <div class="feed" id="feed"></div>
         </div>
         <aside class="ulist" id="ulist">
@@ -357,6 +363,7 @@
       <div class="vhead"><h2>🎉 Breaks</h2><span class="who">scroll to see all running parties</span></div>
       <div class="vwrap">
         <div class="hostnote"><b>Every party is verified first:</b> hosts must prove the sealed physical product (video + product/serial number). Only verified parties go live — you'll see the badge on each card.</div>
+        <div class="tgbar">📣 Party opens + SOLD OUT pings go out on the AD VAULT Telegram channel first.<a href="https://t.me/advaultbreaks" target="_blank" rel="noopener">Get pinged ✈</a></div>
         <div id="plist"></div>
         <button class="listbtn" onclick="toast('Host a party: upload product video + serial/lot number → manual review (~24h) → party goes live.')">+ Host a break party (product validation required)</button>
       </div>
@@ -430,6 +437,7 @@
       <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
   <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat</button>
   <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
+  <a class="tab" href="https://t.me/advaultbreaks" target="_blank" rel="noopener"><span class="ic">✈</span>Telegram</a>
 </div>
 
 <div class="mbox" id="mbox"><div class="sheet">
