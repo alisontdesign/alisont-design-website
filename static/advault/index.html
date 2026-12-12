@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AD VAULT — Breaks & Marketplace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AD VAULT — Live Breaks · Singapore</title>
+<meta name="description" content="Sealed Topps breaks, ripped live in SG. Sold out = we rip, not sold = full refund. Community + spot grabs on Telegram.">
+<meta property="og:title" content="AD VAULT — Live Breaks · Singapore">
+<meta property="og:description" content="Sold out = we rip. Not sold = full refund. Join the community on Telegram.">
+<meta property="og:image" content="https://alisontdesign.com/pl-board/box.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230d0716'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e8b634' font-family='Arial' font-weight='bold'>A</text></svg>">
 <style>
   :root{
     --bg:#0d0716; --side:#120a1f; --card:#170d26; --card2:#1f1233; --line:#33214d;
@@ -12,1090 +18,217 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-
-  .app{display:flex;height:100dvh;overflow:hidden}
-
-  nav{width:210px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 10px}
-  .logo{font-weight:900;font-size:19px;letter-spacing:2px;color:var(--gold);padding:2px 10px}
-  .logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--dim);font-weight:600}
-  .tabs{margin-top:22px;display:flex;flex-direction:column;gap:4px}
-  .tab{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--dim);cursor:pointer;border:none;background:none;text-align:left}
-  .tab .ic{font-size:16px;width:20px;text-align:center}
-  .tab .cnt{margin-left:auto;font-size:10px;font-weight:900;background:rgba(232,182,52,.15);color:var(--gold2);padding:2px 7px;border-radius:999px}
+  body{background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--gold2)}
+  .app{display:flex;height:100%}
+  nav{width:230px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;flex-shrink:0}
+  .logo{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:1px;padding:6px 10px 2px}
+  .logo small{display:block;font-size:9px;color:var(--dim);letter-spacing:2px;font-weight:600}
+  .tabs{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  .tab{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--dim);font-size:15px;font-weight:600;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left;width:100%;font-family:inherit}
+  .tab .ic{width:22px;text-align:center}
   .tab.on{background:var(--card2);color:var(--text)}
   .tab:hover{color:var(--text)}
-  .navfoot{margin-top:auto;font-size:10px;color:#6f5f8d;padding:10px;line-height:1.6}
-  .tgbtn{display:block;margin:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(135deg,#229ED9,#1a7fb3);color:#fff;font-size:12px;font-weight:700;text-align:center;text-decoration:none;letter-spacing:.3px}
-  .tgbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#102c40;border:1px solid #229ED9;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;color:#cfe8f8;line-height:1.5}
-  .tgbar a{background:#229ED9;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap}
-  a.tab{color:inherit;text-decoration:none;justify-content:center}
-
+  .tgbtn{display:block;margin:14px 2px 0;padding:11px 12px;border-radius:10px;background:linear-gradient(135deg,#229ED9,#1a7fb3);color:#fff!important;font-size:13px;font-weight:700;text-align:center;text-decoration:none;letter-spacing:.3px}
+  .navfoot{margin-top:auto;font-size:10px;color:#6f5f8d;padding:10px;line-height:1.7}
   main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
   .view{display:none;flex:1;min-height:0}
-  .view.on{display:flex;flex-direction:column;animation:vin .3s cubic-bezier(.22,.8,.36,1)}
-  @keyframes vin{from{opacity:0;transform:translateX(var(--slide,0))}to{opacity:1;transform:none}}
-  .vwrap{width:100%;max-width:640px;margin:0 auto;padding:18px 16px 80px}
-
-  .vhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);flex-shrink:0;gap:10px}
-  .vhead h2{font-size:16px}
-  .vhead .who{font-size:11px;color:var(--dim);text-align:right}
-  .back{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer}
-
-  /* CHATROOM */
-  .feed{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px;scroll-behavior:smooth;width:100%;max-width:640px;margin:0 auto}
-  .msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;animation:in .3s;line-height:1.4}
-  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-  .msg b{color:var(--gold2)}
-  .msg.sys{background:rgba(232,182,52,.08);border-color:rgba(232,182,52,.35);color:var(--gold2);font-weight:700;text-align:center;font-size:12px}
-  .msg.join{background:rgba(61,220,132,.08);border-color:rgba(61,220,132,.3);color:#bff5d6;font-size:12px}
-  .chatbar{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-shrink:0}
-  .chatbar .in{max-width:640px;margin:0 auto;width:100%;display:flex;gap:8px}
-  .chatbar input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:14px;outline:none}
-  .chatbar input:focus{border-color:var(--gold)}
-  .chatbar button{background:var(--gold);border:none;color:#1a1206;font-weight:900;border-radius:10px;padding:0 16px}
-  .livepill{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ok)}
-  .livepill i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.4s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-
-  /* BREAK PARTY LIST */
-  .pcard{background:linear-gradient(160deg,#241040,#150a26);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;transition:transform .1s}
-  .pcard:active{transform:scale(.98)}
-  .pcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1px;padding:4px 8px;border-radius:999px;border:1px solid var(--gold);background:rgba(232,182,52,.15);color:var(--gold2);white-space:nowrap}
-  .pill.wait{border-color:var(--warn);background:rgba(240,161,60,.12);color:var(--warn)}
-  .pill.soon{border-color:var(--blue);background:rgba(34,158,217,.12);color:#7cc7f5}
-  .pcard h3{font-size:15px;margin:8px 0 2px;line-height:1.3}
-  .pcard .sub{color:var(--dim);font-size:11.5px;line-height:1.45}
-  .pcard .meta{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
-  .vbadge{font-size:10px;font-weight:800;color:var(--ok);border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.08);padding:3px 8px;border-radius:999px}
-  .vbadge.pend{color:var(--warn);border-color:rgba(240,161,60,.4);background:rgba(240,161,60,.08)}
-  .pbar{height:8px;border-radius:999px;background:#0d0716;overflow:hidden;margin-top:10px}
-  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-  .pmeta{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:6px;gap:8px;flex-wrap:wrap}
-  .pmeta b{color:var(--gold2)}
-  .hostrow{font-size:11px;color:var(--dim)}
-  .hostrow b{color:var(--text)}
-  .hostnote{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.5;margin-bottom:14px}
-  .hostnote b{color:var(--gold2)}
-  .listbtn{display:block;width:100%;margin-top:6px;background:var(--card);border:1px dashed var(--gold);color:var(--gold2);font-weight:800;font-size:14px;padding:13px;border-radius:12px;cursor:pointer}
-
-  /* PARTY DETAIL */
-  .party{background:linear-gradient(160deg,#241040,#150a26);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .pbody{padding:14px}
-  .party .sub{color:var(--dim);font-size:12px;line-height:1.5}
-  .fill{margin-top:12px;background:var(--card2);border-radius:12px;padding:11px}
-  .fill .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px}
-  .fill .row b{color:var(--gold2)}
-  .bar{height:9px;border-radius:999px;background:#0d0716;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
-  .fill .note{font-size:11px;color:var(--dim);margin-top:7px;line-height:1.5}
-  h4.sec{font-size:13px;margin:20px 0 3px;color:var(--gold2);letter-spacing:.5px}
-  .hint{font-size:11px;color:var(--dim);margin-bottom:9px}
-  .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-  .spot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;position:relative;min-height:82px;transition:transform .1s}
-  .spot:active{transform:scale(.97)}
-  .spot .club{font-weight:800;font-size:13px;line-height:1.2;padding-right:52px}
-  .spot .price{color:var(--gold2);font-weight:900;font-size:17px;margin-top:3px}
-  .spot .hits{font-size:10px;color:var(--dim);margin-top:2px}
-  .spot .status{position:absolute;top:9px;right:9px;font-size:9px;font-weight:900;letter-spacing:.6px;padding:3px 6px;border-radius:999px}
-  .s-open .status{background:rgba(232,182,52,.15);color:var(--gold2)}
-  .s-taken{opacity:.72;cursor:default}
-  .s-taken .status{background:rgba(168,151,196,.15);color:var(--dim)}
-  .s-me{border-color:var(--ok);opacity:1}
-  .s-me .status{background:rgba(61,220,132,.18);color:var(--ok)}
-
-  /* MARKETPLACE */
-  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .1s}
-  .item:active{transform:scale(.97)}
-  .thumb{height:110px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:13px;padding:10px;line-height:1.3;letter-spacing:.5px}
-  .item .ib{padding:10px 11px}
-  .item .pr{color:var(--gold2);font-weight:900;font-size:15px}
-  .item .ti{font-size:11px;color:var(--text);margin-top:3px;line-height:1.35}
-  .item .sl{font-size:10px;color:var(--dim);margin-top:5px;display:flex;justify-content:space-between}
-  .item .sl b{color:var(--ok);font-weight:700}
-
-  /* ONLINE LIST (ICQ/mIRC style) */
-  .chatgrid{flex:1;display:flex;min-height:0}
-  .chatmain{flex:1;display:flex;flex-direction:column;min-width:0}
-  .ulist{width:225px;flex-shrink:0;border-left:1px solid var(--line);overflow-y:auto;background:var(--side);padding:10px 8px}
-  .uh{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--dim);padding:4px 8px 8px;border-bottom:1px dashed var(--line);margin-bottom:6px}
-  .urow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12.5px}
-  .urow:hover{background:var(--card2)}
-  .urow .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-  .dot.on{background:var(--ok);box-shadow:0 0 6px rgba(61,220,132,.7)}
-  .dot.idle{background:#6f5f8d}
-  .dot.away{background:var(--warn)}
-  .urow .nm{font-weight:700}
-  .urow .st{color:var(--dim);font-size:10px;display:block;font-weight:400}
-  .urow.op .nm{color:var(--gold2)}
-  .urow .tagop{margin-left:auto;font-size:9px;color:var(--gold);font-weight:900}
-  .fab{display:none;position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;background:var(--side);border:1px solid var(--ok);color:var(--ok);font-weight:900;font-size:13px;padding:10px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-  .uback{display:none;position:fixed;inset:0;background:rgba(5,2,10,.6);z-index:44}
-  .uback.on{display:block}
-  .uclose{display:none;position:absolute;right:6px;top:2px;background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;line-height:1;padding:4px 6px}
-  .uh{position:relative}
-  @media(max-width:899px){.uclose{display:block}}
-  @media(min-width:900px){.ulist{display:block}}
-  @media(max-width:899px){
-    .ulist{display:none;position:fixed;right:0;top:0;bottom:0;z-index:45;width:250px;box-shadow:-8px 0 30px rgba(0,0,0,.6)}
-    .ulist.on{display:block}
-    .fab{display:block}
-  }
-
-  /* SHOWS */
-  .srow{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;transition:transform .1s}
-  .srow:active{transform:scale(.98)}
-  .dateb{flex-shrink:0;width:58px;background:var(--card2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}
-  .dateb b{font-size:16px;color:var(--gold2);line-height:1.1;text-align:center}
-  .dateb span{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--dim)}
-  .srow .si{flex:1;min-width:0}
-  .srow h3{font-size:14px;line-height:1.3;margin-bottom:3px}
-  .srow .when{font-size:11px;color:var(--gold2);font-weight:700}
-  .srow .venue{font-size:11px;color:var(--dim);margin-top:2px}
-  .srow .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-  .stag{font-size:9px;font-weight:800;letter-spacing:.5px;padding:3px 7px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
-  .sfoot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
-  .entry{font-size:10.5px;font-weight:800;color:var(--ok)}
-  .entry.paid{color:var(--warn)}
-  .going{background:none;border:1px solid var(--gold);color:var(--gold2);font-size:11px;font-weight:900;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
-  .going.on{background:var(--gold);color:#1a1206}
-  .calnote{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.5;margin-bottom:14px}
-  .calnote b{color:var(--gold2)}
-
-  /* AUCTION */
-  .afilter{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}
-  .afilter button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer}
-  .afilter button.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
-  .wbtn{position:absolute;bottom:8px;left:8px;background:rgba(10,5,20,.65);border:none;border-radius:8px;font-size:15px;padding:4px 9px;cursor:pointer;z-index:3;backdrop-filter:blur(4px);color:#fff}
-  .statlead{color:var(--ok);font-weight:900;font-size:11px}
-  .statout{color:#ff7b7b;font-weight:900;font-size:11px}
-  .maxrow{display:flex;gap:8px;margin:10px 0 4px}
-  .maxrow input{flex:1;min-width:0;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px}
-  .maxrow button{background:var(--card2);border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:0 18px;font-weight:900;cursor:pointer}
-  .maxnote{font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:6px}
-  .maxnote.onx{color:var(--gold2)}
-  .bhist{margin:10px 0 4px;border-top:1px dashed var(--line);padding-top:8px}
-  .bhist .hh{font-size:11px;font-weight:900;letter-spacing:1.2px;color:var(--dim);margin-bottom:4px}
-  .bhist div.bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:3px 0}
-  .bhist div.bl b{color:var(--text)}
-  .bhist div.bl.me b,.bhist div.bl.me{color:var(--gold2)}
-  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .acard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .1s}
-  .acard:active{transform:scale(.97)}
-  .acard.pend{opacity:.75}
-  .athumb{position:relative;height:clamp(178px,42vw,240px);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:11px;padding:10px;letter-spacing:.5px;background-size:cover;background-position:center;color:#fff}
-  .atimer{position:absolute;top:8px;left:8px;font-size:10px;font-weight:900;background:rgba(0,0,0,.65);color:var(--gold2);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px);font-variant-numeric:tabular-nums}
-  .atimer.hot{color:#ff8296;animation:pulse 1.2s infinite}
-  .atimer.end{color:#cfc4e6}
-  .aphotos{position:absolute;bottom:8px;right:8px;font-size:9px;font-weight:800;background:rgba(0,0,0,.6);color:#fff;padding:2px 7px;border-radius:999px}
-  .aflag{position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;padding:3px 7px;border-radius:999px;background:rgba(0,0,0,.65);color:var(--ok)}
-  .aflag.no{color:var(--warn)}
-  .abody{padding:10px 11px}
-  .abody h3{font-size:12px;line-height:1.3;min-height:31px}
-  .abidrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
-  .cur{font-size:17px;font-weight:900;color:var(--gold2)}
-  .cur small{font-size:9.5px;color:var(--dim);font-weight:700;display:block}
-  .win{font-size:9.5px;font-weight:900;color:var(--ok)}
-  .rulestrip{font-size:11px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;line-height:1.55;margin-bottom:14px}
+  .view.on{display:flex;flex-direction:column;animation:in .22s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .vhead{display:flex;align-items:baseline;gap:12px;padding:20px 22px 6px;flex-wrap:wrap}
+  .vhead h2{font-size:21px}
+  .vhead .who{color:var(--dim);font-size:12.5px}
+  .vwrap{padding:10px 22px calc(30px + env(safe-area-inset-bottom));max-width:980px;width:100%}
+  .rulestrip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:13px 15px;font-size:13.5px;color:var(--dim);margin-bottom:16px;line-height:1.7}
   .rulestrip b{color:var(--gold2)}
-  .bbtns{display:flex;gap:8px;margin-bottom:10px}
-  .bbtns button{flex:1;background:var(--card2);border:1px solid var(--gold);color:var(--gold2);font-weight:900;font-size:14px;padding:12px 0;border-radius:10px;cursor:pointer}
-  .bbtns button.sel{background:var(--gold);color:#1a1206}
-  .cstrip{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
-  .ct{min-width:80px;height:116px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;font-size:9px;font-weight:800;color:#fff;padding:3px;background-size:cover;background-position:center;text-shadow:0 1px 3px #000;border:1px solid var(--line);cursor:pointer;position:relative}
-  .ct .z{position:absolute;top:3px;right:5px;font-size:10px;opacity:.9;text-shadow:none}
-  .ct.more{cursor:default}
-  /* zoom viewer */
-  .lz{position:fixed;inset:0;background:#04020a;z-index:90;display:none;flex-direction:column}
-  .lz.on{display:flex}
-  .lztop{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;color:#fff}
-  .lztop .z{font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold2)}
-  .lztop button{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:800;font-size:14px}
-  .lstage{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
-  #lzcard{will-change:transform;transition:transform .06s linear}
-  #lzcard img{max-width:94vw;max-height:70vh;display:block;object-fit:contain;border-radius:6px;box-shadow:0 20px 80px #000}
-  .lzdemo{width:min(78vw,340px);aspect-ratio:5/7;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#fff;border-radius:10px;font-size:15px;letter-spacing:1px}
-  .lzbar{display:flex;flex-direction:column;gap:10px;padding:10px 14px 4px;align-items:center}
-  .lzcapt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-  .lzcapt button{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:900}
-  .lzcapt button.cur{background:var(--gold);color:#1a1206;border-color:var(--gold)}
-  .lzbtns{display:flex;gap:8px}
-  .lzbtns button{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 16px;font-weight:900;font-size:14px}
-  .lzhint{text-align:center;color:#6f5f8f;font-size:11px;padding:4px 10px calc(10px + env(safe-area-inset-bottom))}
-  /* Cardstock-style scanner */
-  .scan{position:fixed;inset:0;background:#000;z-index:95;display:none;flex-direction:column;align-items:center}
-  .scan.on{display:flex}
-  .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .sguide{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);aspect-ratio:5/7;width:min(62vw,40vh);border:2px solid rgba(232,182,52,.85);border-radius:14px;box-shadow:0 0 0 2000px rgba(0,0,0,.55);pointer-events:none}
-  .sguide i{position:absolute;width:26px;height:26px;border:5px solid var(--gold2);border-radius:5px}
-  .sguide .tl{top:-4px;left:-4px;border-right:none;border-bottom:none}
-  .sguide .tr{top:-4px;right:-4px;border-left:none;border-bottom:none}
-  .sguide .bl{bottom:-4px;left:-4px;border-right:none;border-top:none}
-  .sguide .br{bottom:-4px;right:-4px;border-left:none;border-top:none}
-  .shint{position:absolute;top:calc(env(safe-area-inset-top) + 14px);color:#fff;background:rgba(0,0,0,.6);padding:11px 16px;border-radius:999px;font-weight:800;font-size:13px;text-align:center;max-width:88%}
-  .shint.okx{color:#0f0;background:rgba(0,60,0,.7)}
-  .shint.warn{color:#ff8296;background:rgba(60,0,10,.7)}
-  .sbar{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-evenly;align-items:center;z-index:2}
-  .shut{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);cursor:pointer}
-  .shut:active{transform:scale(.9)}
-  .sc{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:12px;padding:15px 17px;font-size:16px;font-weight:900;cursor:pointer}
-  .srev{position:absolute;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:3}
-  .srev img{max-width:78vw;max-height:58vh;border-radius:12px;box-shadow:0 10px 60px #000}
-  .srevb{display:flex;gap:12px}
-  .srevb button{border-radius:12px;padding:14px 24px;font-weight:900;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:15px;cursor:pointer}
-  .srevb .sok{background:var(--gold);color:#1a1206;border-color:var(--gold)}
-  .sscanhint{position:absolute;bottom:calc(118px + env(safe-area-inset-bottom));color:#9a8ac0;font-size:11px;text-align:center;padding:0 20px}
-  .upzone{border:1px dashed var(--gold);color:var(--gold2);border-radius:12px;padding:14px;text-align:center;font-size:12px;font-weight:800;cursor:pointer;margin-bottom:8px;line-height:1.5}
-  .upzone small{display:block;color:var(--dim);font-weight:400;margin-top:4px}
-  .uprev{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;min-height:0}
-  .upimg{width:56px;height:74px;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--line)}
-  .slotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
-  .slot{position:relative;aspect-ratio:3/4;border:1.5px dashed var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--gold2);font-size:9.5px;font-weight:900;letter-spacing:.5px;cursor:pointer;background:var(--card2);background-size:cover;background-position:center;text-align:center;overflow:hidden}
-  .slot .cam{font-size:20px}
-  .slot .lbl{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.66);padding:3px 0;font-size:8.5px;color:#fff;font-weight:700}
-  .slot.done{border-style:solid;border-color:var(--ok)}
-  .slot.done .lbl{background:var(--ok);color:#04220f}
-  .slot.done .cam,.slot.done{color:transparent}
-  .slot.done .lbl{color:#04220f}
-  .evnote{font-size:10px;color:var(--dim);background:rgba(61,220,132,.05);border:1px dashed rgba(61,220,132,.3);border-radius:10px;padding:9px 10px;line-height:1.5;margin-bottom:10px}
-  .evnote b{color:var(--ok)}
-
-  /* modal + toast */
-  .mbox{position:fixed;inset:0;background:rgba(5,2,10,.75);display:none;align-items:flex-end;justify-content:center;z-index:50}
-  .mbox.on{display:flex}
-  .sheet{background:var(--card2);border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;width:100%;max-width:560px;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
-  .sheet h3{font-size:17px;margin-bottom:2px}
-  .sheet .mprice{color:var(--gold2);font-weight:900;font-size:13px;margin-bottom:14px}
-  .sheet input{width:100%;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px;margin-bottom:10px;outline:none}
-  .sheet .go{width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1206;font-weight:900;font-size:16px;border:none;padding:14px;border-radius:12px}
-  .sheet .cancel{width:100%;background:none;border:none;color:var(--dim);font-size:13px;margin-top:10px;padding:8px}
-  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(80px);background:#0a4d2c;color:#c9ffe2;border:1px solid var(--ok);font-size:13px;font-weight:700;padding:12px 16px;border-radius:12px;transition:transform .3s;z-index:60;max-width:90%;text-align:center}
-  .toast.on{transform:translateX(-50%) translateY(0)}
-
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  .pcard .top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .pcard h3{font-size:17px;line-height:1.3}
+  .pcard .sub{color:var(--dim);font-size:13px;margin-top:5px}
+  .pill{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:5px 10px;border-radius:20px;white-space:nowrap}
+  .pill.open{background:rgba(232,182,52,.15);color:var(--gold2);border:1px solid var(--gold)}
+  .pill.next{background:rgba(168,151,196,.12);color:var(--dim);border:1px solid var(--line)}
+  .pill.sold{background:rgba(61,220,132,.12);color:var(--ok);border:1px solid var(--ok)}
+  .vbadge{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--ok);background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.35);border-radius:7px;padding:4px 9px}
+  .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin:14px 0 4px}
+  .spot{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .spot .club{font-weight:700;font-size:13.5px}
+  .spot .sclub{color:var(--dim);font-size:11px;margin-top:1px}
+  .spot .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:7px}
+  .spot .hits{font-size:11px;color:var(--dim)}
+  .spot .price{font-size:16px;font-weight:800;color:var(--gold2)}
+  .bar{height:4px;border-radius:3px;background:#2a1a42;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .grabrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .grab{display:inline-block;background:linear-gradient(135deg,#229ED9,#1a7fb3);color:#fff!important;font-weight:800;font-size:14px;padding:12px 20px;border-radius:11px;text-decoration:none;letter-spacing:.3px}
+  .grab.gold{background:linear-gradient(135deg,var(--gold),#c99a26);color:#170d26!important}
+  .grabnote{font-size:12px;color:var(--dim)}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:16px}
+  .how div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 13px;font-size:12.5px;color:var(--dim);line-height:1.5}
+  .how b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+  .how .n{color:var(--gold2);font-weight:800;margin-right:5px}
+  /* shows */
+  .calnote{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:13px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+  .srow{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:10px;align-items:flex-start}
+  .dateb{min-width:56px;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 6px}
+  .dateb b{display:block;font-size:17px;color:var(--gold2)}
+  .dateb span{font-size:10px;color:var(--dim);letter-spacing:1px}
+  .si h3{font-size:15px}
+  .si .when{color:var(--dim);font-size:12.5px;margin-top:3px}
+  .si .venue{color:var(--dim);font-size:12.5px;margin-top:2px}
+  .tags{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+  .stag{font-size:10.5px;background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:3px 9px}
+  .si .note{margin-top:7px;color:var(--gold2);font-size:12.5px}
   .bottomnav{display:none}
-  @media(max-width:760px){
+  @media(max-width:899px){
     nav{display:none}
+    .vwrap{padding:8px 14px calc(84px + env(safe-area-inset-bottom))}
     .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--side);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-    .bottomnav .tab{flex:1;flex-direction:column;gap:2px;padding:7px 0;font-size:10px;border-radius:8px}
-    .bottomnav .tab .ic{font-size:19px}
-    .bottomnav .tab .cnt{display:none}
-    .chatbar{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-    .vwrap{padding-bottom:130px}
-    .toast{bottom:150px}
-  }
-
-  /* ===== desktop & big-screen scaling: use the whole screen, detailed look ===== */
-  @media(min-width:1000px){
-    .vwrap,.feed,.chatbar .in{max-width:1160px;padding-left:26px;padding-right:26px}
-    .feed{font-size:14px}
-    .agrid,.mgrid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
-    .athumb{height:250px;font-size:13px}
-    .abody{padding:13px 14px}
-    .abody h3{font-size:14.5px;min-height:38px}
-    .cur{font-size:21px}
-    .cur small{font-size:11px}
-    .atimer{font-size:11px;padding:4px 10px}
-    .aflag{font-size:10px;padding:4px 9px}
-    .aphotos{font-size:10px}
-    .wbtn{font-size:17px;padding:6px 11px}
-    .statlead{font-size:12px}
-    .statout{font-size:12px}
-    .afilter button{font-size:14px;padding:10px 18px}
-    .pcard{padding:18px}
-    .rulestrip{font-size:13.5px}
-    .sheet{max-width:680px;padding:26px 24px calc(22px + env(safe-area-inset-bottom))}
-    .listbtn{font-size:15px;padding:15px}
-  }
-  @media(min-width:1440px){
-    .vwrap,.feed,.chatbar .in{max-width:1380px}
-    .agrid,.mgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-    .athumb{height:300px;font-size:14px}
-    .abody h3{font-size:16px;min-height:42px}
-    .cur{font-size:23px}
-    .abody{padding:15px 16px}
-  }
-  @media(min-width:1800px){
-    .vwrap,.feed,.chatbar .in{max-width:1600px}
-    .agrid,.mgrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-    .athumb{height:335px}
+    .bottomnav .tab{flex:1;flex-direction:column;gap:2px;padding:7px 0;font-size:10px;border-radius:8px;justify-content:center;text-decoration:none;color:var(--dim)}
+    .bottomnav .tab .ic{font-size:19px;width:auto}
+    .bottomnav .tab.on{background:var(--card2);color:var(--text)}
+    .bottomnav .tab.tg{color:#7fc4e8}
   }
 </style>
 </head>
 <body>
-
 <div class="app">
   <nav>
     <div class="logo">AD VAULT<small>BREAKS · SG</small></div>
     <div class="tabs">
-      <button class="tab" data-v="party"><span class="ic">🎉</span>Breaks<span class="cnt" id="navOpen">3 open</span></button>
-      <button class="tab" data-v="shows"><span class="ic">🎪</span>SG</button>
-      <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
-      <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat<span class="cnt" id="navOnline">23</span></button>
-      <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
+      <button class="tab on" data-v="breaks"><span class="ic">🎉</span>Breaks</button>
+      <button class="tab" data-v="shows"><span class="ic">🎪</span>SG Shows</button>
     </div>
     <a class="tgbtn" href="https://t.me/advaultbreaks" target="_blank" rel="noopener">✈ JOIN ON TELEGRAM</a>
-    <div class="navfoot">Free to join · leave anytime<br>✓ Product verified before any party goes live<br>Refund if party doesn't fill<br><br>Prototype build</div>
+    <div class="navfoot">Free to join · leave anytime<br>✓ Sealed product, verified on camera<br>Sold out = we rip · Not sold = refund<br>Winners ship in 3 days<br><br>AD VAULT Pte Ltd · Singapore</div>
   </nav>
 
   <main>
-    <!-- CHATROOM -->
-    <section class="view on" id="v-chat">
-      <div class="vhead"><h2>💬 Chat</h2><span class="livepill"><i></i><span id="online">23 online</span></span></div>
-      <div class="chatgrid">
-        <div class="chatmain">
-          <div class="tgbar" style="margin:0 0 12px">💬 The <b>real</b> room lives on Telegram — this feed is a demo preview.<a href="https://t.me/advaultbreaks" target="_blank" rel="noopener">Join the Room ✈</a></div>
-          <div class="feed" id="feed"></div>
-        </div>
-        <aside class="ulist" id="ulist">
-          <div class="uh"><span id="uhdr">USERS — 23 ONLINE</span><button class="uclose" onclick="closeList()">✕</button></div>
-          <div id="uroster"></div>
-        </aside>
-      </div>
-      <div class="chatbar"><div class="in"><input id="chatIn" placeholder="Say something to the room…" maxlength="140"><button onclick="sendChat()">↑</button></div></div>
-      <button class="fab" id="fab" onclick="toggleList()">👥 Online</button>
-      <div class="uback" id="uback" onclick="closeList()"></div>
-    </section>
-
-    <!-- BREAK PARTY LIST -->
-    <section class="view" id="v-party">
-      <div class="vhead"><h2>🎉 Breaks</h2><span class="who">scroll to see all running parties</span></div>
+    <!-- BREAKS -->
+    <section class="view on" id="v-breaks">
+      <div class="vhead"><h2>🎉 Live Breaks</h2><span class="who">Topps Premier League 2026/27 · Flagship Edition</span></div>
       <div class="vwrap">
-        <div class="hostnote"><b>Every party is verified first:</b> hosts must prove the sealed physical product (video + product/serial number). Only verified parties go live — you'll see the badge on each card.</div>
-        <div class="tgbar">📣 Party opens + SOLD OUT pings go out on the AD VAULT Telegram channel first.<a href="https://t.me/advaultbreaks" target="_blank" rel="noopener">Get pinged ✈</a></div>
+        <div class="rulestrip"><b>How it works:</b> grab a club spot → <b>PayNow</b> → when the box is <b>SOLD OUT we rip it LIVE</b>. Not sold? <b>Full refund</b>, the box stays sealed — always. Your club's autos, relics and numbered parallels ship within <b>3 days</b> (matching bases to the same address).</div>
+        <div class="how">
+          <div><b><span class="n">1</span>Grab on Telegram</b>Parties post in the channel. Reply to the party post with your club — first come, first served.</div>
+          <div><b><span class="n">2</span>Pay by PayNow</b>I confirm your spot with a PayNow reference. Hold without payment expires in 24h.</div>
+          <div><b><span class="n">3</span>Watch the rip</b>SOLD OUT = rip night on TikTok Live. Every hit is posted to the channel after.</div>
+          <div><b><span class="n">4</span>Ship in 3 days</b>Your hits are packed and on their way. Refunds posted publicly too.</div>
+        </div>
         <div id="plist"></div>
-        <button class="listbtn" onclick="toast('Host a party: upload product video + serial/lot number → manual review (~24h) → party goes live.')">+ Host a break party (product validation required)</button>
-      </div>
-    </section>
-
-    <!-- PARTY DETAIL -->
-    <section class="view" id="v-detail">
-      <div class="vhead">
-        <button class="back" onclick="showParties()">← Parties</button>
-        <h2 id="dTitle">Party</h2>
-        <span class="who" id="dHost"></span>
-      </div>
-      <div class="vwrap">
-        <div class="party">
-          <div class="pbody">
-            <span class="vbadge" id="dBadge">✓ PRODUCT VERIFIED — sealed, serial on file</span>
-            <p class="sub" id="dSub" style="margin-top:8px"></p>
-            <div class="fill">
-              <div class="row"><span>Spots filled</span><span><b id="cnt">0</b> / <span id="tot">15</span></span></div>
-              <div class="bar"><i id="bar" style="width:0%"></i></div>
-              <div class="note">Full → PayNow window 24h → rip live → your club's hits ship in 3 days. Not sold = full refund, product stays sealed.</div>
-            </div>
-          </div>
-        </div>
-        <h4 class="sec">Pick your spot</h4>
-        <p class="hint">Tap an open spot. Hit counts verified against official Topps checklist.</p>
-        <div class="spots" id="grid"></div>
+        <div class="rulestrip">⚠️ <b>This board is the menu</b> — spot availability moves live on Telegram. If a club shows here but is gone in the channel, the channel is right.</div>
       </div>
     </section>
 
     <!-- SHOWS -->
     <section class="view" id="v-shows">
-      <div class="vhead"><h2>🎪 SG — Shows & Events</h2><span class="who">Singapore card shows</span></div>
+      <div class="vhead"><h2>🎪 SG Shows & Events</h2><span class="who">Singapore card shows</span></div>
       <div class="vwrap">
-        <div class="calnote"><b>58 upcoming shows tracked in SG.</b> This is a seeded demo calendar (real shows, curated by hand). The live build auto-syncs organiser listings + pings your Telegram before every show you RSVP to.</div>
+        <div class="calnote"><b>Hand-curated, updated weekly.</b> Running a show or market? Ping <a href="https://t.me/ADVAULTSG_bot" target="_blank" rel="noopener">@ADVAULTSG_bot</a> — listings are free, and you get a turnout list.</div>
         <div id="slist"></div>
-        <button class="listbtn" onclick="toast('Organisers: claim your listing free — we promote your show + push to the community. Turnout is our job.')">Organiser? Claim your show listing (free)</button>
-      </div>
-    </section>
-
-    <!-- AUCTION -->
-    <section class="view" id="v-auction">
-      <div class="vhead"><h2>🔨 Auction</h2><span class="who" id="acount"></span></div>
-      <div class="vwrap">
-        <div class="afilter" id="afilter">
-          <button class="on" data-f="live" onclick="setAF('live')">Live now</button>
-          <button data-f="ending" onclick="setAF('ending')">⏱ Ending today</button>
-          <button data-f="watch" onclick="setAF('watch')">♥ Watching</button>
-          <button data-f="ended" onclick="setAF('ended')">⬛ Ended</button>
-        </div>
-        <div class="rulestrip"><b>The rules, short:</b> bids are binding · proxy max-bids fight for you automatically · any bid in the last 2 min extends the clock (no snipers) · win → PayNow 24h → ship 3 days · 2 unpaid wins = suspended. Every auction needs 4 condition photos, kept as evidence.</div>
-        <div id="alist" class="agrid"></div>
-        <button class="listbtn" onclick="openCreate()">+ Start an auction — upload card photos (verified sellers)</button>
-      </div>
-    </section>
-
-    <!-- MARKETPLACE -->
-    <section class="view" id="v-market">
-      <div class="vhead"><h2>🃏 Market</h2><span class="who">SG hobby cards</span></div>
-      <div class="vwrap">
-        <div class="mgrid" id="mgrid"></div>
-        <button class="listbtn" onclick="toast('Listing: product photo + verified seller → reviewed before going live.')">+ List a card (verified sellers)</button>
       </div>
     </section>
   </main>
 </div>
 
 <div class="bottomnav">
-  <button class="tab" data-v="party"><span class="ic">🎉</span>Breaks</button>
-  <button class="tab" data-v="shows"><span class="ic">🎪</span>SG</button>
-      <button class="tab" data-v="auction"><span class="ic">🔨</span>Auction</button>
-  <button class="tab on" data-v="chat"><span class="ic">💬</span>Chat</button>
-  <button class="tab" data-v="market"><span class="ic">🃏</span>Market</button>
-  <a class="tab" href="https://t.me/advaultbreaks" target="_blank" rel="noopener"><span class="ic">✈</span>Telegram</a>
+  <button class="tab on" data-v="breaks"><span class="ic">🎉</span>Breaks</button>
+  <button class="tab" data-v="shows"><span class="ic">🎪</span>Shows</button>
+  <a class="tab tg" href="https://t.me/advaultbreaks" target="_blank" rel="noopener"><span class="ic">✈</span>Telegram</a>
 </div>
-
-<div class="mbox" id="mbox"><div class="sheet">
-  <h3 id="mtitle">Join spot</h3>
-  <div class="mprice" id="mprice"></div>
-  <input id="mname" placeholder="Your name (shown on the board)" autocomplete="name">
-  <input id="mwapp" placeholder="WhatsApp number (SG, e.g. 91234567)" inputmode="tel" autocomplete="tel">
-  <button class="go" onclick="confirmJoin()">Join party (demo)</button>
-  <button class="cancel" onclick="closeSheet()">Cancel</button>
-</div></div>
-<div class="mbox" id="ambox"><div class="sheet">
-  <h3 id="atitle">Bid</h3>
-  <div class="mprice" id="aprice"></div>
-  <div class="cstrip" id="acstrip"></div>
-  <div class="bbtns" id="abtns"></div>
-  <div class="maxrow"><input id="amax" placeholder="Auto-bid up to S$ ___ (private max)" inputmode="numeric"><button onclick="setMax()">Set</button></div>
-  <div class="maxnote" id="amxnote">💡 <b>Auto-bid (proxy):</b> we bid the minimum needed for you, only when someone outbids you, never above your max. Set S$700 and you can close the app and sleep — the system fights for you.</div>
-  <div class="bhist" id="ahist"></div>
-  <button class="go" id="ago" onclick="confirmBid()">Place bid (demo)</button>
-  <button class="cancel" onclick="document.getElementById('ambox').classList.remove('on')">Cancel · bids are binding in the live build</button>
-</div></div>
-<div class="mbox" id="cmbox"><div class="sheet">
-  <h3>Start an auction</h3>
-  <div class="mprice">Snap the card with your camera — 4 fixed shots. Photos are locked to this auction.</div>
-  <div class="slotgrid">
-    <div class="slot" id="slot-front" onclick="openScan('front')"><span class="cam">📸</span>FRONT<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'front')"></div>
-    <div class="slot" id="slot-back" onclick="openScan('back')"><span class="cam">📸</span>BACK<span class="lbl">required</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'back')"></div>
-    <div class="slot" id="slot-side" onclick="openScan('side')"><span class="cam">📸</span>SIDE<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'side')"></div>
-    <div class="slot" id="slot-corner" onclick="openScan('corner')"><span class="cam">📸</span>CORNERS<span class="lbl">optional</span><input type="file" accept="image/*" capture="environment" hidden onchange="shotSlot(this,'corner')"></div>
-  </div>
-  <div class="evnote">🔒 <b>Evidence lock:</b> every shot is timestamped and stored with the listing. If a buyer disputes, we compare the shipped card against these photos — swapped card = permanent ban.</div>
-  <input id="ctitle" placeholder="Card title (e.g. JJ Gabriel BA Auto — Man Utd)">
-  <input id="creserve" placeholder="Reserve price S$ (e.g. 200)" inputmode="numeric">
-  <select id="cdur" style="width:100%;background:#0d0716;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px;font-size:15px;margin-bottom:10px"><option>24 hours</option><option>2 hours</option><option>3 days</option></select>
-  <button class="go" onclick="submitAuction()">Submit for verification</button>
-  <button class="cancel" onclick="document.getElementById('cmbox').classList.remove('on')">Cancel</button>
-</div></div>
-<div class="lz" id="lz">
-  <div class="lztop"><button onclick="lzClose()">✕ Close</button><span class="z" id="lzv">100%</span></div>
-  <div class="lstage" id="lstage"><div id="lzcard"></div></div>
-  <div class="lzbar">
-    <div class="lzcapt" id="lzcapt"></div>
-    <div class="lzbtns"><button onclick="lzZoom(1/1.35)">−</button><button onclick="lzReset()">⟲ 100%</button><button onclick="lzZoom(1.35)">+</button></div>
-  </div>
-  <div class="lzhint">pinch · double-tap · mouse-wheel to zoom — drag to pan · corners &amp; surface checked at 400%</div>
-</div>
-<div class="scan" id="scan">
-  <video id="scanv" autoplay playsinline muted></video>
-  <div class="sguide"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-  <div class="shint" id="shint">Fit the card flat inside the gold frame — avoid glare</div>
-  <div class="sscanhint">CardStock style: the gold frame guides your shot · sharpness is checked automatically · the photo is locked as listing evidence</div>
-  <div class="sbar">
-    <button class="sc" onclick="scanClose()">✕</button>
-    <button class="shut" id="shut" onclick="snap()"></button>
-    <button class="sc" onclick="scanLib()" title="Choose from library">🖼</button>
-  </div>
-  <div class="srev" id="srev">
-    <img id="simg" alt="captured">
-    <div class="srevb"><button onclick="scanRetake()">Retake</button><button class="sok" onclick="scanUse()">Use photo ✓</button></div>
-  </div>
-</div>
-<div class="toast" id="toastEl"></div>
 
 <script>
-/* ---------- party data ---------- */
-const BOX=[
- {club:"LIVERPOOL",price:75,hits:39,taken:"Weiming L."},
- {club:"MAN UNITED",price:70,hits:47,taken:"Bernardo T."},
- {club:"ARSENAL",price:65,hits:45,taken:"Hafiz R."},
- {club:"MAN CITY",price:60,hits:38},
- {club:"CHELSEA",price:50,hits:35},
- {club:"SPURS",price:40,hits:25},
- {club:"ASTON VILLA",price:35,hits:13,taken:"Sam O."},
- {club:"NEWCASTLE",price:30,hits:23},
- {club:"BOURNEMOUTH",price:28,hits:13},
- {club:"COTTAGERS × BEES",sub:"Fulham + Brentford",price:26,hits:27,d:1},
- {club:"BRIGHTON",price:22,hits:16},
- {club:"EAGLES × TRACTORBOYS",sub:"Palace + Ipswich",price:18,hits:14,d:1,taken:"Muhd Z."},
- {club:"TOFFEES × SKY BLUES",sub:"Everton + Coventry",price:20,hits:23,d:1,taken:"Jason K."},
- {club:"BLACK CATS × TRICKS",sub:"Sunderland + Forest",price:18,hits:10,d:1},
- {club:"WHITES × TIGERS",sub:"Leeds + Hull",price:16,hits:11,d:1}
-];
-const CASE=[
- {club:"MAN UNITED",price:1148,hits:44,taken:"Bernardo T."},
- {club:"ARSENAL",price:1088,hits:44},
- {club:"LIVERPOOL",price:888,hits:36,taken:"Weiming L."},
- {club:"MAN CITY",price:848,hits:35},
- {club:"CHELSEA",price:748,hits:32},
- {club:"NEWCASTLE",price:488,hits:21},
- {club:"SPURS",price:468,hits:25},
- {club:"LONG SHOTS UNITED",sub:"Brentford,Sundie,Coventry,Forest,Hull,Ipswich",price:468,hits:30,d:1},
- {club:"EVERTON",price:348,hits:16},
- {club:"ASTON VILLA",price:348,hits:11},
- {club:"FULHAM",price:348,hits:15},
- {club:"BRIGHTON",price:328,hits:15},
- {club:"ALL KINGS",sub:"unaffiliated legends",price:328,hits:10},
- {club:"CRYSTAL PALACE",price:318,hits:12},
- {club:"LEEDS",price:318,hits:11},
- {club:"BOURNEMOUTH",price:298,hits:12}
-];
-const BLASTER=[
- {club:"ANY CLUB — GOLD SPOT",price:25,hits:0},
- {club:"ANY CLUB ×4",price:80,hits:0,d:1},
- {club:"RANDOM DRAFT A",price:12,hits:0},
- {club:"RANDOM DRAFT B",price:12,hits:0},
- {club:"RANDOM DRAFT C",price:12,hits:0},
- {club:"FRIENDS BUNDLE ×5",price:50,hits:0,d:1},
- {club:"LAST CALL SPOT",price:12,hits:0},
- {club:"LAST CALL SPOT 2",price:12,hits:0}
-];
+/* ---------- REAL party data — from official Topps checklist spot sheet ----------
+   status: open | next | soldout  (edit here or ping Hermes to flip)               */
 const PARTIES=[
- {id:"box1",name:"Topps PL 26/27 Flagship — Box Party",sub:"1 sealed hobby box · 8 packs · 3 guaranteed autos/relics · 4 numbered parallels · 2 Chrome Classics",host:"@advaultsg",status:"recruiting",verified:true,spots:BOX},
- {id:"case1",name:"Topps PL 26/27 Flagship — CASE Party",sub:"1 sealed case = 12 boxes · ripped live over one session · rare case hit drops FREE to its club",host:"@advaultsg",status:"recruiting",verified:true,spots:CASE},
- {id:"bl1",name:"Community Blaster Party — Friday Night",sub:"4 retail blasters · beginner-friendly formats: any-club, random draft, friends bundle",host:"@sgcardz (community host)",status:"fills fast",verified:true,spots:BLASTER},
- {id:"pend1",name:"Topps Chrome UCL — Case Party",sub:"Product video + serial number under review by AD VAULT moderators. This party goes live only after verification.",host:"@newcollector",status:"pending",verified:false,spots:[]}
+ {id:"box1",status:"open",
+  name:"Flagship PL 26/27 — BOX PARTY",
+  sub:"1 sealed hobby box · 8 packs · 3 guaranteed autos/relics · 4 numbered parallels · 2 Chrome Classics · ripped live on TikTok",
+  spots:[
+   {club:"ARSENAL",hits:44,price:168},
+   {club:"MAN UNITED",hits:44,price:168},
+   {club:"LIVERPOOL",hits:36,price:148},
+   {club:"MAN CITY",hits:35,price:138},
+   {club:"CHELSEA",hits:32,price:138},
+   {club:"TOP TIER BUNDLE",sub:"Newcastle · Spurs · Everton",hits:62,price:108},
+   {club:"CHASERS BUNDLE",sub:"Brighton · Fulham · Bournemouth · Palace · Brentford",hits:64,price:108},
+   {club:"RAISE UP BUNDLE",sub:"Villa · Leeds · Sunderland · Forest · Coventry · Hull · Ipswich",hits:42,price:78}
+  ]},
+ {id:"case1",status:"next",
+  name:"Flagship PL 26/27 — CASE PARTY",
+  sub:"1 sealed case = 12 boxes · ripped live over one session · rare case hit drops FREE to its club",
+  spots:[
+   {club:"MAN UNITED",hits:44,price:1148},
+   {club:"ARSENAL",hits:44,price:1088},
+   {club:"LIVERPOOL",hits:36,price:888},
+   {club:"MAN CITY",hits:35,price:848},
+   {club:"CHELSEA",hits:32,price:748},
+   {club:"NEWCASTLE",hits:21,price:488},
+   {club:"SPURS",hits:25,price:468},
+   {club:"LONG SHOTS UNITED",sub:"Brentford · Sunderland · Coventry · Forest · Hull · Ipswich",hits:30,price:468},
+   {club:"EVERTON",hits:16,price:348},
+   {club:"ASTON VILLA",hits:11,price:348},
+   {club:"FULHAM",hits:15,price:348},
+   {club:"BRIGHTON",hits:15,price:328},
+   {club:"ALL KINGS",sub:"unaffiliated legends set",hits:10,price:328},
+   {club:"CRYSTAL PALACE",hits:12,price:318},
+   {club:"LEEDS",hits:11,price:318},
+   {club:"BOURNEMOUTH",hits:12,price:298}
+  ]}
 ];
 
-/* ---------- state ---------- */
-const LS="advault_app2_";
-let cur=null,sel=null;
-const mine=JSON.parse(localStorage.getItem(LS+"mine")||"{}");
-function save(){localStorage.setItem(LS+"mine",JSON.stringify(mine))}
-function joined(p){return p.spots.filter(s=>s.taken||mine[p.id+"|"+s.club]).length}
+/* ---------- real SG shows (hand-curated — update by ping) ---------- */
+const SHOWS=[
+ {d:"12–13",m:"DEC",name:"Singapore Card Show — World Edition",when:"Sat–Sun · 11am–8pm (VIP from 10am)",venue:"Singapore Expo, Halls 4A & 4B",tags:["Sports","Pokemon","One Piece","Yu-Gi-Oh!","MTG"],note:"Last day today — SG's largest card show"},
+ {d:"19–20",m:"DEC",name:"AWARD X TCG Tradeshow",when:"Sat–Sun · free entry",venue:"Tan Boon Liat Building #15-04",tags:["TCG","Sports"],note:null},
+ {d:"24",m:"DEC",name:"The Sunday Card Show — CollectFUN!",when:"Sun · mall show",venue:"Grantral Mall #04-22",tags:["Pokemon","Sealed"],note:null},
+ {d:"JAN",m:"2027",name:"NEXUS TCG Tradeshow",when:"Weekends through 24 Jan · 50+ vendors",venue:"Multiple weekends — check listing",tags:["Sealed","Graded slabs","Accessories"],note:"Weekends through 24 Jan"}
+];
 
-/* ---------- tabs ---------- */
-const ORDER=["party","shows","auction","chat","market"];
-function go(v){
-  const cur=ORDER.findIndex(x=>document.getElementById("v-"+x).classList.contains("on"));
-  const dir=cur<0?0:Math.sign(ORDER.indexOf(v)-cur);
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
-  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
-  const el=document.getElementById("v-"+v);
-  el.style.setProperty("--slide",dir>0?"5%":dir<0?"-5%":"0");
-  el.classList.add("on");
-  document.querySelector("main").scrollTo({top:0,behavior:"smooth"});
-  history.replaceState(null,"","#"+v);
-}
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
-/* swipe left/right to move between tabs (mobile) */
-let sx=0,sy=0,sok=false;
-const mn=document.querySelector("main");
-mn.addEventListener("touchstart",e=>{
-  if(document.querySelector(".mbox.on,.lz.on,.ulist.on")){sok=false;return}
-  if(e.target.closest(".afilter,.cstrip,.feed,input,textarea,button")){sok=false;return}
-  sok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
-},{passive:true});
-mn.addEventListener("touchend",e=>{
-  if(!sok)return;sok=false;
-  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
-  const cur=ORDER.find(x=>document.getElementById("v-"+x).classList.contains("on"))||"chat";
-  const i=ORDER.indexOf(cur)+(dx<0?1:-1);
-  if(i>=0&&i<ORDER.length)go(ORDER[i]);
-},{passive:true});
-/* deep-link: /advault/#auction opens Auction */
-if(location.hash&&ORDER.includes(location.hash.slice(1)))go(location.hash.slice(1));
+const TG="https://t.me/advaultbreaks";
+const PILL={open:['open','🔥 OPEN NOW — GRAB ON TELEGRAM'],next:['next','⏳ NEXT PARTY — JOIN FOR FIRST DIBS'],soldout:['sold','✓ SOLD OUT — RIP NIGHT']};
 
-/* ---------- party list ---------- */
-function renderList(){
-  const pl=document.getElementById("plist");pl.innerHTML="";
+function renderParties(){
+  const pl=document.getElementById("plist");
   PARTIES.forEach(p=>{
-    const n=joined(p),t=p.spots.length;
+    const [cls,label]=PILL[p.status]||PILL.next;
+    const maxh=Math.max(...p.spots.map(s=>s.hits));
     const card=document.createElement("div");card.className="pcard";
-    const statusPill=p.status==="pending"
-      ?'<span class="pill wait">⏳ PENDING VERIFICATION</span>'
-      :p.status==="fills fast"?'<span class="pill soon">⚡ FILLS FAST</span>'
-      :'<span class="pill">🎟️ RECRUITING</span>';
-    card.innerHTML=`
-      <div class="top"><div style="flex:1"><h3>${p.name}</h3><div class="sub">${p.sub}</div></div>${statusPill}</div>
-      <div class="meta">
-        ${p.verified?'<span class="vbadge">✓ product verified — serial on file</span>':'<span class="vbadge pend">⏳ awaiting product validation</span>'}
-        <span class="hostrow">host <b>${p.host}</b></span>
-      </div>
-      ${p.status==="pending"?"":`
-      <div class="pbar"><i style="width:${n/t*100}%"></i></div>
-      <div class="pmeta"><span><b>${n}</b> / ${t} spots</span><span>from <b>S$${Math.min(...p.spots.map(s=>s.price))}</b> → rip live when full</span></div>`}`;
-    card.onclick=()=>{
-      if(p.status==="pending"){toast("Not live yet — this host hasn't passed product validation.");return}
-      openParty(p);
-    };
+    card.innerHTML='<div class="top"><div style="flex:1"><h3>'+p.name+'</h3><div class="sub">'+p.sub+'</div></div>'+
+      '<span class="pill '+cls+'">'+label+'</span></div>'+
+      '<span class="vbadge">✓ SEALED — AD VAULT OWN STOCK · RIP CONFIRMED ON CHANNEL</span>'+
+      '<div class="spots">'+p.spots.map(s=>
+        '<div class="spot"><div class="club">'+s.club+'</div>'+
+        (s.sub?'<div class="sclub">'+s.sub+'</div>':'')+
+        '<div class="row"><span class="hits">'+s.hits+' hit cards</span><span class="price">S$'+s.price+'</span></div>'+
+        '<div class="bar"><i style="width:'+Math.round(s.hits/maxh*100)+'%"></i></div></div>').join("")+'</div>'+
+      '<div class="grabrow"><a class="grab '+(p.status==="open"?"gold":"")+'" href="'+TG+'" target="_blank" rel="noopener">'+
+      (p.status==="open"?'✈ GRAB A SPOT — JOIN THE PARTY':p.status==="next"?'✈ GET FIRST DIBS ON TELEGRAM':'✈ RESULTS + NEXT PARTY ON TELEGRAM')+
+      '</a><span class="grabnote">Live availability is in the Telegram channel.</span></div>';
     pl.appendChild(card);
   });
-  document.getElementById("navOpen").textContent=PARTIES.filter(p=>p.status!=="pending").length+" open";
 }
-
-/* ---------- party detail ---------- */
-function openParty(p){cur=p;sel=null;
-  document.getElementById("dTitle").textContent=p.name.split("—")[0].trim();
-  document.getElementById("dHost").textContent=p.host;
-  document.getElementById("dSub").textContent=p.sub;
-  document.getElementById("mbox").classList.remove("on");
-  renderDetail();go("detail");
-}
-function showParties(){renderList();go("party")}
-function renderDetail(){
-  const p=cur;
-  const g=document.getElementById("grid");g.innerHTML="";
-  p.spots.forEach((s,i)=>{
-    const key=p.id+"|"+s.club,me=mine[key];
-    const el=document.createElement("div");
-    el.className="spot "+(me?"s-me":s.taken?"s-taken":"s-open");
-    el.innerHTML=`<span class="status">${me?"YOU":s.taken?"TAKEN":"OPEN"}</span>
-      <div class="club">${s.club}</div>
-      <div class="price">S$${s.price}</div>
-      <div class="hits">${s.sub?s.sub+" · ":""}${s.hits?s.hits+" hit cards":"open format"}${s.d?" · bundle":""}</div>`;
-    el.onclick=()=>{
-      if(me){delete mine[key];save();renderDetail();toast("Spot released — rejoin anytime.");return}
-      if(s.taken){toast("Taken — grab another before doors close!");return}
-      sel=i;document.getElementById("mtitle").textContent="Join "+s.club;
-      document.getElementById("mprice").textContent=p.name+" · S$"+s.price+" · free to hold · PayNow only when the party fills";
-      document.getElementById("mbox").classList.add("on");
-    };
-    g.appendChild(el);
-  });
-  const n=joined(p),t=p.spots.length;
-  document.getElementById("cnt").textContent=n;
-  document.getElementById("tot").textContent=t;
-  document.getElementById("bar").style.width=(n/t*100)+"%";
-}
-function confirmJoin(){
-  const nm=document.getElementById("mname").value.trim();
-  if(!nm){toast("Type your name first 🙂");return}
-  const s=cur.spots[sel];
-  mine[cur.id+"|"+s.club]=nm;save();closeSheet();renderDetail();
-  add(mk({t:"join",m:nm+" joined "+cur.name.split("—")[0].trim()+" · "+s.club+" — "+joined(cur)+"/"+cur.spots.length}));
-  toast("Reserved (demo): "+s.club+" — Telegram ping comes when it's time to pay.");
-}
-function closeSheet(){document.getElementById("mbox").classList.remove("on")}
-
-/* ---------- chatroom ---------- */
-const feed=document.getElementById("feed");
-const DEMO=[
- {t:"sys",m:"Welcome to the room 👋 Be cool. Refund if a party doesn't fill."},
- {t:"msg",n:"Weiming L.",m:"case party is where it's at, case hit drops free to its club 😈"},
- {t:"join",m:"Jason K. joined Flagship Box · TOFFEES × SKY BLUES"},
- {t:"msg",n:"Sam O.",m:"how long til @newcollector's ucl party goes live?"},
- {t:"sys",m:"⏳ Product validation: every host submits sealed-product video + serial/lot number. Review ~24h."},
- {t:"msg",n:"Hafiz R.",m:"glad they verify before posting. got scammed once on carousell lol"},
- {t:"msg",n:"Bernardo T.",m:"friday blaster party is fun for beginners btw, s$12 random draft"},
- {t:"join",m:"Kevin T. joined Blaster Party · RANDOM DRAFT A"}
-];
-const LIVE=[
- {t:"msg",n:"Weiming L.",m:"case party chelsea spot still open??"},
- {t:"msg",n:"Sam O.",m:"case s$748 for chelsea is actually value if case hit lands"},
- {t:"sys",m:"✓ @sgcardz passed product validation — Community Blaster Party is live."},
- {t:"msg",n:"Fikri A.",m:"yo who validates the products?"},
- {t:"sys",m:"AD VAULT moderators — sealed product video + serial number on file before any party goes live."},
- {t:"msg",n:"Kevin T.",m:"that's what's missing from other group chats tbh"},
- {t:"msg",n:"Daniel O.",m:"anyone selling in marketplace tab?"},
- {t:"msg",n:"Aiman N.",m:"checked. dowman gl there is fairly priced"}
-];
-let online=23,li=0;
-function mk(d){const el=document.createElement("div");
- if(d.t==="sys"){el.className="msg sys";el.textContent=d.m}
- else if(d.t==="join"){el.className="msg join";el.textContent="🎟️ "+d.m}
- else{el.className="msg";el.innerHTML="<b>"+d.n+":</b> "+d.m}
- return el}
-function add(el){feed.appendChild(el);feed.scrollTop=feed.scrollHeight}
-DEMO.forEach(d=>feed.appendChild(mk(d)));
-function sendChat(){const i=document.getElementById("chatIn");if(!i.value.trim())return;
- add(mk({t:"msg",n:"You",m:i.value.trim().replace(/</g,"&lt;")}));i.value=""}
-document.getElementById("chatIn").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
-
-/* ---------- online users (ICQ/mIRC roster) ---------- */
-const USERS=[
- {n:"ADVAULT_sean",st:"host · box in hand",op:1,s:"on"},
- {n:"Alison",st:"mod · verifying product videos",op:1,s:"on"},
- {n:"Weiming L.",st:"chasing the liverpool spot",s:"on"},
- {n:"Bernardo T.",st:"JJ Gabriel or nothing",s:"on"},
- {n:"Hafiz R.",st:"",s:"idle"},
- {n:"Sam O.",st:"villa til i die",s:"on"},
- {n:"Jason K.",st:"toffee",s:"on"},
- {n:"Muhd Z.",st:"watching twitch rip",s:"away"},
- {n:"Kevin T.",st:"RAYAN 😈",s:"on"},
- {n:"Fikri A.",st:"new here 👋",s:"on"},
- {n:"Daniel O.",st:"",s:"idle"},
- {n:"Aiman N.",st:"marketplace browsing",s:"on"},
- {n:"Wei Jie C.",st:"",s:"idle"},
- {n:"Zeden L.",st:"hull til i die",s:"on"},
- {n:"sgcardz",st:"blaster host ✓verified",s:"on"},
- {n:"newcollector",st:"pending verification…",s:"away"}
-];
-function renderRoster(){
-  const r=document.getElementById("uroster");r.innerHTML="";
-  const rank={on:0,away:1,idle:2};
-  [...USERS].sort((a,b)=>(b.op-a.op)||(rank[a.s]-rank[b.s])||a.n.localeCompare(b.n)).forEach(u=>{
-    const el=document.createElement("div");
-    el.className="urow"+(u.op?" op":"");
-    el.innerHTML=`<span class="dot ${u.s}"></span><span><span class="nm">${u.op?"★ ":u.s==="idle"||u.s==="away"?"· ":""}${u.n}</span>${u.st?`<span class="st">${u.st}</span>`:""}</span>${u.op?'<span class="tagop">OP</span>':""}`;
-    el.onclick=()=>toast(u.op?"Staff — ping in chat.":"PM with "+u.n+" goes via Telegram relay — live in the real build.");
-    r.appendChild(el);
-  });
-  const onN=USERS.filter(u=>u.s==="on").length;
-  document.getElementById("uhdr").textContent="USERS — "+USERS.length+" IN ROOM · "+onN+" ONLINE";
-}
-renderRoster();
-function toggleList(){
-  const p=document.getElementById("ulist").classList.toggle("on");
-  document.getElementById("uback").classList.toggle("on",p);
-  document.getElementById("fab").textContent=p?"✕ Close":"👥 Online";
-}
-function closeList(){
-  document.getElementById("ulist").classList.remove("on");
-  document.getElementById("uback").classList.remove("on");
-  document.getElementById("fab").textContent="👥 Online";
-}
-// classic presence shuffle: someone drifts idle, someone comes back
-setInterval(()=>{
-  const u=USERS[2+Math.floor(Math.random()*(USERS.length-2))];
-  u.s=u.s==="on"?(Math.random()<.5?"idle":"away"):"on";
-  renderRoster();
-},9000);
-setInterval(()=>{
-  if(li<LIVE.length)add(mk(LIVE[li++]));
-  online+=Math.random()<.6?1:-1;online=Math.max(15,Math.min(40,online));
-  document.getElementById("online").textContent=online+" online";
-  document.getElementById("navOnline").textContent=online;
-},5000);
-
-/* ---------- marketplace ---------- */
-const ITEMS=[
- {t:"JJ Gabriel BA Auto — MAN UTD RC",p:"S$1,680",s:"Bernardo T.",v:1,bg:"linear-gradient(140deg,#7a0f1e,#31050c)"},
- {t:"Madjo Beast Mode /10 — ASTON VILLA",p:"S$520",s:"Sam O.",v:1,bg:"linear-gradient(140deg,#5c0f2e,#240713)"},
- {t:"Max Dowman GL — ARSENAL",p:"S$95",s:"Hafiz R.",v:1,bg:"linear-gradient(140deg,#8a1c2b,#320a10)"},
- {t:"Rayan DR #2 — BOURNEMOUTH RC",p:"S$140",s:"Weiming L.",v:1,bg:"linear-gradient(140deg,#c8102e,#3a0612)"},
- {t:"Hasselbaink Golden Boot Auto — LEEDS",p:"S$260",s:"Kevin T.",v:0,bg:"linear-gradient(140deg,#e30613,#3d040a)"},
- {t:"Slater RC #294 — HULL (England U21)",p:"S$18",s:"Zeden L.",v:1,bg:"linear-gradient(140deg,#0a3a6b,#051a33)"}
-];
-const mg=document.getElementById("mgrid");
-ITEMS.forEach(it=>{
-  const d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="thumb" style="background:${it.bg}">CARD<br>PHOTO</div>
-   <div class="ib"><div class="pr">${it.p}</div><div class="ti">${it.t}</div>
-   <div class="sl"><span>@${it.s.toLowerCase().replace(/[^a-z]/g,"")}</span><span>${it.v?"<b>✓ verified</b>":"unverified"}</span></div></div>`;
-  d.onclick=()=>toast("Seller chat via Telegram relay — coming in the live build.");
-  mg.appendChild(d);
-});
-
-/* ---------- shows & events ---------- */
-const SHOWS=[
- {d:"12–13",m:"DEC",name:"Singapore Card Show — World Edition",when:"Sat–Sun · 11am–8pm (VIP from 10am)",venue:"Singapore Expo, Halls 4A & 4B",tags:["Sports","Pokemon","One Piece","Yu-Gi-Oh!","MTG"],entry:"Free entry",paid:0,big:1,note:"SG's largest show — this weekend"},
- {d:"12–13",m:"DEC",name:"Asia Cards & Collectibles Expo (ACCE)",when:"Sat–Sun · 10am–10pm",venue:"Suntec City, East Atrium L3",tags:["Pokemon","Collectibles","Art"],entry:"Free entry",paid:0},
- {d:"12–13",m:"DEC",name:"AWARD X TCG Tradeshow",when:"Sat–Sun · free entry",venue:"Tan Boon Liat Building #15-04",tags:["TCG","Sports"],entry:"Free entry",paid:0},
- {d:"19–20",m:"DEC",name:"AWARD X TCG Tradeshow",when:"Sat–Sun · free entry",venue:"Tan Boon Liat Building #15-04",tags:["TCG","Sports"],entry:"Free entry",paid:0},
- {d:"24",m:"DEC",name:"The Sunday Card Show — CollectFUN!",when:"Sun · mall show",venue:"Grantral Mall #04-22",tags:["Pokemon","Sealed"],entry:"Free entry",paid:0},
- {d:"JAN",m:"2027",name:"NEXUS TCG Tradeshow",when:"Weekends through 24 Jan · 50+ vendors",venue:"Multiple weekends — check listing",tags:["Sealed","Graded slabs","Accessories"],entry:"Free entry",paid:0}
-];
-const going=JSON.parse(localStorage.getItem(LS+"going")||"{}");
 function renderShows(){
-  const sl=document.getElementById("slist");sl.innerHTML="";
-  SHOWS.forEach((s,i)=>{
+  const sl=document.getElementById("slist");
+  SHOWS.forEach(s=>{
     const el=document.createElement("div");el.className="srow";
-    el.innerHTML=`<div class="dateb"><b>${s.d}</b><span>${s.m}</span></div>
-      <div class="si"><h3>${s.big?"⭐ ":""}${s.name}</h3>
-      <div class="when">${s.when}</div>
-      <div class="venue">📍 ${s.venue}</div>
-      <div class="tags">${s.tags.map(t=>`<span class="stag">${t}</span>`).join("")}</div>
-      <div class="sfoot"><span class="entry ${s.paid?"paid":""}">${s.entry}</span>
-      <button class="going ${going[i]?"on":""}" onclick="toggleGoing(event,${i})">${going[i]?"✓ Going":"I'm going"}</button></div>
-      ${s.note?`<div class="venue" style="margin-top:7px;color:var(--gold2)">${s.note}</div>`:""}
-      </div>`;
-    el.onclick=()=>toast(s.name+" — live build: full show page with booth directory, AD VAULT meetup point + a first-timer guide.");
+    el.innerHTML='<div class="dateb"><b>'+s.d+'</b><span>'+s.m+'</span></div><div class="si"><h3>'+s.name+'</h3>'+
+      '<div class="when">'+s.when+'</div><div class="venue">📍 '+s.venue+'</div>'+
+      '<div class="tags">'+s.tags.map(t=>'<span class="stag">'+t+'</span>').join("")+'</div>'+
+      (s.note?'<div class="note">📌 '+s.note+'</div>':'')+'</div>';
     sl.appendChild(el);
   });
 }
-function toggleGoing(e,i){
-  e.stopPropagation();
-  going[i]=!going[i];
-  localStorage.setItem(LS+"going",JSON.stringify(going));
-  renderShows();
-  toast(going[i]?"🎪 You're going! Before-show reminders come via Telegram in the live build.":"Removed.");
-}
-renderShows();
+renderParties();renderShows();
 
-/* ---------- auctions ---------- */
-const AUCTIONS=[
- {id:"a1",t:"JJ Gabriel BA Auto — MAN UTD RC (Netbuster)",by:"@bernardo_t · ✓verified seller",bid:1250,bids:14,inc:20,reserve:1000,endsIn:5*60+42,live:1,photos:4,bg:"linear-gradient(140deg,#7a0f1e,#31050c)",label:"JJ GABRIEL<br>BA AUTO<br>RC · NETBUSTER"},
- {id:"a2",t:"Madjo Beast Mode RC /10 — ASTON VILLA",by:"@sam_o · ✓verified seller",bid:380,bids:9,inc:20,reserve:450,endsIn:26*3600,live:1,photos:5,bg:"linear-gradient(140deg,#5c0f2e,#240713)",label:"MADJO<br>BEAST MODE<br>/10"},
- {id:"a3",t:"Hasselbaink Golden Boot On-Card Auto — LEEDS",by:"@kevin_t · unverified (awaiting review)",bid:210,bids:6,inc:10,reserve:200,endsIn:5*3600+12,live:1,photos:3,bg:"linear-gradient(140deg,#e30613,#3d040a)",label:"HASSELBAINK<br>GOLDEN BOOT<br>ON-CARD AUTO"},
- {id:"a4",t:"Max Dowman Gold Lion — ARSENAL",by:"@hafiz_r · ✓verified seller",bid:112,bids:5,inc:10,reserve:80,endsIn:0,live:0,winner:"Weiming L.",photos:3,bg:"linear-gradient(140deg,#8a1c2b,#320a10)",label:"DOWMAN<br>GOLD LION"},
- {id:"a5",t:"Rayan DR #2 — BOURNEMOUTH RC",by:"@weiming_l · ✓verified",bid:140,bids:4,inc:10,reserve:150,endsIn:0,live:0,noReserve:1,photos:2,bg:"linear-gradient(140deg,#c8102e,#3a0612)",label:"RAYAN<br>DR #2<br>RC"},
- {id:"a6",t:"Dowman AR-MD Auto Relic /99 — ARSENAL",by:"@sgcardz · ✓verified seller",bid:265,bids:11,inc:15,reserve:250,endsIn:19*60,live:1,photos:4,bg:"linear-gradient(140deg,#6b1530,#26060f)",label:"DOWMAN<br>AR-MD RELIC<br>/99"}
-];
-const myBids=JSON.parse(localStorage.getItem(LS+"bids")||"{}");
-const PROXY=JSON.parse(localStorage.getItem(LS+"proxy")||"{}");
-const WATCH=new Set(JSON.parse(localStorage.getItem(LS+"watch")||"[]"));
-const BOTN=["bernardo_t","hafiz_r","weiming_l","sam_o","jason_k","fikri_a","aiman_n","weijie_c"];
-let aF="live";
-function setAF(f){aF=f;document.querySelectorAll("#afilter button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));renderAuctions()}
-function toggleWatch(e,id){e.stopPropagation();WATCH.has(id)?WATCH.delete(id):WATCH.add(id);localStorage.setItem(LS+"watch",JSON.stringify([...WATCH]));renderAuctions();toast(WATCH.has(id)?"♥ Watching — you'll get a Telegram ping 10 min before it ends":"Removed from watchlist")}
-/* seed a plausible bid history for each auction */
-const HISTORY={};
-AUCTIONS.forEach(a=>{HISTORY[a.id]=[];const n=[...BOTN].sort(()=>Math.random()-.5);let p=Math.max(10,a.bid-a.inc*a.bids);for(let i=a.bids;i>0;i--){p+=a.inc;HISTORY[a.id].push({by:n[(a.bids-i)%n.length],amt:p,me:false})}if(a.winner)HISTORY[a.id].push({by:a.winner.split(" ")[0].toLowerCase(),amt:a.bid,me:false})});
-function histHTML(a){const h=(HISTORY[a.id]||[]).slice(-4).reverse();if(!h.length)return"";return"<div class='hh'>RECENT BIDS</div>"+h.map(x=>`<div class="bl${x.me?" me":""}"><span>@${x.me?"you":x.by}</span><b>S$${x.amt}</b></div>`).join("")}
-function fmtLeft(s){
-  if(s<=0)return"ENDED";
-  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
-  if(h>24)return Math.floor(h/24)+"d "+(h%24)+"h";
-  if(h>0)return h+"h "+String(m).padStart(2,"0")+"m";
-  return m+"m "+String(sec).padStart(2,"0")+"s";
+/* ---------- tabs ---------- */
+function go(v){
+  document.querySelectorAll("[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  history.replaceState(null,"","#"+v);
 }
-function thumbStyle(a){return a.shot?`background-image:url(${a.shot})`:`background:${a.bg||"linear-gradient(140deg,#3a2a55,#1a1030)"}`}
-function renderAuctions(){
-  const al=document.getElementById("alist");al.innerHTML="";
-  let list=AUCTIONS.slice();
-  if(aF==="live")list=list.filter(a=>a.live||a.pending);
-  if(aF==="ending")list=list.filter(a=>a.live&&!a.pending&&a.endsIn<22*3600);
-  if(aF==="watch")list=list.filter(a=>WATCH.has(a.id));
-  if(aF==="ended")list=list.filter(a=>!a.live&&!a.pending);
-  list.sort((x,y)=>(x.pending?1:0)-(y.pending?1:0)||(x.live?x.endsIn:9e9)-(y.live?y.endsIn:9e9));
-  const nLive=AUCTIONS.filter(a=>a.live&&!a.pending).length;
-  document.getElementById("acount").textContent=nLive+" live · ending-soon first";
-  if(!list.length){al.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--dim);padding:30px;font-weight:700">'+(aF==="watch"?"No cards watched yet — tap ♥ on any auction.":"Nothing here right now.")+'</div>';return}
-  list.forEach(a=>{
-    const el=document.createElement("div");
-    el.className="acard"+(a.pending?" pend":"");
-    const hot=a.live&&a.endsIn>0&&a.endsIn<120;
-    const resMet=a.bid>=a.reserve;
-    const timer=a.pending?'<span class="atimer end">⏳ VERIFYING</span>'
-      :`<span class="atimer ${a.live?(hot?"hot":""):"end"}" data-c="${a.id}">${a.live?"⏱":"⬛"} ${a.live?fmtLeft(a.endsIn):"ENDED"}</span>`;
-    const flag=a.pending?'<span class="aflag no">PENDING</span>'
-      :(a.live?(resMet?'<span class="aflag">RESERVE MET</span>':'<span class="aflag no">RESERVE N/M</span>')
-      :(a.winner?'<span class="aflag">SOLD</span>':'<span class="aflag no">NO SALE</span>'));
-    const lead=myBids[a.id]===a.bid&&a.live?'<span class="statlead">▲ YOU LEAD</span>':(myBids[a.id]&&a.live&&myBids[a.id]<a.bid?'<span class="statout">▼ OUTBID</span>':"");
-    el.innerHTML=`<div class="athumb" style="${thumbStyle(a)}">${a.shot?"":a.label||""}${timer}${flag}<button class="wbtn" onclick="toggleWatch(event,'${a.id}')">${WATCH.has(a.id)?"♥":"♡"}</button>${a.photos?`<span class="aphotos">📸 ${a.photos}</span>`:""}</div>
-      <div class="abody"><h3>${a.t}</h3>
-      <div class="abidrow"><div class="cur">S$${a.bid}<small>${a.bids} bids${a.live?" · next S$"+(a.bid+a.inc):(a.winner?" · won by @"+a.winner.split(" ")[0].toLowerCase():" · relisted")}</small></div>
-      ${lead}${PROXY[a.id]&&a.live?'<span class="statlead" style="font-size:10px">🤖 max S$'+PROXY[a.id]+'</span>':""}</div></div>`;
-    el.onclick=()=>{
-      if(a.pending){toast("⏳ In verification — we check the card is real & in hand. Bids unlock once approved.");return}
-      if(!a.live){toast(a.winner?"Won by "+a.winner+" — PayNow 24h, then shipping proof posted to the room.":"No sale — reserve protects the seller. Relisted by seller.");return}
-      openBid(a);
-    };
-    al.appendChild(el);
-  });
-}
-let selA=null,bidAmt=0;
-function openBid(a){
-  selA=a;bidAmt=a.bid+a.inc;
-  document.getElementById("atitle").textContent=a.t;
-  const labels=["FRONT","BACK","SIDE","CORNERS"];
-  const strip=labels.map((l,i)=>{
-    const shot=a.shots&&a.shots[i]?`background-image:url(${a.shots[i]})`:`background:${a.bg||"#333"}`;
-    return `<div class="ct" style="${shot}" onclick="openLZ(${i})"><span class="z">🔍</span>${l}</div>`;
-  }).join("");
-  document.getElementById("acstrip").innerHTML=strip+`<div class="ct more" style="background:var(--card2);display:flex;align-items:center;color:var(--dim);font-weight:700;line-height:1.4">tap any shot<br>to zoom 🔍</div>`;
-  document.getElementById("abtns").innerHTML=[1,2,4].map(k=>{
-    const v=a.bid+a.inc*k;
-    return `<button class="${v===bidAmt?"sel":""}" onclick="setBid(${v},this)">S$${v}</button>`;
-  }).join("");
-  document.getElementById("amax").value=PROXY[a.id]||"";
-  document.getElementById("amxnote").className="maxnote"+(PROXY[a.id]?" onx":"");
-  document.getElementById("amxnote").innerHTML=PROXY[a.id]?"🤖 <b>Auto-bid active: S$"+PROXY[a.id]+" max.</b> We only bid what's needed to keep you on top — never a sen more. Tap Set to change it.":"💡 <b>Auto-bid (proxy):</b> we bid the minimum needed for you, only when someone outbids you, never above your max. Set S$700 and you can close the app and sleep — the system fights for you.";
-  document.getElementById("ahist").innerHTML=histHTML(a);
-  updBidLabel();
-  document.getElementById("ambox").classList.add("on");
-}
-function setMax(){
-  const v=parseInt(document.getElementById("amax").value)||0;
-  if(v<=selA.bid){toast("Max must be above the current bid (S$"+selA.bid+").");return}
-  PROXY[selA.id]=v;localStorage.setItem(LS+"proxy",JSON.stringify(PROXY));
-  if(bidAmt>v)bidAmt=v;
-  toast("🤖 Auto-bid set: we fight for you up to S$"+v+" — other bidders can't see it.");
-  add(mk({t:"sys",m:"🤖 @you set a private max bid of S$"+v+" on "+selA.t.split("—")[0].trim()}));
-  renderAuctions();document.getElementById("ambox").classList.remove("on");
-}
-function setBid(v,btn){
-  bidAmt=v;
-  document.querySelectorAll("#abtns button").forEach(b=>b.classList.remove("sel"));
-  btn.classList.add("sel");updBidLabel();
-}
-function updBidLabel(){
-  const a=selA;
-  document.getElementById("aprice").textContent="Your bid: S$"+bidAmt+(bidAmt>a.reserve?" · reserve met":"")+(a.endsIn<=120?" · ⚡ final minutes — clock will extend":"");
-}
-function confirmBid(){
-  const a=selA;
-  if(bidAmt<=a.bid){toast("Must beat the current bid.");return}
-  const mx=parseInt(document.getElementById("amax").value)||0;
-  if(mx>bidAmt){PROXY[a.id]=mx;localStorage.setItem(LS+"proxy",JSON.stringify(PROXY))}
-  a.bid=bidAmt;a.bids++;
-  if(a.endsIn<=120&&a.endsIn>0){a.endsIn=Math.max(a.endsIn,120);toast("⚡ Bid in final minutes — clock extended to 2:00. No sniping here.")}
-  else toast(mx?"🤖 Bid S$"+bidAmt+" placed, auto-bid armed to S$"+mx+". Close the app, we'll fight for you.":"You're the high bidder. Watch this space — someone will answer you…");
-  myBids[a.id]=a.bid;localStorage.setItem(LS+"bids",JSON.stringify(myBids));
-  HISTORY[a.id].push({by:"you",amt:bidAmt,me:true});
-  add(mk({t:"sys",m:"🔨 New high bid S$"+a.bid+" on "+a.t.split("—")[0].trim()+" ("+a.bids+" bids)"}));
-  document.getElementById("ambox").classList.remove("on");
-  renderAuctions();
-  /* a real auction is never quiet — someone answers within seconds */
-  setTimeout(()=>{if(a.live&&a.endsIn>0&&Math.random()<.8)applyRival(a)},5e3+Math.random()*12e3);
-}
-function applyRival(a){
-  const nb=a.bid+a.inc;
-  a.bid=nb;a.bids++;
-  HISTORY[a.id].push({by:BOTN[Math.floor(Math.random()*BOTN.length)],amt:nb,me:false});
-  const p=PROXY[a.id];
-  if(p&&myBids[a.id]&&p>=nb){
-    myBids[a.id]=nb;localStorage.setItem(LS+"bids",JSON.stringify(myBids));
-    HISTORY[a.id].push({by:"you",amt:nb,me:true});
-    toast("🤖 Auto-bid defended your lead at S$"+nb+" on "+a.t.split("—")[0].trim()+" — still under your max.");
-    add(mk({t:"sys",m:"🤖 Auto-bid S$"+nb+" on "+a.t.split("—")[0].trim()}));
-  }else if(myBids[a.id]&&myBids[a.id]<nb){
-    toast("🔨 OUTBID on "+a.t.split("—")[0].trim()+" — now S$"+nb+". Tap the card to raise. (Live: this ping hits your Telegram.)");
-    add(mk({t:"sys",m:"🔨 "+a.bids+" bids now on "+a.t.split("—")[0].trim()+" — S$"+nb}));
-  }
-  renderAuctions();
-}
-setInterval(()=>{
-  const live=AUCTIONS.filter(x=>x.live&&!x.pending&&x.endsIn>30);
-  if(!live.length)return;
-  live.forEach(a=>{
-    const heat=a.endsIn<3600?.18:a.endsIn<14*3600?.05:.015;
-    if(Math.random()<heat)applyRival(a);
-  });
-},9e3);
-/* create auction — CardStock-style scanner; camera-slot photos locked as evidence */
-const SLOT_ORDER=["front","back","side","corner"];
-let shots={};
-function setShot(k,url){
-  shots[k]=url;
-  const el=document.getElementById("slot-"+k);
-  el.classList.add("done");
-  el.style.backgroundImage="url("+url+")";
-  el.querySelector(".lbl").textContent="✓ retake";
-}
-function openCreate(){
-  shots={};
-  SLOT_ORDER.forEach(k=>{const el=document.getElementById("slot-"+k);el.classList.remove("done");el.style.backgroundImage="";el.querySelector("input").value="";el.querySelector(".lbl").textContent=k==="front"||k==="back"?"required":"optional"});
-  document.getElementById("cmbox").classList.add("on");
-}
-function shotSlot(inp,k){
-  const f=inp.files&&inp.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=e=>{
-    setShot(k,e.target.result);
-    const nxt=SLOT_ORDER.slice(SLOT_ORDER.indexOf(k)+1).filter(x=>!shots[x])[0];
-    toast(nxt?"✓ "+k.toUpperCase()+" saved · next: "+nxt.toUpperCase():"All shots in — add title & reserve, then submit");
-  };
-  r.readAsDataURL(f);
-}
-/* ---------- CardStock-style live scanner ---------- */
-let scanStream=null,scanKey=null,scanShot=null;
-function scanHint(t,cls){const h=document.getElementById("shint");h.textContent=t;h.className="shint"+(cls?" "+cls:"")}
-async function openScan(k){
-  scanKey=k;scanShot=null;
-  document.getElementById("srev").style.display="none";
-  document.getElementById("scanv").style.display="block";
-  document.getElementById("shut").style.display="";
-  document.getElementById("scan").classList.add("on");
-  scanHint((k==="front"||k==="back")?k.toUpperCase()+" — required shot · fit the card flat inside the gold frame":k.toUpperCase()+" shot · get the detail filling the frame");
-  try{
-    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
-    document.getElementById("scanv").srcObject=scanStream;
-  }catch(e){
-    scanHint("Camera not available here — opening your photo library instead");
-    setTimeout(()=>{scanClose();document.getElementById("slot-"+k).querySelector("input").click()},900);
-  }
-}
-function scanLib(){scanClose();document.getElementById("slot-"+scanKey).querySelector("input").click()}
-function scanClose(){
-  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
-  document.getElementById("scan").classList.remove("on");
-}
-function snap(){
-  const v=document.getElementById("scanv");
-  if(!v.videoWidth){scanHint("Camera still warming up… one sec");return}
-  const ratio=5/7;let cw=v.videoWidth,ch=cw/ratio;
-  if(ch>v.videoHeight){ch=v.videoHeight;cw=ch*ratio}
-  const c=document.createElement("canvas");c.width=Math.round(cw);c.height=Math.round(ch);
-  c.getContext("2d").drawImage(v,(v.videoWidth-cw)/2,(v.videoHeight-ch)/2,cw,ch,0,0,c.width,c.height);
-  scanShot=c.toDataURL("image/jpeg",0.92);
-  /* sharpness = RMS of Laplacian on downscaled greyscale */
-  const sw=170,sh=Math.round(sw/ratio),sc=document.createElement("canvas");
-  sc.width=sw;sc.height=sh;
-  const sx=sc.getContext("2d");sx.drawImage(c,0,0,sw,sh);
-  const g=sx.getImageData(0,0,sw,sh).data,gr=new Float32Array(sw*sh);
-  for(let i=0;i<gr.length;i++)gr[i]=(g[i*4]+g[i*4+1]+g[i*4+2])/3;
-  let sum=0,n=0;
-  for(let y=1;y<sh-1;y++)for(let x=1;x<sw-1;x++){const i=y*sw+x;const L=4*gr[i]-gr[i-1]-gr[i+1]-gr[i-sw]-gr[i+sw];sum+=L*L;n++}
-  const sharp=Math.sqrt(sum/n);
-  document.getElementById("scanv").style.display="none";
-  document.getElementById("shut").style.display="none";
-  document.getElementById("srev").style.display="flex";
-  document.getElementById("simg").src=scanShot;
-  if(sharp<9)scanHint("⚠️ A bit blurry — corners and print lines must be sharp. Retake recommended.","warn");
-  else scanHint("✓ Sharp — good scan. Check all 4 corners are inside the crop, then Use photo.","okx");
-}
-function scanRetake(){
-  document.getElementById("srev").style.display="none";
-  document.getElementById("scanv").style.display="block";
-  document.getElementById("shut").style.display="";
-  scanHint("Steady… card flat, filling the gold frame, no glare");
-}
-function scanUse(){
-  if(!scanShot)return;
-  setShot(scanKey,scanShot);
-  scanClose();
-  const nxt=SLOT_ORDER.slice(SLOT_ORDER.indexOf(scanKey)+1).filter(x=>!shots[x])[0];
-  toast(nxt?"✓ "+scanKey.toUpperCase()+" locked · next: "+nxt.toUpperCase():"✓ All shots in — add title & reserve, then submit");
-  add(mk({t:"sys",m:"📸 "+scanKey.toUpperCase()+" condition scan captured — evidence locked ("+new Date().toLocaleString("en-SG")+")"}));
-}
-function submitAuction(){
-  if(!shots.front||!shots.back){toast("FRONT and BACK shots are required — they are your evidence.");return}
-  const t=document.getElementById("ctitle").value.trim()||"Untitled card";
-  const res=parseInt(document.getElementById("creserve").value)||0;
-  const dur=document.getElementById("cdur").value==="2 hours"?7200:document.getElementById("cdur").value==="3 days"?259200:86400;
-  const arr=SLOT_ORDER.map(k=>shots[k]).filter(Boolean);
-  AUCTIONS.unshift({id:"u"+Date.now(),t:t,by:"You · pending verification",bid:res>0?Math.round(res*.6):10,bids:0,inc:10,reserve:res,endsIn:dur,live:1,pending:1,shot:shots.front,shots:arr,photos:arr.length,evidence:"front+back+side+corners"});
-  document.getElementById("cmbox").classList.remove("on");
-  renderAuctions();
-  toast("✅ Submitted — photos stored as evidence; you'd now sit in the admin Telegram queue with ✅ Approve / ❌ Reject.");
-  add(mk({t:"sys",m:"⏳ New auction submitted — camera-slot photos captured as evidence, pending verification"}));
-}
-renderAuctions();
-setInterval(()=>{
-  AUCTIONS.forEach(a=>{if(a.live&&a.endsIn>0){a.endsIn--;if(a.endsIn===0){a.live=0;if(myBids[a.id]===a.bid&&a.bid>=a.reserve){a.winner="You";toast("🏆 YOU WON "+a.t.split("—")[0].trim()+" at S$"+a.bid+" — PayNow within 24h, seller ships in 3 days, proof posted to the room.")}else if(WATCH.has(a.id)){toast("♥ Watched auction ended — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)"))}renderAuctions();add(mk({t:"sys",m:"🔨 Auction ended: "+a.t.split("—")[0].trim()+" — "+(a.bid>=a.reserve?"SOLD S$"+a.bid:"no sale (reserve)")}))}}});
-  document.querySelectorAll(".atimer[data-c]").forEach(c=>{
-    const a=AUCTIONS.find(x=>x.id===c.dataset.c);if(!a||!a.live)return;
-    c.textContent="⏱ "+fmtLeft(a.endsIn);
-    if(a.endsIn<120)c.classList.add("hot");
-  });
-},1000);
-
-/* ---------- condition photo zoomer ---------- */
-const LBL=["FRONT","BACK","SIDE","CORNERS"];
-let LZA=null,lzI=0,lzS=1,lzX=0,lzY=0,lzd=false,lzx0=0,lzy0=0,pinch0=0,s0=1,ltap=0;
-const LZPTS=new Map();
-function openLZ(i){LZA=selA;lzI=i;lzRender();document.getElementById("lz").classList.add("on")}
-function lzClose(){document.getElementById("lz").classList.remove("on")}
-function lzRender(){
-  const a=LZA||selA;if(!a)return;
-  const img=a.shots&&a.shots[lzI];
-  document.getElementById("lzcard").innerHTML=img?`<img src="${img}" alt="${LBL[lzI]}">`:`<div class="lzdemo" style="background:${a.bg||"#333"}">${a.label||""}<br><small style="font-size:10px;opacity:.7">DEMO SHOT — real evidence photos zoom to full camera resolution</small></div>`;
-  document.getElementById("lzcapt").innerHTML=LBL.map((l,j)=>`<button class="${j===lzI?"cur":""}" onclick="lzGo(${j})">${l}</button>`).join("");
-  lzS=1;lzX=0;lzY=0;lzT();
-}
-function lzGo(i){lzI=i;lzRender()}
-function lzT(){document.getElementById("lzcard").style.transform=`translate(${lzX}px,${lzY}px) scale(${lzS})`;document.getElementById("lzv").textContent=Math.round(lzS*100)+"%"}
-function lzZoom(f){lzS=Math.min(8,Math.max(1,lzS*f));if(lzS===1){lzX=0;lzY=0}lzT()}
-function lzReset(){lzS=1;lzX=0;lzY=0;lzT()}
-const lst=document.getElementById("lstage");
-lst.addEventListener("pointerdown",e=>{LZPTS.set(e.pointerId,[e.clientX,e.clientY]);
-  if(LZPTS.size===2){const p=[...LZPTS.values()];pinch0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=lzS;lzd=false}
-  else{lzd=true;lzx0=e.clientX-lzX;lzy0=e.clientY-lzY}lst.setPointerCapture(e.pointerId)});
-lst.addEventListener("pointermove",e=>{if(!LZPTS.has(e.pointerId))return;LZPTS.set(e.pointerId,[e.clientX,e.clientY]);
-  if(LZPTS.size===2&&pinch0){const p=[...LZPTS.values()];lzS=Math.min(8,Math.max(1,s0*Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])/pinch0));lzT()}
-  else if(lzd){lzX=e.clientX-lzx0;lzY=e.clientY-lzy0;lzT()}});
-const lzup=e=>{LZPTS.delete(e.pointerId);if(LZPTS.size<2)pinch0=0;lzd=false};
-lst.addEventListener("pointerup",lzup);lst.addEventListener("pointercancel",lzup);
-lst.addEventListener("wheel",e=>{e.preventDefault();lzZoom(e.deltaY<0?1.18:1/1.18)},{passive:false});
-lst.addEventListener("click",()=>{const n=Date.now();if(n-ltap<340)lzZoom(lzS>1.05?1/lzS:2.8);ltap=n});
-document.addEventListener("keydown",e=>{if(!document.getElementById("lz").classList.contains("on"))return;
-  if(e.key==="Escape")lzClose();
-  if(e.key==="ArrowRight")lzGo(Math.min(3,lzI+1));
-  if(e.key==="ArrowLeft")lzGo(Math.max(0,lzI-1));
-  if(e.key==="+"||e.key==="=")lzZoom(1.3);if(e.key==="-")lzZoom(1/1.3)});
-let tt;function toast(m){const t=document.getElementById("toastEl");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3400)}
-renderList();
+document.querySelectorAll("[data-v]").forEach(t=>t.onclick=()=>go(t.dataset.v));
+if(location.hash){const v=location.hash.slice(1);if(v==="shows"||v==="breaks")go(v);}
 </script>
 </body>
 </html>
