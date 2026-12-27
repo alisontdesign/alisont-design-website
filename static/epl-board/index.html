@@ -4,7 +4,9 @@
 <style>
 * { box-sizing:border-box; margin:0; padding:0; }
 body { font-family:'Segoe UI',system-ui,sans-serif; background:#0a0812; color:#f7f4ff; padding:14px; }
-button#reset { position:fixed; top:6px; right:8px; z-index:9; width:30px; height:30px; border-radius:8px; border:1px solid #4a3a73; background:#161022cc; color:#6f638f; font-size:16px; cursor:pointer; }
+button#reset { position:fixed; top:6px; right:8px; z-index:99; width:46px; height:46px; border-radius:12px; border:1px solid #4a3a73; background:#161022cc; color:#6f638f; font-size:24px; cursor:pointer; }
+#buyBtn { position:fixed; top:6px; right:62px; z-index:99; width:46px; height:46px; border-radius:12px; border:1px solid #7c3aed; background:#1d1430cc; color:#f0abfc; font-size:22px; cursor:pointer; }
+#buyBtn.on { background:#f59e0b; color:#0a0812; }
 .head { text-align:center; border:2px solid #f59e0b; border-radius:16px; padding:14px 10px; margin-bottom:12px; background:radial-gradient(120% 160% at 50% 0%, #2a1f3d 0%, #17111f 70%); }
 .head h1 { font-size:32px; letter-spacing:6px; color:#fbbf24; font-weight:900; }
 .head h2 { font-size:18px; letter-spacing:3px; color:#e9d5ff; font-weight:800; margin-top:4px; }
@@ -49,7 +51,30 @@ body.tier .badge{display:block;}
 #finale h3{font-size:26px;font-weight:800;letter-spacing:3px;color:#e9d5ff;margin-top:34px;line-height:1.7;}
 #finale small{display:block;margin-top:46px;color:#6f638f;font-size:14px;letter-spacing:2px;}
 @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
-#finaleBtn{display:none;position:fixed;bottom:10px;right:44px;z-index:97;background:#f59e0b;color:#0a0812;border:none;border-radius:10px;font-weight:900;font-size:13px;padding:7px 12px;cursor:pointer;letter-spacing:1px;}
+#finaleBtn{display:none;position:fixed;bottom:10px;right:44px;z-index:97;background:#f59e0b;color:#0a0812;border:none;border-radius:10px;font-weight:900;font-size:15px;padding:9px 16px;cursor:pointer;letter-spacing:1px;}
+/* ── bidding spotlight + sold blast + buyers view ── */
+.row.bidding { border-color:#fbbf24 !important; animation:blink 1s infinite; }
+@keyframes blink { 50% { box-shadow:0 0 24px #f59e0b; } }
+#spot { position:fixed; inset:0; z-index:95; background:rgba(6,4,12,.93); display:none; align-items:center; justify-content:center; }
+#spot.show { display:flex; }
+#spot .card { border:4px solid #f59e0b; border-radius:26px; background:#17111f; padding:50px 70px; text-align:center; max-width:86vw; animation:pop2 .35s; box-shadow:0 0 100px #f59e0b44; }
+@keyframes pop2 { from { transform:scale(.6); opacity:0; } }
+#spot .lbl { color:#f0abfc; font-size:30px; letter-spacing:9px; font-weight:900; }
+#spot .no2 { color:#6f638f; font-size:26px; font-weight:900; margin-top:8px; letter-spacing:4px; }
+#spot .club2 { color:#fbbf24; font-size:64px; font-weight:900; letter-spacing:3px; margin-top:16px; }
+#spot .pl2 { color:#f1ecff; font-size:34px; font-weight:700; margin-top:10px; }
+#spot .btns { display:flex; gap:16px; justify-content:center; margin-top:40px; flex-wrap:wrap; }
+#spot button { border-radius:12px; font-weight:900; letter-spacing:1px; padding:15px 24px; font-size:19px; cursor:pointer; border:none; }
+#spotWin { background:linear-gradient(90deg,#fbbf24,#fde68a); color:#0a0812; }
+#spotX { background:#241a35; color:#b3a6d6; border:1px solid #4a3a73 !important; }
+#soldban { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:98; background:rgba(10,8,18,.95); border:3px solid #ef4444; border-radius:22px; padding:36px 64px; text-align:center; pointer-events:none; animation:pop 2.9s forwards; box-shadow:0 0 80px #ef444455; }
+#soldban h1 { color:#f87171; font-size:76px; font-weight:900; letter-spacing:12px; }
+#soldban .s2 { color:#f1ecff; font-size:27px; font-weight:800; margin-top:10px; }
+#soldban .s3 { color:#fbbf24; font-size:31px; font-weight:900; margin-top:10px; letter-spacing:2px; }
+#buyers { display:none; } #buyers.show { display:block; }
+.bline { border:1.5px solid #3b2d5e; border-radius:11px; background:#161022; padding:11px 13px; margin-bottom:9px; }
+.bline .bn { color:#fbbf24; font-weight:900; font-size:18px; letter-spacing:1.5px; }
+.bline .bl2 { color:#e9d5ff; font-size:15px; font-weight:700; margin-top:4px; line-height:1.5; }
 /* ── PANEL MODE (540×1920 browser source): #panel ── */
 body.panel { padding:6px; }
 body.panel .head { padding:8px 6px; margin-bottom:6px; border-radius:10px; }
@@ -170,12 +195,8 @@ DATA.forEach(([n,club,players,price,moe])=>{
   r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div><span class="badge t'+TIER(price)+'">'+TNAME[TIER(price)]+'</span>';
   r.onclick=(e)=>{
     if(e.target.tagName==="INPUT") return;
-    // tap = enter winner name (won). Cancel does nothing. Blank = release back to open.
-    const v=prompt((S.names[n]?"Change":"Winner")+" name for spot "+n+" — "+club+(players?" "+players:"")+"\n(leave blank to RELEASE)", S.names[n]||"");
-    if(v===null) return;
-    if(v.trim()) S.sold[n]=1, S.names[n]=v.trim();
-    else { delete S.sold[n]; delete S.names[n]; }
-    save(); paint(n); tally(); checkCelebrations();
+    if(S.sold[n]){ promptWinner(n); return; }   // sold -> change/release winner
+    startBid(n);                                 // unsold -> BIDDING NOW spotlight
   };
   grid.appendChild(r);
 });
@@ -218,6 +239,46 @@ function checkCelebrations(){
     if(!finaleDone && !booting){ finaleDone=true; showFinale(); }
   } else if(total<DATA.length){ finaleDone=false; finale.classList.remove("show"); fb.style.display="none"; }
 }
+/* ── bidding spotlight / sold blast / buyers A-Z ── */
+const CNAME={}, CN2={};
+DATA.forEach(([n,c,p])=>{ CNAME[n]=c+" — "+p; CN2[n]=[c,p]; });
+const spot=document.createElement("div"); spot.id="spot";
+spot.innerHTML='<div class="card"><div class="lbl">BIDDING NOW</div><div class="no2" id="spNo"></div><div class="club2" id="spClub"></div><div class="pl2" id="spPl"></div><div class="btns"><button id="spotWin">BID ENDED — ENTER WINNER</button><button id="spotX">✕ KEEP BIDDING</button></div></div>';
+document.body.appendChild(spot);
+let cur=null;
+function markBidding(){ document.querySelectorAll(".row.bidding").forEach(el=>el.classList.remove("bidding")); if(cur!=null) document.getElementById("r"+cur).classList.add("bidding"); }
+function startBid(n){ cur=n; document.getElementById("spNo").textContent="LOT #"+n; document.getElementById("spClub").textContent=CN2[n][0].toUpperCase(); document.getElementById("spPl").textContent=CN2[n][1]; spot.classList.add("show"); markBidding(); }
+document.getElementById("spotX").onclick=()=>{ spot.classList.remove("show"); };
+document.getElementById("spotWin").onclick=()=>{
+  const n=cur;
+  const v=prompt("LOT #"+n+" — "+CNAME[n]+"\nEnter WINNER name (blank = no winner, close lot):","");
+  if(v===null) return;
+  spot.classList.remove("show"); cur=null; markBidding();
+  if(v.trim()){ S.sold[n]=1; S.names[n]=v.trim(); soldPop(n, v.trim()); save(); paint(n); tally(); checkCelebrations(); if(buyerMode) renderBuyers(); }
+};
+function promptWinner(n){
+  const v=prompt("LOT #"+n+" — "+CNAME[n]+"\nCurrent winner: "+(S.names[n]||"-")+"\nEdit name, or leave BLANK to release:", S.names[n]||"");
+  if(v===null) return;
+  if(v.trim()) S.names[n]=v.trim(); else { delete S.sold[n]; delete S.names[n]; }
+  save(); paint(n); tally(); checkCelebrations(); if(buyerMode) renderBuyers();
+}
+function soldPop(n, winner){
+  confetti(90);
+  const b=document.createElement("div"); b.id="soldban";
+  b.innerHTML='<h1>SOLD!</h1><div class="s2">LOT #'+n+" · "+CNAME[n]+'</div><div class="s3">WINNER: '+winner.toUpperCase()+"</div>";
+  document.body.appendChild(b); setTimeout(()=>b.remove(),3000);
+}
+const buyBtn=document.createElement("button"); buyBtn.id="buyBtn"; buyBtn.textContent="👥"; buyBtn.title="Buyers A-Z"; document.body.appendChild(buyBtn);
+const buyersDiv=document.createElement("div"); buyersDiv.id="buyers"; grid.parentNode.insertBefore(buyersDiv, grid.nextSibling);
+let buyerMode=false;
+buyBtn.onclick=()=>{ buyerMode=!buyerMode; buyBtn.classList.toggle("on",buyerMode); grid.style.display=buyerMode?"none":""; buyersDiv.classList.toggle("show",buyerMode); if(buyerMode) renderBuyers(); };
+function renderBuyers(){
+  const m={}; Object.keys(S.names).forEach(n=>{ const w=S.names[n]; (m[w]=m[w]||[]).push(+n); });
+  const ws=Object.keys(m).sort((a,b)=>a.localeCompare(b));
+  buyersDiv.innerHTML = ws.length
+    ? ws.map(w=>'<div class="bline"><div class="bn">'+w.toUpperCase()+'</div><div class="bl2">'+m[w].sort((a,b)=>a-b).map(n=>"#"+n+" "+CNAME[n]).join("  ·  ")+'</div></div>').join('')
+    : '<div class="bline"><div class="bn">NO WINNERS YET</div></div>';
+}
 function tally(){
   const c=DATA.filter(d=>S.sold[d[0]]).length;
   document.getElementById("tSold").textContent=c;
@@ -227,6 +288,8 @@ function doReset(){
   if(!confirm("Clear SOLD marks and winner names?")) return;
   S={sold:{},names:{}}; save();
   celeb.clear(); finaleDone=false; finale.classList.remove("show"); fb.style.display="none";
+  cur=null; spot.classList.remove("show"); markBidding();
+  if(buyerMode) buyBtn.onclick();
   DATA.forEach(d=>paint(d[0])); tally();
 }
 DATA.forEach(d=>paint(d[0])); tally(); checkCelebrations(); booting=false;
