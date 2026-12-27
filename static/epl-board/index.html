@@ -84,7 +84,7 @@ const DATA = [
 [3,"Arsenal","Max Dowman",140,0],
 [4,"Arsenal","Henry / Bergkamp / Fabregas",125,0],
 [5,"Arsenal","Others",195,0],
-[6,"Aston Villa","Allyson / Brian Madjo",120,0],
+[6,"Aston Villa","Alysson / Brian Madjo",120,0],
 [7,"Aston Villa","Others",70,0],
 [8,"Bournemouth","Junior Kroupi / Rayan",120,0],
 [9,"Bournemouth","Others",60,0],
@@ -134,6 +134,8 @@ const DATA = [
   const t=p=>p>=160?0:(p>=105?1:2);
   const q=[[],[],[]]; DATA.slice().forEach(d=>q[t(d[3])].push(d));
   q.forEach(a=>a.sort((x,y)=>y[3]-x[3]));
+  let seed=20261228; const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let z=Math.imul(seed^seed>>>15,1|seed);z=z+Math.imul(z^z>>>7,61|z)^z;return((z^z>>>14)>>>0)/4294967296;};
+  q.forEach(a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}); // seeded shuffle inside tiers
   const slots=[0,1,2,1,2,0,2,1,2,2]; // per 10 lots: 2 big, 3 med, 5 small
   const out=[]; let i=0;
   while(out.length<DATA.length && i<10){ for(const s of slots){ const d=q[s].shift(); if(d) out.push(d); } i++; }
