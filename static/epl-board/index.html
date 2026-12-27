@@ -40,15 +40,15 @@ body.tier .badge{display:block;}
 /* ── celebrations ── */
 .cf{position:fixed;top:-24px;width:12px;height:18px;z-index:99;pointer-events:none;border-radius:3px;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.85;}}
-.clubban{position:fixed;top:50%;left:50%;z-index:98;text-align:center;background:rgba(10,8,18,.94);border:3px solid #f59e0b;border-radius:22px;padding:30px 60px;pointer-events:none;animation:pop 3.4s forwards;box-shadow:0 0 80px #f59e0b55;}
-.clubban div{font-size:44px;font-weight:900;letter-spacing:5px;color:#fbbf24;}
-.clubban span{display:block;font-size:26px;font-weight:900;letter-spacing:8px;color:#f87171;margin-top:8px;}
+.clubban{position:fixed;top:50%;left:50%;z-index:98;text-align:center;background:rgba(10,8,18,.94);border:3px solid #f59e0b;border-radius:22px;padding:min(30px,6vw) min(60px,7vw);pointer-events:none;animation:pop 3.4s forwards;box-shadow:0 0 80px #f59e0b55;max-width:92vw;}
+.clubban div{font-size:min(44px,9vw);font-weight:900;letter-spacing:5px;color:#fbbf24;overflow-wrap:break-word;}
+.clubban span{display:block;font-size:min(26px,6vw);font-weight:900;letter-spacing:8px;color:#f87171;margin-top:8px;}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0;}10%{transform:translate(-50%,-50%) scale(1.06);opacity:1;}16%{transform:translate(-50%,-50%) scale(1);}84%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(.96);}}
 #finale{position:fixed;inset:0;z-index:100;background:rgba(6,4,12,.95);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;cursor:pointer;padding:20px;}
 #finale.show{display:flex;}
-#finale h1{font-size:64px;font-weight:900;letter-spacing:6px;color:#fbbf24;animation:beat 1.2s infinite;}
-#finale h2{font-size:40px;font-weight:900;letter-spacing:4px;color:#f0abfc;margin-top:22px;}
-#finale h3{font-size:26px;font-weight:800;letter-spacing:3px;color:#e9d5ff;margin-top:34px;line-height:1.7;}
+#finale h1{font-size:min(64px,11vw);font-weight:900;letter-spacing:6px;color:#fbbf24;animation:beat 1.2s infinite;}
+#finale h2{font-size:min(40px,8vw);font-weight:900;letter-spacing:4px;color:#f0abfc;margin-top:22px;}
+#finale h3{font-size:min(26px,6vw);font-weight:800;letter-spacing:3px;color:#e9d5ff;margin-top:34px;line-height:1.7;}
 #finale small{display:block;margin-top:46px;color:#6f638f;font-size:14px;letter-spacing:2px;}
 @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
 #finaleBtn{display:none;position:fixed;bottom:10px;right:44px;z-index:97;background:#f59e0b;color:#0a0812;border:none;border-radius:10px;font-weight:900;font-size:15px;padding:9px 16px;cursor:pointer;letter-spacing:1px;}
@@ -57,17 +57,16 @@ body.tier .badge{display:block;}
 @keyframes blink { 50% { box-shadow:0 0 24px #f59e0b; } }
 #spot { position:fixed; inset:0; z-index:95; background:rgba(6,4,12,.93); display:none; align-items:center; justify-content:center; }
 #spot.show { display:flex; }
-#spot .card { border:4px solid #f59e0b; border-radius:26px; background:#17111f; padding:50px 70px; text-align:center; max-width:86vw; animation:pop2 .35s; box-shadow:0 0 100px #f59e0b44; }
+#spot .card { border:4px solid #f59e0b; border-radius:26px; background:#17111f; padding:min(50px,7vw) min(70px,6vw); text-align:center; max-width:92vw; animation:pop2 .35s; box-shadow:0 0 100px #f59e0b44; }
 @keyframes pop2 { from { transform:scale(.6); opacity:0; } }
-#spot .lbl { color:#f0abfc; font-size:30px; letter-spacing:9px; font-weight:900; }
-#spot .no2 { color:#6f638f; font-size:26px; font-weight:900; margin-top:8px; letter-spacing:4px; }
-#spot .club2 { color:#fbbf24; font-size:64px; font-weight:900; letter-spacing:3px; margin-top:16px; }
-#spot .pl2 { color:#f1ecff; font-size:34px; font-weight:700; margin-top:10px; }
-#spot .hint { color:#6f638f; font-size:16px; font-weight:800; letter-spacing:2px; margin-top:34px; }
-#soldban { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:98; background:rgba(10,8,18,.95); border:3px solid #ef4444; border-radius:22px; padding:36px 64px; text-align:center; pointer-events:none; animation:pop 2.9s forwards; box-shadow:0 0 80px #ef444455; }
-#soldban h1 { color:#f87171; font-size:76px; font-weight:900; letter-spacing:12px; }
-#soldban .s2 { color:#f1ecff; font-size:27px; font-weight:800; margin-top:10px; }
-#soldban .s3 { color:#fbbf24; font-size:31px; font-weight:900; margin-top:10px; letter-spacing:2px; }
+#spot .lbl { color:#f0abfc; font-size:min(30px,7vw); letter-spacing:min(9px,2vw); font-weight:900; }
+#spot .no2 { color:#6f638f; font-size:min(26px,6vw); font-weight:900; margin-top:8px; letter-spacing:4px; }
+#spot .club2 { color:#fbbf24; font-size:min(64px,13vw); font-weight:900; letter-spacing:3px; margin-top:16px; overflow-wrap:break-word; line-height:1.1; }
+#spot .pl2 { color:#f1ecff; font-size:min(34px,7vw); font-weight:700; margin-top:10px; }
+#soldban { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:98; background:rgba(10,8,18,.95); border:3px solid #ef4444; border-radius:22px; padding:min(36px,6vw) min(64px,7vw); text-align:center; pointer-events:none; animation:pop 2.9s forwards; box-shadow:0 0 80px #ef444455; max-width:92vw; }
+#soldban h1 { color:#f87171; font-size:min(76px,16vw); font-weight:900; letter-spacing:12px; }
+#soldban .s2 { color:#f1ecff; font-size:min(27px,6vw); font-weight:800; margin-top:10px; }
+#soldban .s3 { color:#fbbf24; font-size:min(31px,7vw); font-weight:900; margin-top:10px; letter-spacing:2px; }
 #buyers { display:none; } #buyers.show { display:block; }
 .bline { border:1.5px solid #3b2d5e; border-radius:11px; background:#161022; padding:11px 13px; margin-bottom:9px; }
 .bline .bn { color:#fbbf24; font-weight:900; font-size:18px; letter-spacing:1.5px; }
@@ -113,7 +112,6 @@ body.wide .foot { display:none; }
   </div>
 </div>
 <div class="grid" id="grid"></div>
-<div class="foot">Tap a line = type the <b>winner's name</b> · tap again and <b>leave blank</b> to release if they back out · <b>Cancel</b> changes nothing · one board, one device — this screen is the official book.</div>
 <script>
 const DATA = [
 [1,"Arsenal","Bukayo Saka",110,0],
@@ -220,7 +218,7 @@ function celebrateClub(c){
   document.body.appendChild(b); setTimeout(()=>b.remove(),3500);
 }
 const finale=document.createElement("div"); finale.id="finale";
-finale.innerHTML="<h1>ALL SPOTS TAKEN!</h1><h2>LET THE RIP BEGIN!</h2><h3>ALL THE BEST EVERYONE!<br>CHEERS!</h3><small>tap anywhere to close</small>";
+finale.innerHTML="<h1>ALL SPOTS TAKEN!</h1><h2>LET THE RIP BEGIN!</h2><h3>ALL THE BEST EVERYONE!<br>CHEERS!</h3>";
 document.body.appendChild(finale);
 finale.onclick=()=>{ finale.classList.remove("show"); document.getElementById("finaleBtn").style.display="block"; };
 const fb=document.createElement("button"); fb.id="finaleBtn"; fb.textContent="🎉 RIP TIME"; fb.onclick=showFinale; document.body.appendChild(fb);
@@ -240,7 +238,7 @@ function checkCelebrations(){
 const CNAME={}, CN2={};
 DATA.forEach(([n,c,p])=>{ CNAME[n]=c+" — "+p; CN2[n]=[c,p]; });
 const spot=document.createElement("div"); spot.id="spot";
-spot.innerHTML='<div class="card"><div class="lbl">BIDDING NOW</div><div class="no2" id="spNo"></div><div class="club2" id="spClub"></div><div class="pl2" id="spPl"></div><div class="hint">1st TAP = ENTER WINNER · 2nd TAP = CLOSE</div></div>';
+spot.innerHTML='<div class="card"><div class="lbl">BIDDING NOW</div><div class="no2" id="spNo"></div><div class="club2" id="spClub"></div><div class="pl2" id="spPl"></div></div>';
 document.body.appendChild(spot);
 let cur=null, spotClicks=0;
 function markBidding(){ document.querySelectorAll(".row.bidding").forEach(el=>el.classList.remove("bidding")); if(cur!=null) document.getElementById("r"+cur).classList.add("bidding"); }
