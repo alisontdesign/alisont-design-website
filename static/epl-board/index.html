@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0918">
+<title>AD VAULT EPL AUCTION BOARD</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI',system-ui,sans-serif; background:#0a0812; color:#f7f4ff; padding:14px; }
+button#reset { position:fixed; top:6px; right:8px; z-index:9; width:30px; height:30px; border-radius:8px; border:1px solid #4a3a73; background:#161022cc; color:#6f638f; font-size:16px; cursor:pointer; }
+.head { text-align:center; border:2px solid #f59e0b; border-radius:16px; padding:14px 10px; margin-bottom:12px; background:radial-gradient(120% 160% at 50% 0%, #2a1f3d 0%, #17111f 70%); }
+.head h1 { font-size:32px; letter-spacing:6px; color:#fbbf24; font-weight:900; }
+.head h2 { font-size:18px; letter-spacing:3px; color:#e9d5ff; font-weight:800; margin-top:4px; }
+.tally { display:flex; justify-content:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.tal { border:1.5px solid #4a3a73; border-radius:10px; padding:6px 14px; font-size:13px; font-weight:800; letter-spacing:1px; color:#b3a6d6; background:#120c1e; }
+.tal b { color:#fbbf24; font-size:17px; margin-left:4px; }
+.tal.hot { border-color:#ef4444; } .tal.hot b { color:#f87171; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.row { position:relative; display:flex; align-items:center; gap:8px; border:1.5px solid #3b2d5e; background:#161022; border-radius:11px; padding:8px 10px; cursor:pointer; transition:transform .08s; overflow:hidden; }
+.row:active { transform:scale(.99); }
+.row.moe { border-color:#f59e0b; background:linear-gradient(165deg,#241a10,#181120); }
+.no { flex-shrink:0; width:34px; height:34px; border-radius:8px; background:#0f0a1a; border:1px solid #4a3a73; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#9d8fc0; }
+.moe .no { color:#fbbf24; border-color:#f59e0b; }
+.mid { flex:1; min-width:0; }
+.club { font-size:15px; font-weight:800; letter-spacing:.3px; color:#e9d5ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.moe .club { color:#fbbf24; }
+.players { font-size:12.5px; font-weight:700; color:#b3a6d6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.buyer { display:block; font-size:10.5px; font-weight:800; letter-spacing:1px; color:#f0abfc; min-height:14px; margin-top:2px; }
+.buyer:empty::before { content:"—"; color:#3b2d5e; }
+.price { flex-shrink:0; font-size:19px; font-weight:900; color:#ffffff; white-space:nowrap; }
+.moe .price { color:#fbbf24; }
+.row.sold { opacity:.55; border-color:#ef4444 !important; }
+.row.sold::after { content:"SOLD"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-12deg); font-size:30px; font-weight:900; letter-spacing:6px; color:#ef4444; text-shadow:0 2px 10px #000; pointer-events:none; }
+.foot { margin-top:12px; text-align:center; color:#b3a6d6; font-size:13px; border:1.5px solid #f59e0b; border-radius:12px; padding:10px; background:radial-gradient(120% 200% at 50% 0%,#2a1f3d,#17111f 70%); }
+.foot b { color:#fbbf24; }
+/* ── PANEL MODE (540×1920 browser source): #panel ── */
+body.panel { padding:6px; }
+body.panel .head { padding:8px 6px; margin-bottom:6px; border-radius:10px; }
+body.panel .head h1 { font-size:19px; letter-spacing:3px; }
+body.panel .head h2 { font-size:10.5px; letter-spacing:1.5px; }
+body.panel .tal { font-size:9px; padding:4px 8px; } body.panel .tal b { font-size:12px; }
+body.panel .grid { grid-template-columns:repeat(2,1fr); gap:5px; }
+body.panel .row { padding:5px 6px; gap:6px; border-radius:9px; }
+body.panel .no { width:24px; height:24px; font-size:11px; }
+body.panel .club { font-size:12.5px; } body.panel .players { font-size:10.5px; }
+body.panel .buyer { font-size:8.5px; min-height:11px; }
+body.panel .price { font-size:15px; }
+body.panel .row.sold::after { font-size:20px; letter-spacing:4px; }
+body.panel .foot { display:none; } body.panel button#reset { width:22px; height:22px; font-size:12px; }
+/* ── WIDE MODE (full-width bottom strip, maximized window): #wide ── */
+body.wide { padding:8px; }
+body.wide .head { display:flex; align-items:center; justify-content:center; gap:18px; padding:7px 12px; margin-bottom:6px; border-radius:10px; flex-wrap:wrap; }
+body.wide .head h1 { font-size:26px; letter-spacing:3px; }
+body.wide .head h2 { font-size:14px; margin:0; letter-spacing:2px; }
+body.wide .tal { font-size:15px; padding:5px 12px; } body.wide .tal b { font-size:19px; }
+body.wide .grid { grid-template-columns:repeat(5,1fr); gap:6px; }
+body.wide .row { padding:6px 8px; gap:7px; border-radius:10px; }
+body.wide .no { width:28px; height:28px; font-size:13px; }
+body.wide .club { font-size:14.5px; } body.wide .players { font-size:12px; }
+body.wide .buyer { font-size:10px; min-height:13px; }
+body.wide .price { font-size:17px; }
+body.wide .row.sold::after { font-size:22px; letter-spacing:4px; }
+body.wide .foot { display:none; }
+@media (max-width:560px){ .grid{grid-template-columns:1fr;} .head h1{font-size:22px;letter-spacing:3px;} .head h2{font-size:13px;} }
+</style></head>
+<body>
+<button id="reset" title="reset" onclick="doReset()">⟲</button>
+<div class="head">
+  <h1>AD VAULT</h1>
+  <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION LIST</h2>
+  <div class="tally">
+    <span class="tal hot">SOLD<b id="tSold">0</b>/50</span>
+    <span class="tal">RAISED<b>S$<span id="tSum">0</span></b></span>
+    <span class="tal">TOTAL<b>S$<span id="tTot">0</span></b></span>
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="foot">Tap a line = <b>SOLD</b> (tap again to undo) · tap <b>again + type</b> the winner's name · one board, one device — this screen is the official book.</div>
+<script>
+const DATA = [
+[1,"Arsenal","Bukayo Saka",110,0],
+[2,"Arsenal","Rice / Eze / \u00d8degaard",95,0],
+[3,"Arsenal","Max Dowman",140,0],
+[4,"Arsenal","Henry / Bergkamp / Fabregas",125,0],
+[5,"Arsenal","Others",195,0],
+[6,"Aston Villa","Allyson / Brian Madjo",120,0],
+[7,"Aston Villa","Others",70,0],
+[8,"Bournemouth","Junior Kroupi / Rayan",120,0],
+[9,"Bournemouth","Others",60,0],
+[10,"Brentford","All spots",65,0],
+[11,"Brighton & Hove Albion","All spots",95,0],
+[12,"Chelsea","Cole Palmer / Gianfranco Zola",105,0],
+[13,"Chelsea","Didier Drogba / Eden Hazard",85,0],
+[14,"Chelsea","Estevao",120,0],
+[15,"Chelsea","Frank Lampard / John Terry",85,0],
+[16,"Chelsea","Joao Pedro / Pedro Neto",65,0],
+[17,"Chelsea","Desailly / Eto'o / Thiago Silva",85,0],
+[18,"Chelsea","Others",160,0],
+[19,"Coventry City","All spots",50,0],
+[20,"Crystal Palace","All spots",80,0],
+[21,"Everton","All spots",90,0],
+[22,"Fulham","All spots",90,0],
+[23,"Hull City","All spots",40,0],
+[24,"Ipswich Town","All spots",40,0],
+[25,"Leeds United","All spots",70,0],
+[26,"Liverpool","Mohamed Salah (MOE)",165,1],
+[27,"Liverpool","Rio Ngumoha (MOE)",165,1],
+[28,"Liverpool","Virgil van Dijk (MOE)",120,1],
+[29,"Liverpool","Torres / Suarez",120,0],
+[30,"Liverpool","Firmino / Gerrard",130,0],
+[31,"Liverpool","Ekitike / Man\u00e9",95,0],
+[32,"Liverpool","Others",175,0],
+[33,"Manchester City","Erling Haaland (MOE)",165,1],
+[34,"Manchester City","J\u00e9r\u00e9my Doku / Phil Foden",80,0],
+[35,"Manchester City","Mahrez / Ag\u00fcero / Yaya Tour\u00e9",95,0],
+[36,"Manchester City","Others (MOE)",165,1],
+[37,"Manchester United","\u0160e\u0161ko / Mbeumo",85,0],
+[38,"Manchester United","Bruno Fernandes / Paul Scholes",105,0],
+[39,"Manchester United","David Beckham / Roy Keane",165,0],
+[40,"Manchester United","JJ Gabriel",295,0],
+[41,"Manchester United","Mainoo / Cunha",90,0],
+[42,"Manchester United","van Persie / Wayne Rooney",120,0],
+[43,"Manchester United","Others",195,0],
+[44,"Newcastle","Alan Shearer / Nick Woltemade",90,0],
+[45,"Newcastle","Bruno Guimar\u00e3es / Sandro Tonali",80,0],
+[46,"Newcastle","Others",125,0],
+[47,"Nottingham Forest","All spots",70,0],
+[48,"Sunderland","All spots",85,0],
+[49,"Tottenham Hotspur","Kane / Son",125,0],
+[50,"Tottenham Hotspur","Others",135,0]
+];
+const KEY="epl-board-v1";
+let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+const grid = document.getElementById("grid");
+DATA.forEach(([n,club,players,price,moe])=>{
+  const r=document.createElement("div");
+  r.className="row"+(moe?" moe":""); r.id="r"+n;
+  r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div><div class="price">S$'+price+'</div>';
+  r.onclick=(e)=>{
+    if(e.target.tagName==="INPUT") return;
+    if(S.sold[n]){
+      // already sold -> ask for winner name
+      const v=prompt("Winner name for spot "+n+":", S.names[n]||"");
+      if(v===null) return;
+      S.names[n]=v.trim();
+      if(!v.trim()) delete S.names[n];
+    } else {
+      S.sold[n]=1;
+    }
+    save(); paint(n); tally();
+  };
+  grid.appendChild(r);
+});
+function paint(n){
+  document.getElementById("r"+n).classList.toggle("sold",!!S.sold[n]);
+  document.getElementById("b"+n).textContent=S.names[n]||"";
+}
+function tally(){
+  let c=0,s=0;
+  DATA.forEach(([n,, ,p])=>{ if(S.sold[n]){c++; s+=p;} });
+  document.getElementById("tSold").textContent=c;
+  document.getElementById("tSum").textContent=s;
+}
+document.getElementById("tTot").textContent=DATA.reduce((a,d)=>a+d[3],0);
+function doReset(){
+  if(!confirm("Clear SOLD marks and winner names?")) return;
+  S={sold:{},names:{}}; save();
+  DATA.forEach(d=>paint(d[0])); tally();
+}
+DATA.forEach(d=>paint(d[0])); tally();
+if(location.hash.includes("wide")) document.body.classList.add("wide");
+if(location.hash.includes("panel")) document.body.classList.add("panel");
+</script></body></html>
