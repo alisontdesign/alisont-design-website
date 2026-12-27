@@ -35,6 +35,21 @@ body.tier .badge{display:block;}
 .badge.t0{color:#0a0812;background:linear-gradient(90deg,#fbbf24,#fde68a);}
 .badge.t1{color:#f0abfc;background:#2d1b4d;border:1px solid #7c3aed;}
 .badge.t2{color:#8ea3c8;background:#141a26;border:1px solid #33415a;}
+/* ── celebrations ── */
+.cf{position:fixed;top:-24px;width:12px;height:18px;z-index:99;pointer-events:none;border-radius:3px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.85;}}
+.clubban{position:fixed;top:50%;left:50%;z-index:98;text-align:center;background:rgba(10,8,18,.94);border:3px solid #f59e0b;border-radius:22px;padding:30px 60px;pointer-events:none;animation:pop 3.4s forwards;box-shadow:0 0 80px #f59e0b55;}
+.clubban div{font-size:44px;font-weight:900;letter-spacing:5px;color:#fbbf24;}
+.clubban span{display:block;font-size:26px;font-weight:900;letter-spacing:8px;color:#f87171;margin-top:8px;}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0;}10%{transform:translate(-50%,-50%) scale(1.06);opacity:1;}16%{transform:translate(-50%,-50%) scale(1);}84%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(.96);}}
+#finale{position:fixed;inset:0;z-index:100;background:rgba(6,4,12,.95);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;cursor:pointer;padding:20px;}
+#finale.show{display:flex;}
+#finale h1{font-size:64px;font-weight:900;letter-spacing:6px;color:#fbbf24;animation:beat 1.2s infinite;}
+#finale h2{font-size:40px;font-weight:900;letter-spacing:4px;color:#f0abfc;margin-top:22px;}
+#finale h3{font-size:26px;font-weight:800;letter-spacing:3px;color:#e9d5ff;margin-top:34px;line-height:1.7;}
+#finale small{display:block;margin-top:46px;color:#6f638f;font-size:14px;letter-spacing:2px;}
+@keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+#finaleBtn{display:none;position:fixed;bottom:10px;right:44px;z-index:97;background:#f59e0b;color:#0a0812;border:none;border-radius:10px;font-weight:900;font-size:13px;padding:7px 12px;cursor:pointer;letter-spacing:1px;}
 /* ── PANEL MODE (540×1920 browser source): #panel ── */
 body.panel { padding:6px; }
 body.panel .head { padding:8px 6px; margin-bottom:6px; border-radius:10px; }
@@ -160,13 +175,48 @@ DATA.forEach(([n,club,players,price,moe])=>{
     if(v===null) return;
     if(v.trim()) S.sold[n]=1, S.names[n]=v.trim();
     else { delete S.sold[n]; delete S.names[n]; }
-    save(); paint(n); tally();
+    save(); paint(n); tally(); checkCelebrations();
   };
   grid.appendChild(r);
 });
 function paint(n){
   document.getElementById("r"+n).classList.toggle("sold",!!S.sold[n]);
   document.getElementById("b"+n).textContent=S.names[n]||"";
+}
+/* ── celebrations: club sold-out + grand finale ── */
+const CLUBS={}; DATA.forEach(([n,c])=>{(CLUBS[c]=CLUBS[c]||[]).push(n);});
+const celeb=new Set(); let booting=true, finaleDone=false;
+function confetti(n){
+  const cols=["#fbbf24","#f0abfc","#a78bfa","#f87171","#34d399","#ffffff"];
+  for(let i=0;i<n;i++){
+    const p=document.createElement("div"); p.className="cf";
+    p.style.left=Math.random()*100+"vw"; p.style.background=cols[i%cols.length];
+    p.style.animationDuration=(1.8+Math.random()*2.2)+"s"; p.style.animationDelay=(Math.random()*0.7)+"s";
+    document.body.appendChild(p); setTimeout(()=>p.remove(),4800);
+  }
+}
+function celebrateClub(c){
+  confetti(90);
+  const b=document.createElement("div"); b.className="clubban";
+  b.innerHTML="<div>"+c.toUpperCase()+"</div><span>SOLD OUT!</span>";
+  document.body.appendChild(b); setTimeout(()=>b.remove(),3500);
+}
+const finale=document.createElement("div"); finale.id="finale";
+finale.innerHTML="<h1>ALL SPOTS TAKEN!</h1><h2>LET THE RIP BEGIN!</h2><h3>ALL THE BEST EVERYONE!<br>CHEERS!</h3><small>tap anywhere to close</small>";
+document.body.appendChild(finale);
+finale.onclick=()=>{ finale.classList.remove("show"); document.getElementById("finaleBtn").style.display="block"; };
+const fb=document.createElement("button"); fb.id="finaleBtn"; fb.textContent="🎉 RIP TIME"; fb.onclick=showFinale; document.body.appendChild(fb);
+function showFinale(){ finale.classList.add("show"); let k=0; const iv=setInterval(()=>{confetti(60); if(++k>8) clearInterval(iv);},500); confetti(120); }
+function checkCelebrations(){
+  for(const c in CLUBS){
+    const full=CLUBS[c].every(n=>S.sold[n]);
+    if(full && !celeb.has(c)){ celeb.add(c); if(!booting) celebrateClub(c); }
+    if(!full) celeb.delete(c);
+  }
+  const total=DATA.filter(d=>S.sold[d[0]]).length;
+  if(total===DATA.length){
+    if(!finaleDone && !booting){ finaleDone=true; showFinale(); }
+  } else if(total<DATA.length){ finaleDone=false; finale.classList.remove("show"); fb.style.display="none"; }
 }
 function tally(){
   const c=DATA.filter(d=>S.sold[d[0]]).length;
@@ -176,9 +226,10 @@ function tally(){
 function doReset(){
   if(!confirm("Clear SOLD marks and winner names?")) return;
   S={sold:{},names:{}}; save();
+  celeb.clear(); finaleDone=false; finale.classList.remove("show"); fb.style.display="none";
   DATA.forEach(d=>paint(d[0])); tally();
 }
-DATA.forEach(d=>paint(d[0])); tally();
+DATA.forEach(d=>paint(d[0])); tally(); checkCelebrations(); booting=false;
 if(location.hash.includes("wide")) document.body.classList.add("wide");
 if(location.hash.includes("panel")) document.body.classList.add("panel");
 if(location.hash.includes("tier")) document.body.classList.add("tier");
