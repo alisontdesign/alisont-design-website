@@ -64,7 +64,7 @@ body.wide .foot { display:none; }
 <button id="reset" title="reset" onclick="doReset()">⟲</button>
 <div class="head">
   <h1>AD VAULT</h1>
-  <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION LIST · ORDERED BY DEMAND</h2>
+  <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION · OPEN TO CLOSE</h2>
   <div class="tally">
     <span class="tal hot">TAKEN<b id="tSold">0</b>/50</span>
     <span class="tal">OPEN<b id="tOpen">50</b></span>
@@ -125,7 +125,7 @@ const DATA = [
 [49,"Tottenham Hotspur","Kane / Son",125,0],
 [50,"Tottenham Hotspur","Others",135,0]
 ];
-DATA.sort((a,b)=>b[3]-a[3]); // arrange by demand (price guide high→low); original No kept
+DATA.sort((a,b)=>a[3]-b[3]); // auction order: LOW demand first, big names last (original No kept)
 const KEY="epl-board-v1";
 let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
