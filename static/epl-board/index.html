@@ -66,13 +66,12 @@ body.wide .foot { display:none; }
   <h1>AD VAULT</h1>
   <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION LIST</h2>
   <div class="tally">
-    <span class="tal hot">SOLD<b id="tSold">0</b>/50</span>
-    <span class="tal">RAISED<b>S$<span id="tSum">0</span></b></span>
-    <span class="tal">TOTAL<b>S$<span id="tTot">0</span></b></span>
+    <span class="tal hot">TAKEN<b id="tSold">0</b>/50</span>
+    <span class="tal">OPEN<b id="tOpen">50</b></span>
   </div>
 </div>
 <div class="grid" id="grid"></div>
-<div class="foot">Tap a line = <b>SOLD</b> (tap again to undo) · tap <b>again + type</b> the winner's name · one board, one device — this screen is the official book.</div>
+<div class="foot">Tap a line = type the <b>winner's name</b> · tap again and <b>leave blank</b> to release if they back out · <b>Cancel</b> changes nothing · one board, one device — this screen is the official book.</div>
 <script>
 const DATA = [
 [1,"Arsenal","Bukayo Saka",110,0],
@@ -133,18 +132,14 @@ const grid = document.getElementById("grid");
 DATA.forEach(([n,club,players,price,moe])=>{
   const r=document.createElement("div");
   r.className="row"+(moe?" moe":""); r.id="r"+n;
-  r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div><div class="price">S$'+price+'</div>';
+  r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div>';
   r.onclick=(e)=>{
     if(e.target.tagName==="INPUT") return;
-    if(S.sold[n]){
-      // already sold -> ask for winner name
-      const v=prompt("Winner name for spot "+n+":", S.names[n]||"");
-      if(v===null) return;
-      S.names[n]=v.trim();
-      if(!v.trim()) delete S.names[n];
-    } else {
-      S.sold[n]=1;
-    }
+    // tap = enter winner name (won). Cancel does nothing. Blank = release back to open.
+    const v=prompt((S.names[n]?"Change":"Winner")+" name for spot "+n+" — "+club+(players?" "+players:"")+"\n(leave blank to RELEASE)", S.names[n]||"");
+    if(v===null) return;
+    if(v.trim()) S.sold[n]=1, S.names[n]=v.trim();
+    else { delete S.sold[n]; delete S.names[n]; }
     save(); paint(n); tally();
   };
   grid.appendChild(r);
@@ -154,12 +149,10 @@ function paint(n){
   document.getElementById("b"+n).textContent=S.names[n]||"";
 }
 function tally(){
-  let c=0,s=0;
-  DATA.forEach(([n,, ,p])=>{ if(S.sold[n]){c++; s+=p;} });
+  const c=DATA.filter(d=>S.sold[d[0]]).length;
   document.getElementById("tSold").textContent=c;
-  document.getElementById("tSum").textContent=s;
+  document.getElementById("tOpen").textContent=DATA.length-c;
 }
-document.getElementById("tTot").textContent=DATA.reduce((a,d)=>a+d[3],0);
 function doReset(){
   if(!confirm("Clear SOLD marks and winner names?")) return;
   S={sold:{},names:{}}; save();
