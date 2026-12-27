@@ -107,61 +107,45 @@ body.wide .foot { display:none; }
   <h1>AD VAULT</h1>
   <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY BOX x1 · AUCTION · OPEN TO CLOSE</h2>
   <div class="tally">
-    <span class="tal hot">TAKEN<b id="tSold">0</b>/48</span>
-    <span class="tal">OPEN<b id="tOpen">48</b></span>
+    <span class="tal hot">TAKEN<b id="tSold">0</b>/32</span>
+    <span class="tal">OPEN<b id="tOpen">32</b></span>
   </div>
 </div>
 <div class="grid" id="grid"></div>
 <script>
 const DATA = [
 [1,"Arsenal","Bukayo Saka",110,0],
-[2,"Arsenal","Rice / Eze / Ødegaard",95,0],
-[3,"Arsenal","Max Dowman",140,0],
-[4,"Arsenal","Henry / Bergkamp / Fabregas",125,0],
-[5,"Arsenal","Others",195,0],
-[6,"Aston Villa","Alysson / Brian Madjo + All Others",190,0],
-[7,"Bournemouth","Junior Kroupi / Rayan + All Others",180,0],
-[8,"Brentford","All spots",65,0],
-[9,"Brighton & Hove Albion","All spots",95,0],
-[10,"Chelsea","Cole Palmer / Gianfranco Zola",105,0],
-[11,"Chelsea","Didier Drogba / Eden Hazard",85,0],
-[12,"Chelsea","Estevao",120,0],
-[13,"Chelsea","Frank Lampard / John Terry",85,0],
-[14,"Chelsea","Joao Pedro / Pedro Neto",65,0],
-[15,"Chelsea","Desailly / Eto'o / Thiago Silva",85,0],
-[16,"Chelsea","Others",160,0],
-[17,"Coventry City","All spots",50,0],
-[18,"Crystal Palace","All spots",80,0],
-[19,"Everton","All spots",90,0],
-[20,"Fulham","All spots",90,0],
-[21,"Hull City","All spots",40,0],
-[22,"Ipswich Town","All spots",40,0],
-[23,"Leeds United","All spots",70,0],
-[24,"Liverpool","Mohamed Salah (MOE)",165,1],
-[25,"Liverpool","Rio Ngumoha (MOE)",165,1],
-[26,"Liverpool","Virgil van Dijk (MOE)",120,1],
-[27,"Liverpool","Torres / Suarez",120,0],
-[28,"Liverpool","Firmino / Gerrard",130,0],
-[29,"Liverpool","Ekitike / Mane",95,0],
-[30,"Liverpool","Others",175,0],
-[31,"Manchester City","Erling Haaland (MOE)",165,1],
-[32,"Manchester City","Jeremy Doku / Phil Foden",80,0],
-[33,"Manchester City","Mahrez / Aguero / Yaya Toure",95,0],
-[34,"Manchester City","Others (MOE)",165,1],
-[35,"Manchester United","Šeško / Mbeumo",85,0],
-[36,"Manchester United","Bruno Fernandes / Paul Scholes",105,0],
-[37,"Manchester United","David Beckham / Roy Keane",165,0],
-[38,"Manchester United","JJ Gabriel",295,0],
-[39,"Manchester United","Mainoo / Cunha",90,0],
-[40,"Manchester United","van Persie / Wayne Rooney",120,0],
-[41,"Manchester United","Others",195,0],
-[42,"Newcastle","Alan Shearer / Nick Woltemade",90,0],
-[43,"Newcastle","Bruno Guimarães / Sandro Tonali",80,0],
-[44,"Newcastle","Others",125,0],
-[45,"Nottingham Forest","All spots",70,0],
-[46,"Sunderland","All spots",85,0],
-[47,"Tottenham Hotspur","Kane / Son",125,0],
-[48,"Tottenham Hotspur","Others",135,0]
+[2,"Arsenal","Max Dowman",140,0],
+[3,"Arsenal","LEGENDS · Henry / Bergkamp / Fàbregas + Rice / Eze / Ødegaard + Others",415,0],
+[4,"Chelsea","Cole Palmer / Gianfranco Zola",105,0],
+[5,"Chelsea","Estevao",120,0],
+[6,"Chelsea","LEGENDS · Drogba / Hazard / Lampard / Terry / Desailly / Eto'o / Thiago Silva",255,0],
+[7,"Chelsea","Joao Pedro / Pedro Neto + Others",225,0],
+[8,"Liverpool","Mohamed Salah (MOE)",165,1],
+[9,"Liverpool","Rio Ngumoha (MOE)",165,1],
+[10,"Liverpool","LEGENDS · Van Dijk / Torres / Suarez / Firmino / Gerrard",370,1],
+[11,"Liverpool","Ekitike / Mane + Others",270,0],
+[12,"Manchester City","Erling Haaland (MOE)",165,1],
+[13,"Manchester City","Doku / Foden + Mahrez / Aguero / Yaya Toure",175,0],
+[14,"Manchester City","Others (MOE)",165,1],
+[15,"Manchester United","JJ Gabriel",295,0],
+[16,"Manchester United","Bruno Fernandes / Scholes · LEGENDS Beckham / Keane / van Persie / Rooney",390,0],
+[17,"Manchester United","Šeško / Mbeumo + Mainoo / Cunha + Others",370,0],
+[18,"Newcastle","Alan Shearer / Nick Woltemade + Bruno Guimarães / Tonali + Others",295,0],
+[19,"Tottenham Hotspur","Kane / Son + Others",260,0],
+[20,"Aston Villa","Alysson / Brian Madjo + All Others",190,0],
+[21,"Bournemouth","Junior Kroupi / Rayan + All Others",180,0],
+[22,"Brentford","All spots",65,0],
+[23,"Brighton & Hove Albion","All spots",95,0],
+[24,"Coventry City","All spots",50,0],
+[25,"Crystal Palace","All spots",80,0],
+[26,"Everton","All spots",90,0],
+[27,"Fulham","All spots",90,0],
+[28,"Hull City","All spots",40,0],
+[29,"Ipswich Town","All spots",40,0],
+[30,"Leeds United","All spots",70,0],
+[31,"Nottingham Forest","All spots",70,0],
+[32,"Sunderland","All spots",85,0]
 ]; // running order: big/medium/small woven (no labels) so every stretch has a headline
 (function(){
   const t=p=>p>=160?0:(p>=105?1:2);
@@ -175,10 +159,10 @@ const DATA = [
   DATA.length=0; DATA.push(...out);
 })();
 if(location.hash.includes("team")) DATA.sort((a,b)=>a[1].localeCompare(b[1])||a[0]-b[0]); // #team = group by club
-const TIER=p=>p>=160?0:(p>=105?1:2); // 0=BIG 1=MED 2=SMALL
+const TIER=p=>p>=250?0:(p>=150?1:2); // 0=BIG 1=MED 2=SMALL
 const TNAME=["BIG","MED","SMALL"];
 if(location.hash.includes("tier")) DATA.sort((a,b)=>TIER(a[3])-TIER(b[3])||b[3]-a[3]); // #tier = big > med > small
-const KEY="epl-board-v3";
+const KEY="epl-board-v4";
 let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
 const grid = document.getElementById("grid");
