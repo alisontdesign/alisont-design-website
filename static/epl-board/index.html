@@ -41,7 +41,7 @@ body.tier .badge{display:block;}
 .cf{position:fixed;top:-24px;width:12px;height:18px;z-index:99;pointer-events:none;border-radius:3px;animation:fall linear forwards;}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.85;}}
 .clubban{position:fixed;top:50%;left:50%;z-index:98;text-align:center;background:rgba(10,8,18,.94);border:3px solid #f59e0b;border-radius:22px;padding:min(30px,6vw) min(60px,7vw);pointer-events:none;animation:pop 3.4s forwards;box-shadow:0 0 80px #f59e0b55;max-width:92vw;}
-.clubban div{font-size:min(44px,9vw);font-weight:900;letter-spacing:5px;color:#fbbf24;overflow-wrap:break-word;}
+.clubban div{font-size:min(44px,9vw);font-weight:900;letter-spacing:5px;color:#fbbf24;}
 .clubban span{display:block;font-size:min(26px,6vw);font-weight:900;letter-spacing:8px;color:#f87171;margin-top:8px;}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0;}10%{transform:translate(-50%,-50%) scale(1.06);opacity:1;}16%{transform:translate(-50%,-50%) scale(1);}84%{opacity:1;}100%{opacity:0;transform:translate(-50%,-50%) scale(.96);}}
 #finale{position:fixed;inset:0;z-index:100;background:rgba(6,4,12,.95);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;cursor:pointer;padding:20px;}
@@ -61,8 +61,8 @@ body.tier .badge{display:block;}
 @keyframes pop2 { from { transform:scale(.6); opacity:0; } }
 #spot .lbl { color:#f0abfc; font-size:min(30px,7vw); letter-spacing:min(9px,2vw); font-weight:900; }
 #spot .no2 { color:#6f638f; font-size:min(26px,6vw); font-weight:900; margin-top:8px; letter-spacing:4px; }
-#spot .club2 { color:#fbbf24; font-size:min(64px,13vw); font-weight:900; letter-spacing:3px; margin-top:16px; overflow-wrap:break-word; line-height:1.1; }
-#spot .pl2 { color:#f1ecff; font-size:min(34px,7vw); font-weight:700; margin-top:10px; }
+#spot .club2 { color:#fbbf24; font-size:min(64px,13vw); font-weight:900; letter-spacing:3px; margin-top:16px; line-height:1.15; }
+#spot .pl2 { color:#f1ecff; font-size:min(34px,7vw); font-weight:700; margin-top:10px; line-height:1.25; }
 #soldban { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:98; background:rgba(10,8,18,.95); border:3px solid #ef4444; border-radius:22px; padding:min(36px,6vw) min(64px,7vw); text-align:center; pointer-events:none; animation:pop 2.9s forwards; box-shadow:0 0 80px #ef444455; max-width:92vw; }
 #soldban h1 { color:#f87171; font-size:min(76px,16vw); font-weight:900; letter-spacing:12px; }
 #soldban .s2 { color:#f1ecff; font-size:min(27px,6vw); font-weight:800; margin-top:10px; }
@@ -215,7 +215,9 @@ function celebrateClub(c){
   confetti(90);
   const b=document.createElement("div"); b.className="clubban";
   b.innerHTML="<div>"+c.toUpperCase()+"</div><span>SOLD OUT!</span>";
-  document.body.appendChild(b); setTimeout(()=>b.remove(),3500);
+  document.body.appendChild(b);
+  fitEl(b.querySelector("div"),16);
+  setTimeout(()=>b.remove(),3500);
 }
 const finale=document.createElement("div"); finale.id="finale";
 finale.innerHTML="<h1>ALL SPOTS TAKEN!</h1><h2>LET THE RIP BEGIN!</h2><h3>ALL THE BEST EVERYONE!<br>CHEERS!</h3>";
@@ -234,6 +236,13 @@ function checkCelebrations(){
     if(!finaleDone && !booting){ finaleDone=true; showFinale(); }
   } else if(total<DATA.length){ finaleDone=false; finale.classList.remove("show"); fb.style.display="none"; }
 }
+/* auto-fit: keep each line on ONE line inside its frame, never split a word */
+function fitEl(el, min){
+  el.style.whiteSpace="nowrap";
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth > el.clientWidth && fs > min){ fs-=1; el.style.fontSize=fs+"px"; }
+  if(el.scrollWidth > el.clientWidth) el.style.whiteSpace="normal"; // last resort: wrap BETWEEN words only
+}
 /* ── bidding spotlight / sold blast / buyers A-Z ── */
 const CNAME={}, CN2={};
 DATA.forEach(([n,c,p])=>{ CNAME[n]=c+" — "+p; CN2[n]=[c,p]; });
@@ -242,7 +251,10 @@ spot.innerHTML='<div class="card"><div class="lbl">BIDDING NOW</div><div class="
 document.body.appendChild(spot);
 let cur=null, spotClicks=0;
 function markBidding(){ document.querySelectorAll(".row.bidding").forEach(el=>el.classList.remove("bidding")); if(cur!=null) document.getElementById("r"+cur).classList.add("bidding"); }
-function startBid(n){ cur=n; document.getElementById("spNo").textContent="LOT #"+n; document.getElementById("spClub").textContent=CN2[n][0].toUpperCase(); document.getElementById("spPl").textContent=CN2[n][1]; spotClicks=0; spot.classList.add("show"); markBidding(); }
+function startBid(n){ cur=n; document.getElementById("spNo").textContent="LOT #"+n; document.getElementById("spClub").textContent=CN2[n][0].toUpperCase(); document.getElementById("spPl").textContent=CN2[n][1]; spotClicks=0; spot.classList.add("show"); markBidding();
+  const card=spot.querySelector(".card");
+  fitEl(card.querySelector(".lbl"),14); fitEl(document.getElementById("spClub"),18); fitEl(document.getElementById("spPl"),14);
+}
 function closeSpot(){ spot.classList.remove("show"); cur=null; spotClicks=0; markBidding(); }
 spot.onclick=()=>{
   if(spotClicks===0){
@@ -263,7 +275,9 @@ function soldPop(n, winner){
   confetti(90);
   const b=document.createElement("div"); b.id="soldban";
   b.innerHTML='<h1>SOLD!</h1><div class="s2">LOT #'+n+" · "+CNAME[n]+'</div><div class="s3">WINNER: '+winner.toUpperCase()+"</div>";
-  document.body.appendChild(b); setTimeout(()=>b.remove(),3000);
+  document.body.appendChild(b);
+  fitEl(b.querySelector(".s2"),12); fitEl(b.querySelector(".s3"),12);
+  setTimeout(()=>b.remove(),3000);
 }
 const buyBtn=document.createElement("button"); buyBtn.id="buyBtn"; buyBtn.textContent="👥"; buyBtn.title="Buyers A-Z"; document.body.appendChild(buyBtn);
 const buyersDiv=document.createElement("div"); buyersDiv.id="buyers"; grid.parentNode.insertBefore(buyersDiv, grid.nextSibling);
