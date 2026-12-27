@@ -129,8 +129,16 @@ const DATA = [
 [48,"Sunderland","All spots",85,0],
 [49,"Tottenham Hotspur","Kane / Son",125,0],
 [50,"Tottenham Hotspur","Others",135,0]
-];
-DATA.sort((a,b)=>a[3]-b[3]); // auction order: LOW demand first, big names last (original No kept)
+]; // running order: big/medium/small woven (no labels) so every stretch has a headline
+(function(){
+  const t=p=>p>=160?0:(p>=105?1:2);
+  const q=[[],[],[]]; DATA.slice().forEach(d=>q[t(d[3])].push(d));
+  q.forEach(a=>a.sort((x,y)=>y[3]-x[3]));
+  const slots=[0,1,2,1,2,0,2,1,2,2]; // per 10 lots: 2 big, 3 med, 5 small
+  const out=[]; let i=0;
+  while(out.length<DATA.length && i<10){ for(const s of slots){ const d=q[s].shift(); if(d) out.push(d); } i++; }
+  DATA.length=0; DATA.push(...out);
+})();
 if(location.hash.includes("team")) DATA.sort((a,b)=>a[1].localeCompare(b[1])||a[0]-b[0]); // #team = group by club
 const TIER=p=>p>=160?0:(p>=105?1:2); // 0=BIG 1=MED 2=SMALL
 const TNAME=["BIG","MED","SMALL"];
