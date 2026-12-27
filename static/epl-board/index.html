@@ -64,7 +64,7 @@ body.wide .foot { display:none; }
 <button id="reset" title="reset" onclick="doReset()">⟲</button>
 <div class="head">
   <h1>AD VAULT</h1>
-  <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION LIST</h2>
+  <h2>26/27 TOPPS FLAGSHIP · EPL HOBBY CASE · AUCTION LIST · ORDERED BY DEMAND</h2>
   <div class="tally">
     <span class="tal hot">TAKEN<b id="tSold">0</b>/50</span>
     <span class="tal">OPEN<b id="tOpen">50</b></span>
@@ -125,13 +125,14 @@ const DATA = [
 [49,"Tottenham Hotspur","Kane / Son",125,0],
 [50,"Tottenham Hotspur","Others",135,0]
 ];
+DATA.sort((a,b)=>b[3]-a[3]); // arrange by demand (price guide high→low); original No kept
 const KEY="epl-board-v1";
 let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
 const grid = document.getElementById("grid");
 DATA.forEach(([n,club,players,price,moe])=>{
   const r=document.createElement("div");
-  r.className="row"+(moe?" moe":""); r.id="r"+n;
+  r.className="row"; r.id="r"+n;
   r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div>';
   r.onclick=(e)=>{
     if(e.target.tagName==="INPUT") return;
