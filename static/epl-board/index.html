@@ -30,6 +30,11 @@ button#reset { position:fixed; top:6px; right:8px; z-index:9; width:30px; height
 .row.sold::after { content:"SOLD"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-12deg); font-size:30px; font-weight:900; letter-spacing:6px; color:#ef4444; text-shadow:0 2px 10px #000; pointer-events:none; }
 .foot { margin-top:12px; text-align:center; color:#b3a6d6; font-size:13px; border:1.5px solid #f59e0b; border-radius:12px; padding:10px; background:radial-gradient(120% 200% at 50% 0%,#2a1f3d,#17111f 70%); }
 .foot b { color:#fbbf24; }
+.badge{display:none;position:absolute;top:6px;right:8px;font-size:9px;font-weight:900;letter-spacing:1.5px;padding:2px 6px;border-radius:5px;}
+body.tier .badge{display:block;}
+.badge.t0{color:#0a0812;background:linear-gradient(90deg,#fbbf24,#fde68a);}
+.badge.t1{color:#f0abfc;background:#2d1b4d;border:1px solid #7c3aed;}
+.badge.t2{color:#8ea3c8;background:#141a26;border:1px solid #33415a;}
 /* ── PANEL MODE (540×1920 browser source): #panel ── */
 body.panel { padding:6px; }
 body.panel .head { padding:8px 6px; margin-bottom:6px; border-radius:10px; }
@@ -127,6 +132,9 @@ const DATA = [
 ];
 DATA.sort((a,b)=>a[3]-b[3]); // auction order: LOW demand first, big names last (original No kept)
 if(location.hash.includes("team")) DATA.sort((a,b)=>a[1].localeCompare(b[1])||a[0]-b[0]); // #team = group by club
+const TIER=p=>p>=160?0:(p>=105?1:2); // 0=BIG 1=MED 2=SMALL
+const TNAME=["BIG","MED","SMALL"];
+if(location.hash.includes("tier")) DATA.sort((a,b)=>TIER(a[3])-TIER(b[3])||b[3]-a[3]); // #tier = big > med > small
 const KEY="epl-board-v1";
 let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -134,7 +142,7 @@ const grid = document.getElementById("grid");
 DATA.forEach(([n,club,players,price,moe])=>{
   const r=document.createElement("div");
   r.className="row"; r.id="r"+n;
-  r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div>';
+  r.innerHTML='<div class="no">'+n+'</div><div class="mid"><div class="club">'+club+'</div><div class="players">'+players+'</div><div class="buyer" id="b'+n+'"></div></div><span class="badge t'+TIER(price)+'">'+TNAME[TIER(price)]+'</span>';
   r.onclick=(e)=>{
     if(e.target.tagName==="INPUT") return;
     // tap = enter winner name (won). Cancel does nothing. Blank = release back to open.
@@ -163,4 +171,5 @@ function doReset(){
 DATA.forEach(d=>paint(d[0])); tally();
 if(location.hash.includes("wide")) document.body.classList.add("wide");
 if(location.hash.includes("panel")) document.body.classList.add("panel");
+if(location.hash.includes("tier")) document.body.classList.add("tier");
 </script></body></html>
