@@ -126,6 +126,7 @@ const DATA = [
 [50,"Tottenham Hotspur","Others",135,0]
 ];
 DATA.sort((a,b)=>a[3]-b[3]); // auction order: LOW demand first, big names last (original No kept)
+if(location.hash.includes("team")) DATA.sort((a,b)=>a[1].localeCompare(b[1])||a[0]-b[0]); // #team = group by club
 const KEY="epl-board-v1";
 let S = JSON.parse(localStorage.getItem(KEY) || '{"sold":{},"names":{}}');
 function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
