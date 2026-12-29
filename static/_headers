@@ -8,3 +8,8 @@
 /p-75cac2b4/*
   Cache-Control: no-store, max-age=0
   X-Robots-Tag: noindex, nofollow
+
+/h-12576156/*
+  Cache-Control: no-store, max-age=0
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
