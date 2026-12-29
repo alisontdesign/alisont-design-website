@@ -76,8 +76,9 @@ if(sessionStorage.getItem("hw")==="1")document.getElementById("gate").style.disp
 /* clock + weather */
 setInterval(()=>{const n=new Date();document.getElementById("clock").textContent=n.toLocaleTimeString("en-SG",{timeZone:"Asia/Singapore",hour:"2-digit",minute:"2-digit"});
 document.getElementById("datew").textContent=n.toLocaleDateString("en-SG",{timeZone:"Asia/Singapore",weekday:"long",day:"numeric",month:"long"});},1000);
-fetch("https://api.open-meteo.com/v1/forecast?latitude=1.35&longitude=103.82&current=temperature_2d,relative_humidity_2d,precipitation&temperature_unit=celsius").then(r=>r.json()).then(j=>{const c=j.current;
-document.getElementById("wx").innerHTML=Math.round(c.temperature_2d)+"\u00b0C \u00b7 "+c.relative_humidity_2d+"%<small>SINGAPORE</small>";}).catch(()=>{});
+fetch("https://api.open-meteo.com/v1/forecast?latitude=1.35&longitude=103.82&current_weather=true").then(r=>r.json()).then(j=>{const c=j.current_weather;
+const W={0:"CLEAR",1:"MAINLY CLEAR",2:"PARTLY CLOUDY",3:"CLOUDY",45:"FOG",48:"FOG",51:"DRIZZLE",53:"DRIZZLE",55:"DRIZZLE",61:"RAIN",63:"RAIN",65:"HEAVY RAIN",80:"SHOWERS",81:"SHOWERS",82:"STORM",95:"THUNDERSTORM"};
+document.getElementById("wx").innerHTML=Math.round(c.temperature)+"\u00b0C \u00b7 "+(W[c.weathercode]||"SINGAPORE")+'<small>SINGAPORE</small>';}).catch(()=>{});
 /* demo state model */
 const DEF={
  "LIVING ROOM":[["light","Main Lights",true],["aircon","Aircon",true,24],["curtain","Curtains",true],["fan","Fan",false]],
