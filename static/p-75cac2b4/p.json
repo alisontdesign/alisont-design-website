@@ -1,1 +1,14 @@
-{ "parcels": [] }
+{
+ "parcels": [
+  {
+   "id": "jt1",
+   "platform": "PARCEL",
+   "nick": "PARCEL 01 \u2014 tell me the name",
+   "carrier": "J&T Express",
+   "num": "JTTT000010358880",
+   "status": "pending",
+   "sub": "AWAITING FIRST SCAN",
+   "added": "2026-12-30"
+  }
+ ]
+}
