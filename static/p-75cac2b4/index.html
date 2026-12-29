@@ -4,7 +4,13 @@
 <link rel="icon" href="data:,">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:#0a0812;color:#f7f4ff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding:26px 34px;}
+body{background:#0a0812;color:#f7f4ff;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding:26px 34px;overflow-x:hidden;}
+#wrap{display:flex;gap:24px;}
+#globewrap{flex:1.25;position:relative;display:flex;align-items:center;justify-content:center;}
+#globe canvas,#globe svg{display:block;}
+#side{flex:1;min-width:380px;max-height:calc(100vh - 40px);overflow-y:auto;}
+#side .grid{grid-template-columns:1fr;}
+#glegend{position:absolute;bottom:6px;left:0;width:100%;text-align:center;color:#6f638f;font-size:12px;letter-spacing:1px;pointer-events:none;}
 .hd{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid #f59e0b33;padding-bottom:14px;margin-bottom:22px;}
 .hd h1{font-size:34px;letter-spacing:10px;color:#fbbf24;font-weight:900;}
 .hd .sub{color:#b3a6d6;font-size:15px;letter-spacing:2px;}
@@ -34,16 +40,24 @@ body{background:#0a0812;color:#f7f4ff;font-family:'Segoe UI',system-ui,sans-seri
 #keys button{width:74px;height:58px;border-radius:12px;border:1.5px solid #4a3a73;background:#17111f;color:#f1ecff;font-size:24px;font-weight:800;cursor:pointer;}
 #keys button:active{background:#2a1f3d;}
 #lockmsg{color:#f87171;margin-top:20px;letter-spacing:2px;height:20px;}
-@media (min-width:1600px){.nick{font-size:28px;}.hd h1{font-size:42px;}}
+@media(max-width:950px){#wrap{flex-direction:column;}#side{min-width:0;}}
+@media(min-width:1600px){.nick{font-size:28px;}.hd h1{font-size:42px;}}
 </style></head><body>
 <div id="gate"><h2>AD VAULT</h2><div id="pind"><i></i><i></i><i></i><i></i></div>
 <div id="keys"></div><div id="lockmsg"></div></div>
-<div class="hd"><h1>PARCELS</h1><span class="sub">TRACK WALL</span><span class="up" id="up"></span></div>
-<div class="grid" id="grid"></div>
+<div id="wrap">
+<div id="globewrap"><div id="globe"></div><div id="glegend">LAST KNOWN POSITIONS · DRAG TO SPIN</div></div>
+<div id="side"><div class="hd"><h1>PARCELS</h1><span class="sub">TRACK WALL</span><span class="up" id="up"></span></div>
+<div class="grid" id="grid"></div></div>
+</div>
+<script src="d3.min.js"></script><script src="topojson.min.js"></script>
 <script>
-const cf5df267131383187bdb3d2c59a8718e37ac3103ae6612e9ee5fd113a75116e9="cf5df267131383187bdb3d2c59a8718e37ac3103ae6612e9ee5fd113a75116e9";
+const PINHASH="cf5df267131383187bdb3d2c59a8718e37ac3103ae6612e9ee5fd113a75116e9";
 const PCTL={pending:5,label:18,in_transit:55,customs:72,out_for_delivery:90,delivered:100,stuck:35};
 const STATL={pending:"AWAITING SHIPMENT",label:"LABEL CREATED",in_transit:"IN TRANSIT",customs:"CUSTOMS",out_for_delivery:"OUT FOR DELIVERY",delivered:"DELIVERED \u2713",stuck:"STUCK \u2014 CHECK"};
+const COLORS={pending:"#b3a6d6",label:"#b3a6d6",in_transit:"#60a5fa",customs:"#f0abfc",out_for_delivery:"#34d399",delivered:"#22c55e",stuck:"#fbbf24"};
+const CITIES={SINGAPORE:[103.82,1.35],SHENZHEN:[114.06,22.54],HONGKONG:[114.17,22.32],GUANGZHOU:[113.26,23.13],YIWU:[120.07,29.31],SHANGHAI:[121.47,31.23],BEIJING:[116.4,39.9],TAIPEI:[121.57,25.03],TOKYO:[139.69,35.68],OSAKA:[135.5,34.69],BUSAN:[129.08,35.18],INCHEON:[126.71,37.46],KUALALUMPUR:[101.69,3.14],JOHBAHRU:[103.74,1.49],BANGKOK:[100.5,13.76],MANILA:[120.98,14.6],JAKARTA:[106.85,-6.21],HANOI:[105.85,21.03],LOSANGELES:[-118.24,34.05],NEWYORK:[-74.01,40.71],CHICAGO:[-87.63,41.88],DALLAS:[-96.8,32.78],MIAMI:[-80.19,25.76],LONDON:[-0.12,51.5],MANCHESTER:[-2.24,53.48],BIRMINGHAM:[-1.89,52.49],FRANKFURT:[8.68,50.11],LEIPZIG:[12.37,51.34],AMSTERDAM:[4.9,52.37],PARIS:[2.35,48.86],DUBAI:[55.27,25.2],SYDNEY:[151.21,-33.87],TORONTO:[-79.38,43.65]};
+const SG=[103.82,1.35];
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 let entered="";
 const keys=document.getElementById("keys");
@@ -53,9 +67,58 @@ const keys=document.getElementById("keys");
 function draw(){[...document.querySelectorAll("#pind i")].forEach((d,i)=>d.classList.toggle("f",i<entered.length));}
 let tries=0;
 async function tryOpen(){if(entered.length<4)return;
- if(await sha(entered)===cf5df267131383187bdb3d2c59a8718e37ac3103ae6612e9ee5fd113a75116e9){sessionStorage.setItem("pw","1");document.getElementById("gate").style.display="none";}
+ if(await sha(entered)===PINHASH){sessionStorage.setItem("pw","1");document.getElementById("gate").style.display="none";initGlobe();}
  else{tries++;entered="";draw();document.getElementById("lockmsg").textContent=tries>=5?"LOCKED 60s":"WRONG PIN";if(tries>=5){keys.style.visibility="hidden";setTimeout(()=>{keys.style.visibility="visible";tries=0;document.getElementById("lockmsg").textContent="";},60000);}}}
-if(sessionStorage.getItem("pw")==="1")document.getElementById("gate").style.display="none";
+if(sessionStorage.getItem("pw")==="1"){document.getElementById("gate").style.display="none";setTimeout(initGlobe,50);}
+/* d3 orthographic globe, no WebGL needed */
+let GLOBE=null,LAND=null,PARCELS=[],rotation=[-115,-12,0],dragging=null;
+function initGlobe(){
+ if(GLOBE||typeof d3==="undefined")return;
+ const box=document.getElementById("globewrap");
+ const size=Math.max(280,Math.min(box.clientWidth||420,window.innerHeight-140,720));
+ const svg=d3.select("#globe").append("svg").attr("width",size).attr("height",size);
+ const proj=d3.geoOrthographic().translate([size/2,size/2]).scale(size/2-8).clipAngle(90).rotate(rotation);
+ const path=d3.geoPath(proj,null);
+ const g=svg.append("g");
+ svg.insert("circle",":first-child").attr("cx",size/2).attr("cy",size/2).attr("r",size/2-6).attr("fill","#120b20").attr("stroke","#7c3aed44").attr("stroke-width",2);
+ g.append("path").attr("class","grat").attr("fill","none").attr("stroke","#ffffff0d").attr("stroke-width",.5);
+ g.append("path").attr("class","land").attr("fill","#241a3d").attr("stroke","#4a3a7366").attr("stroke-width",.5);
+ const arcs=g.append("g"),dots=g.append("g");
+ svg.on("pointerdown",e=>{dragging={x:e.clientX,y:e.clientY,r:rotation.slice()};try{svg.node().setPointerCapture(e.pointerId);}catch(_){}})
+  .on("pointermove",e=>{if(!dragging)return;rotation[0]=dragging.r[0]+(e.clientX-dragging.x)*0.4;rotation[1]=Math.max(-80,Math.min(80,dragging.r[1]-(e.clientY-dragging.y)*0.4));redraw();})
+  .on("pointerup",()=>dragging=null);
+ GLOBE={svg,proj,path,g,arcs,dots};
+ g.select("path.grat").attr("d",path(d3.geoGraticule10()));
+ fetch("world.json").then(r=>r.json()).then(topo=>{LAND=topojson.feature(topo,topo.objects.countries).features;redraw();});
+ d3.timer(()=>{if(!dragging&&!document.hidden){rotation[0]+=0.08;redraw();}});
+}
+function rotll(ll){return d3.geoRotation([-rotation[0],-rotation[1]])(ll);}
+function visible(ll){const p=rotll(ll);return Math.cos(p[1]*Math.PI/180)*Math.cos(p[0]*Math.PI/180)>0;}
+function arcPts(a,b){const i=d3.geoInterpolate(a,b);return d3.range(0,1.001,0.05).map(t=>i(t));}
+function redraw(){if(!GLOBE)return;
+ GLOBE.proj.rotate(rotation);
+ if(LAND)GLOBE.g.select("path.land").attr("d",GLOBE.path({type:"FeatureCollection",features:LAND}));
+ redrawData();
+}
+function redrawData(){if(!GLOBE)return;
+ const pts=[{ll:SG,c:"#fbbf24",l:"HOME \u00b7 SINGAPORE",r:4.5}];
+ const arcs=[];
+ PARCELS.forEach(p=>{const key=(p.loc||"").toUpperCase().replace(/[^A-Z]/g,"");const o=CITIES[key];
+  if(!o)return;const c=COLORS[p.status]||"#b3a6d6";
+  pts.push({ll:o,c:c,l:p.nick+(p.sub?" \u00b7 "+p.sub:""),r:6});
+  if(p.status!=="delivered")arcs.push({a:o,b:SG,c:c});});
+ GLOBE.arcs.selectAll("path").data(arcs).join("path")
+  .attr("fill","none").attr("stroke",d=>d.c+"bb").attr("stroke-width",1.8).attr("stroke-dasharray","5 6")
+  .attr("d",d=>GLOBE.path({type:"LineString",coordinates:arcPts(d.a,d.b)}));
+ const vis=pts.filter(p=>visible(p.ll));
+ const sel=GLOBE.dots.selectAll("circle").data(vis);
+ sel.exit().remove();
+ const en=sel.enter().append("circle").call(s=>s.append("title"));
+ en.merge(sel).attr("r",d=>d.r).attr("fill",d=>d.c).attr("stroke","#0a0812").attr("stroke-width",1.5)
+  .attr("cx",d=>GLOBE.proj(d.ll)[0]).attr("cy",d=>GLOBE.proj(d.ll)[1])
+  .call(s=>s.select("title").text(d=>d.l));
+}
+/* cards */
 function ageDays(a){return Math.floor((Date.now()-new Date(a+"T00:00:00+08:00"))/864e5);}
 function render(P){
  const g=document.getElementById("grid");
@@ -63,13 +126,14 @@ function render(P){
  g.innerHTML=P.map(p=>{
   const dd=ageDays(p.added);
   return '<div class="card'+(p.status==="stuck"?" stuck":"")+'"><div class="top"><span class="tag">'+p.platform+'</span><span class="age">day '+(dd+1)+'</span></div>'
-  +'<div class="nick">'+p.nick+'</div><div class="meta">'+(p.carrier?p.carrier.toUpperCase()+" \u00b7 ":"")+p.num+'</div>'
+  +'<div class="nick">'+p.nick+'</div><div class="meta">'+(p.carrier?p.carrier.toUpperCase()+" \u00b7 ":"")+p.num+(p.loc?" \u00b7 "+p.loc:"")+'</div>'
   +'<div class="stat s-'+p.status+'">'+(p.sub||STATL[p.status]||p.status.toUpperCase())+(p.eta&&p.status!=="delivered"?" \u00b7 ETA "+p.eta:"")+'</div>'
   +'<div class="bar"><div class="fill" style="width:'+(PCTL[p.status]||10)+'%"></div></div></div>';}).join("");
 }
 async function load(){try{
  const r=await fetch("p.json?ts="+Date.now(),{cache:"no-store"});const j=await r.json();
+ PARCELS=j.parcels||[];
  document.getElementById("up").textContent="UPDATED "+new Intl.DateTimeFormat("en-SG",{timeZone:"Asia/Singapore",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())+" SGT";
- render(j.parcels||[]);}catch(e){}}
+ render(PARCELS);redrawData();}catch(e){}}
 load();setInterval(load,60000);
 </script></body></html>
